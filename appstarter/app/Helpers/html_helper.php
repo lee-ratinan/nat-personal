@@ -71,6 +71,19 @@ function calculate_years (array $input_years, string $locale, string $separator 
             }
         }
     }
+    // collapse a pair of real years: 令和1〜3年, 101〜103年, ปี 2555 - 2557
+    if (2 == count($output_years) && !in_array(0, $input_years)) {
+        [$first, $second] = $output_years;
+        if ('ja' == $locale && '' !== $first && mb_substr($first, 0, 2) == mb_substr($second, 0, 2)) {
+            return mb_substr($first, 0, -1) . $separator . mb_substr($second, 2); // every era name is 2 chars
+        }
+        if ('zh-TW' == $locale) {
+            return mb_substr($first, 0, -1) . $separator . $second;
+        }
+        if ('th' == $locale) {
+            return $first . $separator . str_replace('ปี ', '', $second);
+        }
+    }
     return implode($separator, $output_years);
 }
 
@@ -113,7 +126,7 @@ function format_date (array $dates, string $locale, string $separator = ', '): s
     if (', ' == $separator && in_array($locale, ['zh-TW', 'ja'])) {
         $separator = '、';
     } else if (' - ' == $separator && 'ja' == $locale) {
-        $separator = ' 〜 ';
+        $separator = '〜';
     }
     $outputs = [];
     foreach ($dates as $date) {
@@ -170,7 +183,7 @@ function get_comma (string $locale): string
  * @param string $currency
  * @return string
  */
-function format_money(float $amount, string $currency): string
+function format_money (float $amount, string $currency): string
 {
     $decimals            = 2;
     $thousands_separator = ',';

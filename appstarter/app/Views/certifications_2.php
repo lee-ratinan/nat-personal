@@ -140,7 +140,7 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
             <span class="sep">/</span><?= lang('Certifications.title') ?>
         </div>
         <ul class="langs" aria-label="Language">
-            <li><i class="fa-solid fa-language" aria-hidden="true" style="padding:.125rem .25rem"></i></li>
+            <li><i class="fa-solid fa-language" aria-hidden="true" style="padding:.125rem .25rem;margin-right:.5rem"></i></li>
             <?php foreach ($site_languages as $code => $name) : ?>
                 <li><a href="<?= base_url($code . '/certifications') ?>" hreflang="<?= $code ?>"<?= $code == $locale ? ' aria-current="page"' : '' ?>><?= $name ?></a></li>
             <?php endforeach; ?>
@@ -273,6 +273,7 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
         <?php $slug = "certifications"; include_once "_footer_menu.php"; ?>
     </footer>
 </div>
+</body>
 <script>
     document.addEventListener("DOMContentLoaded", function () {
         const filter = document.getElementById('cert-filter');
@@ -302,5 +303,4 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
         });
     });
 </script>
-</body>
 </html>

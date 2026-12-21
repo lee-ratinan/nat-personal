@@ -53,7 +53,7 @@ $cert_list = [
             <a href="<?= $list[4] ?>" target="_blank" rel="noopener">
                 <img src="<?= base_url('assets/img/certifications/' . $list[0]) ?>" alt="" loading="lazy"/>
                 <span class="cert-name"><?= $list[1] ?></span>
-                <span class="cert-meta"><?= $list[2] ?>, <?= format_date([$list[3]], $locale) ?></span>
+                <span class="cert-meta"><?= $list[2] ?><br /><?= format_date([$list[3]], $locale) ?></span>
             </a>
             <?php if (isset($list[5])) : ?>
                 <span class="cert-tag cert-tag-<?= $list[5] ?>"><?= lang('Home.' . $list[5]) ?></span>

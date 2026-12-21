@@ -57,7 +57,7 @@
             <span class="sep">/</span><?= lang('BusinessCard.title') ?>
         </div>
         <ul class="langs" aria-label="Language">
-            <li><i class="fa-solid fa-language" aria-hidden="true" style="padding:.125rem .25rem"></i></li>
+            <li><i class="fa-solid fa-language" aria-hidden="true" style="padding:.125rem .25rem;margin-right:.5rem"></i></li>
             <?php foreach ($site_languages as $code => $name) : ?>
                 <li><a href="<?= base_url($code . '/business-card') ?>" hreflang="<?= $code ?>"<?= $code == $locale ? ' aria-current="page"' : '' ?>><?= $name ?></a></li>
             <?php endforeach; ?>
