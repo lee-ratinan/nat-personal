@@ -27,7 +27,7 @@ $cert_list = [
     ],
     [
         'google_pe.webp', 'Google Prompting Essentials', 'Google', '2026-12-21',
-        'https://www.credly.com/badges/d8a998c4-662c-487b-acce-a7d4a7f5cf15'
+        'https://www.credly.com/badges/d8a998c4-662c-487b-acce-a7d4a7f5cf15', 'new'
     ],
     [
         'google_pm.webp', 'Google Project Management', 'Google', '2024-09-06',
