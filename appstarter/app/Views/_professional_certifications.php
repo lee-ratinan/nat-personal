@@ -47,27 +47,33 @@ $cert_list = [
     ],
 ];
 ?>
-<div class="credly-badge-container">
+<ul class="cert-badges">
     <?php foreach ($cert_list as $list) : ?>
-        <div class="rounded-1 p-3 text-center cert-badge">
-            <?php if (!isset($list[5])) : ?>
-                <br/>
-            <?php else: ?>
-                <small class="badge bg-danger mb-1 float-end"><?= lang('Home.' . $list[5]) ?></small>
-            <?php endif; ?>
-            <a class="d-block" href="<?= $list[4] ?>" target="_blank">
-                <img src="<?= base_url('assets/img/certifications/' . $list[0]) ?>" class="img-fluid" alt="<?= $list[1] ?>" loading="lazy" /><br/>
-                <small><?= $list[2] ?><br/><?= format_date([$list[3]], $locale) ?></small>
+        <li class="cert-badge">
+            <a href="<?= $list[4] ?>" target="_blank" rel="noopener">
+                <img src="<?= base_url('assets/img/certifications/' . $list[0]) ?>" alt="" loading="lazy"/>
+                <span class="cert-name"><?= $list[1] ?></span>
+                <span class="cert-meta"><?= $list[2] ?>, <?= format_date([$list[3]], $locale) ?></span>
             </a>
-        </div>
+            <?php if (isset($list[5])) : ?>
+                <span class="cert-tag cert-tag-<?= $list[5] ?>"><?= lang('Home.' . $list[5]) ?></span>
+            <?php endif; ?>
+        </li>
     <?php endforeach; ?>
-</div>
+</ul>
 <style>
-    .credly-badge-container {display: flex;flex-wrap: wrap;justify-content: center;align-items: center;gap: 16px;margin: 0 auto;width: 100%;}
-    .credly-badge-container div {max-width: 150px;}
-    .credly-badge-container a {text-decoration: none; color: #888;}
-    @media (max-width: 480px) { .credly-badge-container {max-width: 460px;gap: 12px;} }
-    @media (min-width: 481px) and (max-width: 768px) { .credly-badge-container {max-width: 481px;} }
-    @media (min-width: 769px) and (max-width: 1024px) { .credly-badge-container {max-width: 769px;} }
-    @media (min-width: 1025px) { .credly-badge-container {max-width: 1025px;} }
+    /* fallbacks keep this readable on pages that don't load minimal.css */
+    .cert-badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem 1.5rem; }
+    .cert-badge { position: relative; text-align: center; flex: 0 0 9.5rem; }
+    .cert-badge a { display: block; color: inherit; text-decoration: none; }
+    .cert-badge img { display: block; width: 7.5rem; height: 7.5rem; object-fit: contain; margin: 0 auto .875rem; transition: transform .2s ease; }
+    .cert-badge a:hover img { transform: translateY(-3px); }
+    .cert-badge a:hover .cert-name { color: var(--seal, #2b4c7e); }
+    .cert-name { display: block; font-size: .875rem; font-weight: 500; line-height: 1.35; }
+    .cert-meta { display: block; font-size: .75rem; color: var(--muted, #888); margin-top: .25rem; }
+    .cert-tag { position: absolute; top: 0; right: 0; font-size: .6875rem; font-weight: 500; line-height: 1.4; padding: .15em .6em; border-radius: 999px; border: 1px solid var(--seal, #2b4c7e); }
+    .cert-tag-new { background: var(--flag, #a4453b); border-color: var(--flag, #a4453b); color: var(--paper, #fff); }
+    .cert-tag-advanced { background: var(--paper, #fff); color: var(--seal, #2b4c7e); }
+    @media (max-width: 480px) { .cert-badges { gap: 1.5rem 1rem; } .cert-badge { flex-basis: calc(50% - .5rem); } }
+    @media (prefers-reduced-motion: reduce) { .cert-badge img { transition: none; } }
 </style>

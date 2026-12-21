@@ -12,6 +12,7 @@
     --line: #e6e8ec;
     --tint: #f3f5f8;
     --seal: #2b4c7e;
+    --flag: #a4453b; /* muted red, matches --seal's weight; "New" tags only */
 }
 [data-bs-theme="dark"] {
     --paper: #14181f;
@@ -20,6 +21,7 @@
     --line: #2a313b;
     --tint: #1b212a;
     --seal: #8fb0e0;
+    --flag: #d98c84;
 }
 
 /* ---------- Base ---------- */
@@ -31,7 +33,10 @@ body {
 }
 /* body carries the locale as its class */
 body.en, body.vi, body.id, body.es { font-family: "Noto Serif", serif; }
-body.th { font-family: "Noto Serif Thai", serif; }
+body.th { font-family: "Sarabun", sans-serif; }
+/* Thai headings and navigation: Noto Sans Thai, SemiCondensed (wdth 87.5) */
+.th h1, .th h2, .th h3,
+.th .topbar, .th .tabs, .th .page-foot { font-family: "Noto Sans Thai", sans-serif; font-stretch: 87.5%; }
 body.zh-TW { font-family: "Noto Serif TC", serif; }
 body.ja { font-family: "Noto Serif JP", serif; }
 body.en-Shaw { font-family: "Noto Sans Shavian", serif; }
@@ -83,27 +88,8 @@ section + section { border-top: 1px solid var(--line); }
 .page-foot .col-12 { padding: 0; }
 .updated { color: var(--muted); font-size: .875rem; margin: 2rem 0 0; }
 
-/* ---------- Badge wall (restyles the shared _professional_certifications.php partial) ---------- */
+/* ---------- Badge wall (section wrapping _professional_certifications.php, which styles itself) ---------- */
 div.badge-wall { padding: 3rem 0; border-top: 1px solid var(--line); }
-.badge-wall .credly-badge-container {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
-    gap: 2rem 1.5rem; max-width: none; justify-content: stretch; align-items: start;
-}
-.badge-wall .credly-badge-container > div { max-width: none; padding: 0 !important; position: relative; text-align: center; }
-.badge-wall .credly-badge-container > div > br,
-.badge-wall .credly-badge-container a > br { display: none; }
-.badge-wall .credly-badge-container .badge {
-    position: absolute; top: 0; right: 0; z-index: 1; float: none;
-    background: var(--seal) !important; color: var(--paper);
-    font-weight: 500; font-size: .6875rem; border-radius: 999px; padding: .25em .6em;
-}
-.badge-wall .credly-badge-container a { color: var(--muted); display: block; }
-.badge-wall .credly-badge-container img {
-    width: 7.5rem; height: 7.5rem; object-fit: contain; margin: 0 auto .75rem; display: block;
-    transition: transform .2s ease;
-}
-.badge-wall .credly-badge-container a:hover img { transform: translateY(-3px); }
-.badge-wall .credly-badge-container small { font-size: .8125rem; line-height: 1.5; display: block; }
 
 /*--------------------------------------------------------------
 # Certifications page
