@@ -131,6 +131,8 @@ return [
                         'label' => 'ประกาศนียบัตร',
                         'title' => 'ประกาศนียบัตรวิชาชีพ',
                         'list'  => [
+                            ['Google Prompting Essentials', [2026]],
+                            ['Generative AI Leader', [2026]],
                             ['Certified Scrum Master', [2025]],
                             ['Professional Scrum Master I, II', [2024]],
                             ['Professional Scrum Product Owner I, II', [2024, 2025]],
