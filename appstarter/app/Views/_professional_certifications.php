@@ -45,6 +45,10 @@ $cert_list = [
         'google_da.webp', 'Google Data Analytics', 'Google', '2024-10-10',
         'https://www.credly.com/badges/1ceac238-28ac-40d4-a92e-d4a52c4bd1e7'
     ],
+    [
+        'google_ai_cc.webp', 'Google AI for Content Creation', 'Google', '2026-12-21',
+        'https://www.credly.com/badges/dacc0117-42a4-4a9f-b4aa-5b6fed0de795', 'new'
+    ],
 ];
 ?>
 <ul class="cert-badges">
