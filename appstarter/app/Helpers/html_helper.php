@@ -4,7 +4,7 @@
  * @param int $year
  * @return string
  */
-function japanese_year_converter(int $year): string
+function japanese_year_converter (int $year): string
 {
     // 1. Reiwa Era (May 1, 2019 - Present)
     if ($year >= 2019) {
@@ -48,7 +48,6 @@ function calculate_years (array $input_years, string $locale, string $separator 
         $format     = "X年";
         $now        = '現在';
     } else if ('ja' == $locale) {
-        $format     = "X年";
         $now        = '現在';
     } else if ('en-Shaw' == $locale) {
         $now        = '𐑐𐑮𐑧𐑟𐑩𐑯𐑑';
@@ -56,20 +55,20 @@ function calculate_years (array $input_years, string $locale, string $separator 
     // fix separators
     if (', ' == $separator && in_array($locale, ['zh-TW', 'ja'])) {
         $separator = '、';
-    } else if (' - ' == $separator && 'ja' == $locale) {
-        $separator = ' 〜 ';
+    } else if (' - ' == $separator && in_array($locale, ['zh-TW', 'ja'])) {
+        $separator = '〜';
     }
     $output_years = [];
     foreach ($input_years as $year) {
         if (0 == $year) {
             $output_years[] = $now;
         } else {
-            $year     = $year + $adjustment;
-            $str_year = str_replace('X', $year, $format);
             if ('ja' == $locale) {
-                $str_year .= ' (' . japanese_year_converter($year) . ')';
+                $output_years[] = japanese_year_converter($year);
+            } else {
+                $year           = $year + $adjustment;
+                $output_years[] = str_replace('X', $year, $format);
             }
-            $output_years[] = $str_year;
         }
     }
     return implode($separator, $output_years);
