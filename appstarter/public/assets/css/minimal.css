@@ -1,6 +1,6 @@
 /*--------------------------------------------------------------
 # Minimal theme
-# Used by: certifications_2.php, portfolio_2.php, business_card_3.php
+# Used by: certifications_2.php, portfolio_2.php, business_card_3.php, calendar_2.php
 # (main.css is the separate dark home-page theme; don't load both.)
 --------------------------------------------------------------*/
 
@@ -274,6 +274,13 @@ tr.wishlisted .c-title { font-weight: 400; font-style: italic; }
 .list strong { display: block; font-weight: 500; }
 .list span { display: block; color: var(--muted); font-size: .9375rem; }
 .profiles { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 1.25rem 0 0; font-size: .9375rem; }
+
+/*--------------------------------------------------------------
+# Calendar page
+--------------------------------------------------------------*/
+/* negative margin + overflow clips Google's footer bar under the embed */
+.embed { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.embed iframe { display: block; width: 100%; height: min(600px, 80vh); border: 0; margin-bottom: -25px; }
 
 /*--------------------------------------------------------------
 # Responsive & motion

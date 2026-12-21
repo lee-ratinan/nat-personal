@@ -37,25 +37,7 @@
     <link rel="alternate" hreflang="en-Shaw" href="<?= base_url('en-Shaw/calendar') ?>"/>
     <link rel="alternate" hreflang="x-default" href="<?= base_url('calendar') ?>"/>
     <link rel="canonical" href="<?= current_url() ?>">
-    <style>
-        body {
-        <?php if (in_array($locale, ['en', 'vi', 'id', 'es'])) : ?> font-family: "Noto Serif", serif;
-        <?php elseif ('th' == $locale) : ?> font-family: "Noto Serif Thai", serif;
-        <?php elseif ('zh-TW' == $locale) : ?> font-family: "Noto Serif TC", serif;
-        <?php elseif ('ja' == $locale) : ?> font-family: "Noto Serif JP", serif;
-        <?php elseif ('en-Shaw' == $locale) : ?> font-family: "Noto Sans Shavian", serif;
-        <?php elseif ('ko' == $locale) : ?> font-family: "Noto Serif KR", serif;
-        <?php endif; ?>
-        }
-        h3 { font-size:1.1em; }
-        h2 { font-size:1.2em; }
-        h1 { font-size:1.5em; }
-        .btn-xs {
-            padding: 0.15rem 0.5rem;
-            font-size: 0.75rem;
-            border-radius: 0.175rem;
-        }
-    </style>
+    <link href="<?= base_url('assets/css/minimal.css') ?>" rel="stylesheet">
     <script>
         function applySystemTheme(e) {
             const isDark = e.matches;
@@ -67,30 +49,40 @@
     </script>
 </head>
 <body class="<?= $locale ?>">
-<div class="container" style="max-width:800px;">
-    <div class="row my-5">
-        <div class="col mb-5">
-            <p class="small text-end">
-                <i class="fa-solid fa-language me-3"></i>
-                <a class="btn btn-<?= 'en' == $locale ? '' : 'outline-' ?>success btn-xs" href="<?= base_url('en/calendar') ?>">English</a>
-                <a class="btn btn-<?= 'th' == $locale ? '' : 'outline-' ?>success btn-xs" href="<?= base_url('th/calendar') ?>">ภาษาไทย</a>
-                <a class="btn btn-<?= 'zh-TW' == $locale ? '' : 'outline-' ?>success btn-xs" href="<?= base_url('zh-TW/calendar') ?>">國語</a>
-                <a class="btn btn-<?= 'ja' == $locale ? '' : 'outline-' ?>success btn-xs" href="<?= base_url('ja/calendar') ?>">日本語</a>
-                <a class="btn btn-<?= 'en-Shaw' == $locale ? '' : 'outline-' ?>success btn-xs" href="<?= base_url('en-Shaw/calendar') ?>">𐑖𐑱𐑝𐑾𐑯</a>
-            </p>
-            <p>/ <a href="<?= base_url($locale) ?>"><i class="fa-solid fa-home"></i></a> / <?= lang('Home.calendar') ?> /</p>
-            <h1><?= lang('Home.calendar') ?></h1>
-            <iframe
-                src="https://calendar.google.com/calendar/embed?height=600&wkst=2&ctz=Asia%2FSingapore&showPrint=0&mode=WEEK&title=<?= urlencode(lang('Home.calendar_title')) ?>&showCalendars=0&&src=bGVlLnJhdGluYW5AZ21haWwuY29t&color=%237cb342"
-                style="border-width:0;margin:0 auto -25px auto;max-width:100%;max-height:80vh;"
-                width="800"
-                height="600"
-                frameborder="0"
-                scrolling="no">
-            </iframe>
+<?php $site_languages = ['en' => 'English', 'th' => 'ภาษาไทย', 'zh-TW' => '國語', 'ja' => '日本語', 'en-Shaw' => '𐑖𐑱𐑝𐑾𐑯']; ?>
+<div class="page page-narrow">
+    <nav class="topbar" aria-label="Site">
+        <div class="crumbs">
+            <a href="<?= base_url($locale) ?>" aria-label="Home"><i class="fa-solid fa-home"></i></a>
+            <span class="sep">/</span><?= lang('Home.calendar') ?>
         </div>
-    </div>
-    <?php $slug="calendar"; include_once "_footer_menu.php"; ?>
+        <ul class="langs" aria-label="Language">
+            <li><i class="fa-solid fa-language" aria-hidden="true" style="padding:.125rem .25rem"></i></li>
+            <?php foreach ($site_languages as $code => $name) : ?>
+                <li><a href="<?= base_url($code . '/calendar') ?>" hreflang="<?= $code ?>"<?= $code == $locale ? ' aria-current="page"' : '' ?>><?= $name ?></a></li>
+            <?php endforeach; ?>
+        </ul>
+    </nav>
+
+    <header class="page-head">
+        <h1><?= lang('Home.calendar') ?></h1>
+    </header>
+
+    <main>
+        <section>
+            <div class="embed">
+                <iframe
+                    src="https://calendar.google.com/calendar/embed?height=600&wkst=2&ctz=Asia%2FSingapore&showPrint=0&mode=WEEK&title=<?= urlencode(lang('Home.calendar_title')) ?>&showCalendars=0&src=bGVlLnJhdGluYW5AZ21haWwuY29t&color=%237cb342"
+                    title="<?= lang('Home.calendar_title') ?>"
+                    loading="lazy">
+                </iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer class="page-foot">
+        <?php $slug = "calendar"; include_once "_footer_menu.php"; ?>
+    </footer>
 </div>
 </body>
 </html>
