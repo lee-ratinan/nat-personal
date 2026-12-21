@@ -176,6 +176,7 @@ tr.wishlisted .c-title { font-weight: 400; font-style: italic; }
 .step.goal .step-title { color: var(--muted); font-weight: 400; font-style: italic; }
 .step-meta { display: block; color: var(--muted); font-size: .75rem; margin-top: .15rem; }
 a.step-meta { color: var(--seal); }
+.step-org { color: var(--ink); font-weight: 500; }
 
 /* path: dot per step, line to the next; dashed line + hollow dot for future goals */
 .steps.path { flex-wrap: nowrap; }

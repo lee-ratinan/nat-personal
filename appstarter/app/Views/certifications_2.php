@@ -120,7 +120,7 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
                         <?= $short_title($row) ?>
                     <?php endif; ?>
                 </span>
-                <span class="step-meta"><?= $done ? calculate_years([(int) substr($row['completed_date'], 0, 4)], $locale) : lang('Certifications.wishlisted') ?></span>
+                <span class="step-meta"><?php if (!empty($row['institution_code'])) : ?><span class="step-org"><?= $row['institution_code'] ?></span> &middot; <?php endif; ?><?= $done ? calculate_years([(int) substr($row['completed_date'], 0, 4)], $locale) : lang('Certifications.wishlisted') ?></span>
                 <?php if (!empty($row['result_value'])) : ?>
                     <span class="step-meta"><?= $row['result_value'] ?></span>
                 <?php endif; ?>

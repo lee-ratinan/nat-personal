@@ -15,7 +15,7 @@ class CertificationMasterModel extends Model
 
     public function retrieveData(): array
     {
-        return $this->select('certification_master.*, certification_institution.institution_name, certification_institution.institution_native_name, certification_institution.country_code')
+        return $this->select('certification_master.*, certification_institution.institution_name, certification_institution.institution_native_name, certification_institution.country_code, certification_institution.institution_code')
             ->join('certification_institution', 'certification_institution.id = certification_master.certification_institution_id')
             ->findAll();
     }
