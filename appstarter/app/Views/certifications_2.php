@@ -75,6 +75,63 @@ $site_languages = [
     'en-Shaw' => '𐑖𐑱𐑝𐑾𐑯',
 ];
 $max_date = max(array_column($db_rows, 'completed_date'));
+// Track layout: 'path' tracks draw a connecting line (a real progression), 'set' tracks are collections.
+$track_groups = [
+    'academic'     => ['school' => 'path', 'university' => 'path', 'ntu-courses' => 'set'],
+    'professional' => ['scrum-master' => 'path', 'product-owner' => 'path', 'agile-leadership' => 'set', 'google' => 'set', 'aws' => 'path'],
+];
+$lang_tracks = [0 => 'english', 2 => 'mandarin', 3 => 'japanese']; // index into BusinessCard.language.table
+$by_track = [];
+foreach ($db_rows as $row) {
+    $by_track[$row['track'] ?? 'others'][] = $row;
+}
+foreach ($by_track as &$rows) {
+    usort($rows, fn($a, $b) => strcmp($a['completed_date'] ?? '9999-12-31', $b['completed_date'] ?? '9999-12-31'));
+}
+unset($rows);
+if (!empty($by_track['others'])) {
+    $track_groups['professional']['others'] = 'set';
+}
+// "PSM I (Professional Scrum Master)" -> "PSM I"; "English: General English Test (TU-GET)" -> "TU-GET"
+$short_title = function (array $row): string {
+    $t = $row['certification_title'];
+    if (false !== ($pos = strpos($t, ': '))) {
+        $t = substr($t, $pos + 2);
+    }
+    if (preg_match('/\(([A-Z][A-Z-]+)\)\s*$/u', $t, $m)) {
+        return $m[1];
+    }
+    $t = trim(preg_replace('/\s*\(.*$/u', '', $t));
+    return in_array($row['track'], ['google', 'aws']) ? preg_replace('/^(Google|AWS)\s+/', '', $t) : $t;
+};
+$render_steps = function (array $rows, string $kind) use ($short_title, $locale) {
+    if (empty($rows)) {
+        return;
+    }
+    ?>
+    <<?= 'path' == $kind ? 'ol' : 'ul' ?> class="steps <?= $kind ?>">
+        <?php foreach ($rows as $row) : ?>
+            <?php $done = !empty($row['completed_date']); ?>
+            <li class="step <?= $done ? 'done' : 'goal' ?>">
+                <span class="step-title" title="<?= esc($row['certification_title']) ?>">
+                    <?php if (!empty($row['certification_link'])) : ?>
+                        <a href="<?= $row['certification_link'] ?>" target="_blank" rel="noopener"><?= $short_title($row) ?></a>
+                    <?php else : ?>
+                        <?= $short_title($row) ?>
+                    <?php endif; ?>
+                </span>
+                <span class="step-meta"><?= $done ? calculate_years([(int) substr($row['completed_date'], 0, 4)], $locale) : lang('Certifications.wishlisted') ?></span>
+                <?php if (!empty($row['result_value'])) : ?>
+                    <span class="step-meta"><?= $row['result_value'] ?></span>
+                <?php endif; ?>
+                <?php if (!empty($row['academic_result_link'])) : ?>
+                    <a class="step-meta" href="<?= $row['academic_result_link'] ?>" target="_blank" rel="noopener"><?= lang('Certifications.document-type.transcript') ?></a>
+                <?php endif; ?>
+            </li>
+        <?php endforeach; ?>
+    </<?= 'path' == $kind ? 'ol' : 'ul' ?>>
+    <?php
+};
 ?>
 <div class="page">
     <nav class="topbar" aria-label="Site">
@@ -96,13 +153,70 @@ $max_date = max(array_column($db_rows, 'completed_date'));
     </header>
 
     <main>
-        <section aria-label="<?= lang('Certifications.title') ?>">
-            <div class="segmented" id="cert-filter" role="group" aria-label="<?= lang('Certifications.hide-toggle') ?>">
-                <button type="button" data-state="all" aria-pressed="true"><?= lang('Certifications.states.all') ?></button>
-                <button type="button" data-state="completed" aria-pressed="false"><?= lang('Certifications.states.completed') ?></button>
-                <button type="button" data-state="future" aria-pressed="false"><?= lang('Certifications.states.future') ?></button>
-            </div>
-            <div class="table-responsive">
+        <?php foreach ($track_groups as $group => $tracks) : ?>
+            <section>
+                <h2><?= lang('Certifications.' . $group) ?></h2>
+                <ul class="tracks">
+                    <?php foreach ($tracks as $track => $kind) : ?>
+                        <?php if (empty($by_track[$track])) continue; ?>
+                        <?php
+                        $main   = array_filter($by_track[$track], fn($r) => empty($r['track_extra']));
+                        $extras = array_filter($by_track[$track], fn($r) => !empty($r['track_extra']));
+                        ?>
+                        <li class="track">
+                            <h3 class="track-name"><?= 'others' == $track ? lang('Certifications.others') : lang('Certifications.tracks.' . $track) ?></h3>
+                            <div>
+                                <?php $render_steps($main, $kind); ?>
+                                <?php if ($extras) : ?>
+                                    <div class="extras"><?php $render_steps($extras, 'set'); ?></div>
+                                <?php endif; ?>
+                            </div>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </section>
+        <?php endforeach; ?>
+
+        <section>
+            <h2><?= lang('Certifications.cefr.title') ?></h2>
+            <ul class="lang-list">
+                <?php foreach (lang('BusinessCard.language.table') as $i => $row) : ?>
+                    <?php
+                    $level    = $languages[$i]['cefr'];
+                    $isNative = 'Native' == $level;
+                    $reached  = $isNative ? 6 : array_search($level, array_keys($cefr)) + 1;
+                    ?>
+                    <li class="lang-row">
+                        <div class="lang-name"><span class="flag" aria-hidden="true"><?= $languages[$i]['flag'] ?></span><?= $row[0] ?></div>
+                        <ol class="ladder<?= $isNative ? ' native' : '' ?>" aria-label="<?= $row[1] ?>">
+                            <?php $k = 0; foreach ($cefr as $code => $name) : $k++; ?>
+                                <li class="<?= $k <= $reached ? 'on' : '' ?><?= !$isNative && $k == $reached ? ' current' : '' ?>"><span><?= $code ?></span></li>
+                            <?php endforeach; ?>
+                        </ol>
+                        <div class="lang-level">
+                            <?php if ($isNative) : ?>
+                                <strong><?= lang('Certifications.cefr.mother-tongue') ?></strong>
+                            <?php else : ?>
+                                <strong><?= $level ?></strong><?= $cefr[$level] ?>
+                            <?php endif; ?>
+                        </div>
+                        <?php if (isset($lang_tracks[$i])) : ?>
+                            <div class="lang-tests"><?php $render_steps($by_track[$lang_tracks[$i]] ?? [], 'path'); ?></div>
+                        <?php endif; ?>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </section>
+
+        <section>
+            <details class="all-records">
+                <summary><?= lang('Certifications.all-records') ?> (<?= count($db_rows) ?>)</summary>
+                <div class="segmented" id="cert-filter" role="group" aria-label="<?= lang('Certifications.hide-toggle') ?>">
+                    <button type="button" data-state="all" aria-pressed="true"><?= lang('Certifications.states.all') ?></button>
+                    <button type="button" data-state="completed" aria-pressed="false"><?= lang('Certifications.states.completed') ?></button>
+                    <button type="button" data-state="future" aria-pressed="false"><?= lang('Certifications.states.future') ?></button>
+                </div>
+                <div class="table-responsive">
                 <table id="certifications" class="record">
                     <thead>
                         <tr>
@@ -144,40 +258,13 @@ $max_date = max(array_column($db_rows, 'completed_date'));
                     <?php endforeach; ?>
                     </tbody>
                 </table>
-            </div>
-            <p class="legend"><i class="fa-solid fa-bullseye goal-mark" aria-hidden="true"></i> <?= lang('Certifications.wishlisted') ?></p>
-        </section>
-
-        <section>
-            <h2><?= lang('Certifications.cefr.title') ?></h2>
-            <ul class="lang-list">
-                <?php foreach (lang('BusinessCard.language.table') as $i => $row) : ?>
-                    <?php
-                    $level    = $languages[$i]['cefr'];
-                    $isNative = 'Native' == $level;
-                    $reached  = $isNative ? 6 : array_search($level, array_keys($cefr)) + 1;
-                    ?>
-                    <li class="lang-row">
-                        <div class="lang-name"><span class="flag" aria-hidden="true"><?= $languages[$i]['flag'] ?></span><?= $row[0] ?></div>
-                        <ol class="ladder<?= $isNative ? ' native' : '' ?>" aria-label="<?= $row[1] ?>">
-                            <?php $k = 0; foreach ($cefr as $code => $name) : $k++; ?>
-                                <li class="<?= $k <= $reached ? 'on' : '' ?><?= !$isNative && $k == $reached ? ' current' : '' ?>"><span><?= $code ?></span></li>
-                            <?php endforeach; ?>
-                        </ol>
-                        <div class="lang-level">
-                            <?php if ($isNative) : ?>
-                                <strong><?= lang('Certifications.cefr.mother-tongue') ?></strong>
-                            <?php else : ?>
-                                <strong><?= $level ?></strong><?= $cefr[$level] ?>
-                            <?php endif; ?>
-                        </div>
-                    </li>
-                <?php endforeach; ?>
-            </ul>
+                </div>
+                <p class="legend"><i class="fa-solid fa-bullseye goal-mark" aria-hidden="true"></i> <?= lang('Certifications.wishlisted') ?></p>
+            </details>
         </section>
 
         <section class="badge-wall">
-            <h2><?= lang('Certifications.professional') ?></h2>
+            <h2><?= lang('Certifications.badges') ?></h2>
             <?php include "_professional_certifications.php"; ?>
         </section>
     </main>
@@ -193,6 +280,7 @@ $max_date = max(array_column($db_rows, 'completed_date'));
         const table = new DataTable('#certifications', {
             paging: false,
             info: false,
+            autoWidth: false,
             language: {search: '', searchPlaceholder: '<?= lang('Certifications.table.title') ?>…'},
             layout: {topStart: filter, topEnd: 'search', bottomStart: null, bottomEnd: null}
         });

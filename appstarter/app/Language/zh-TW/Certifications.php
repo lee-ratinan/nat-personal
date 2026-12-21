@@ -78,5 +78,17 @@ return [
         'tw' => '🇹🇼 台灣',
         'ch' => '🇨🇭 瑞士'
     ],
-    'wishlisted' => '未來計劃'
+    'wishlisted' => '未來計劃',
+    'tracks'      => [
+        'school'           => '基礎教育',
+        'university'       => '高等教育',
+        'ntu-courses'      => '進修教育',
+        'scrum-master'     => 'Scrum Master',
+        'product-owner'    => 'Product Owner',
+        'agile-leadership' => '敏捷領導力',
+        'google'           => 'Google',
+        'aws'              => 'AWS',
+    ],
+    'all-records' => '所有紀錄',
+    'badges'      => '數位徽章',
 ];

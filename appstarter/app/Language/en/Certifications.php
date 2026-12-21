@@ -78,5 +78,17 @@ return [
         'tw' => '🇹🇼 Taiwan',
         'ch' => '🇨🇭 Switzerland'
     ],
-    'wishlisted'    => 'Future plan'
+    'wishlisted'    => 'Future plan',
+    'tracks'      => [
+        'school'           => 'School',
+        'university'       => 'University',
+        'ntu-courses'      => 'Continuing Education',
+        'scrum-master'     => 'Scrum Master',
+        'product-owner'    => 'Product Owner',
+        'agile-leadership' => 'Agile Leadership',
+        'google'           => 'Google',
+        'aws'              => 'AWS',
+    ],
+    'all-records' => 'All records',
+    'badges'      => 'Digital Badges',
 ];

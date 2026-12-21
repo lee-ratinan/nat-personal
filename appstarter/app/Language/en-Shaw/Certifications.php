@@ -78,5 +78,17 @@ return [
         'tw' => '🇹🇼 ·𐑑𐑲𐑢𐑭𐑯',
         'ch' => '🇨🇭 ·𐑕𐑢𐑦𐑑𐑕𐑼𐑤𐑩𐑯𐑛'
     ],
-    'wishlisted' => '𐑓𐑿𐑗𐑼 𐑐𐑤𐑨𐑯'
+    'wishlisted' => '𐑓𐑿𐑗𐑼 𐑐𐑤𐑨𐑯',
+    'tracks'      => [
+        'school'           => '𐑕𐑒𐑵𐑤',
+        'university'       => '𐑿𐑯𐑦𐑝𐑻𐑕𐑦𐑑𐑦',
+        'ntu-courses'      => '𐑒𐑩𐑯𐑑𐑦𐑯𐑘𐑫𐑦𐑙 𐑧𐑡𐑩𐑒𐑱𐑖𐑩𐑯',
+        'scrum-master'     => '𐑕𐑒𐑮𐑳𐑥 𐑥𐑭𐑕𐑑𐑼',
+        'product-owner'    => '𐑐𐑮𐑪𐑛𐑳𐑒𐑑 𐑴𐑯𐑼',
+        'agile-leadership' => '𐑨𐑡𐑲𐑤 𐑤𐑰𐑛𐑼𐑖𐑦𐑐',
+        'google'           => 'Google',
+        'aws'              => 'AWS',
+    ],
+    'all-records' => '𐑷𐑤 𐑮𐑧𐑒𐑼𐑛𐑟',
+    'badges'      => '𐑛𐑦𐑡𐑦𐑑𐑩𐑤 𐑚𐑨𐑡𐑩𐑟',
 ];

@@ -78,5 +78,17 @@ return [
         'tw' => '🇹🇼 ไต้หวัน',
         'ch' => '🇨🇭 สวิตเซอร์แลนด์'
     ],
-    'wishlisted' => 'แผนสำหรับอนาคต'
+    'wishlisted' => 'แผนสำหรับอนาคต',
+    'tracks'      => [
+        'school'           => 'การศึกษาขั้นพื้นฐาน',
+        'university'       => 'อุดมศึกษา',
+        'ntu-courses'      => 'การศึกษาต่อเนื่อง',
+        'scrum-master'     => 'Scrum Master',
+        'product-owner'    => 'Product Owner',
+        'agile-leadership' => 'Agile Leadership',
+        'google'           => 'Google',
+        'aws'              => 'AWS',
+    ],
+    'all-records' => 'รายการทั้งหมด',
+    'badges'      => 'เหรียญตราดิจิทัล',
 ];
