@@ -3,7 +3,7 @@
 $cert_list = [
     [
         'psm-aie.webp', 'PSM - AI Essentials', 'Scrum.org', '2026-09-26',
-        'https://www.credly.com/badges/d2b2a635-20b1-461f-9ddb-fc60f9bc1127', 'new'
+        'https://www.credly.com/badges/d2b2a635-20b1-461f-9ddb-fc60f9bc1127'
     ],
     [
         'psm-i.webp', 'PSM I', 'Scrum.org', '2024-10-02',
@@ -27,7 +27,7 @@ $cert_list = [
     ],
     [
         'google_pe.webp', 'Google Prompting Essentials', 'Google', '2026-12-21',
-        'https://www.credly.com/badges/d8a998c4-662c-487b-acce-a7d4a7f5cf15', 'new'
+        'https://www.credly.com/badges/d8a998c4-662c-487b-acce-a7d4a7f5cf15'
     ],
     [
         'google_pm.webp', 'Google Project Management', 'Google', '2024-09-06',
@@ -47,20 +47,25 @@ $cert_list = [
     ],
     [
         'google_ai_cc.webp', 'Google AI for Content Creation', 'Google', '2026-12-21',
-        'https://www.credly.com/badges/dacc0117-42a4-4a9f-b4aa-5b6fed0de795', 'new'
+        'https://www.credly.com/badges/dacc0117-42a4-4a9f-b4aa-5b6fed0de795'
     ],
 ];
+$new_since = strtotime('-90 days midnight');
 ?>
 <ul class="cert-badges">
     <?php foreach ($cert_list as $list) : ?>
+        <?php
+        // "advanced" is set by hand; otherwise a badge earned in the last 90 days is "new"
+        $tag = $list[5] ?? (strtotime($list[3]) >= $new_since ? 'new' : null);
+        ?>
         <li class="cert-badge">
             <a href="<?= $list[4] ?>" target="_blank" rel="noopener">
                 <img src="<?= base_url('assets/img/certifications/' . $list[0]) ?>" alt="" loading="lazy"/>
                 <span class="cert-name"><?= $list[1] ?></span>
                 <span class="cert-meta"><?= $list[2] ?><br /><?= format_date([$list[3]], $locale) ?></span>
             </a>
-            <?php if (isset($list[5])) : ?>
-                <span class="cert-tag cert-tag-<?= $list[5] ?>"><?= lang('Home.' . $list[5]) ?></span>
+            <?php if ($tag) : ?>
+                <span class="cert-tag cert-tag-<?= $tag ?>"><?= lang('Home.' . $tag) ?></span>
             <?php endif; ?>
         </li>
     <?php endforeach; ?>
