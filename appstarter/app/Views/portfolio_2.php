@@ -139,7 +139,9 @@ $certifications = [
                     ['Google Project Management', 2024],
                     ['Google AI Essentials', 2024],
                     ['Google UX Design', 2024],
-                    ['Google Data Analytics', 2024]
+                    ['Google Data Analytics', 2024],
+                    ['Generative AI Leader', 2026],
+                    ['Google Prompting Essentials', 2026]
                 ]
             ]
         ]
