@@ -113,12 +113,17 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
         <?php foreach ($rows as $row) : ?>
             <?php $done = !empty($row['completed_date']); ?>
             <li class="step <?= $done ? 'done' : 'goal' ?>">
-                <span class="step-title" title="<?= esc($row['certification_title']) ?>">
+                <span class="step-title">
                     <?php if (!empty($row['certification_link'])) : ?>
                         <a href="<?= $row['certification_link'] ?>" target="_blank" rel="noopener"><?= $short_title($row) ?></a>
                     <?php else : ?>
-                        <?= $short_title($row) ?>
+                        <span tabindex="0"><?= $short_title($row) ?></span>
                     <?php endif; ?>
+                </span>
+                <span class="step-detail">
+                    <strong><?= $row['certification_title'] ?></strong>
+                    <span><?= $row['institution_name'] ?><?= empty($row['institution_native_name']) ? '' : ' (' . $row['institution_native_name'] . ')' ?><?= empty($row['country_code']) ? '' : get_comma($locale) . lang('Certifications.country.' . strtolower($row['country_code'])) ?></span>
+                    <span><?= $done ? format_date([$row['completed_date']], $locale) : lang('Certifications.wishlisted') ?></span>
                 </span>
                 <span class="step-meta"><?php if (!empty($row['institution_code'])) : ?><span class="step-org"><?= $row['institution_code'] ?></span> &middot; <?php endif; ?><?= $done ? calculate_years([(int) substr($row['completed_date'], 0, 4)], $locale) : lang('Certifications.wishlisted') ?></span>
                 <?php if (!empty($row['result_value'])) : ?>

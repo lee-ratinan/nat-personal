@@ -177,6 +177,17 @@ tr.wishlisted .c-title { font-weight: 400; font-style: italic; }
 .step-meta { display: block; color: var(--muted); font-size: .75rem; margin-top: .15rem; }
 a.step-meta { color: var(--seal); }
 .step-org { color: var(--ink); font-weight: 500; }
+/* full detail card on hover / keyboard focus; stays in the DOM so screen readers get it too */
+.step-detail {
+    position: absolute; z-index: 5; top: calc(100% + .5rem); left: -.75rem; width: max-content; max-width: min(18rem, 80vw);
+    padding: .625rem .75rem; background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(20, 30, 45, .12); font-size: .8125rem; line-height: 1.45; color: var(--muted);
+    opacity: 0; pointer-events: none; transform: translateY(-2px); transition: opacity .15s ease, transform .15s ease;
+}
+.step-detail > * { display: block; }
+.step-detail strong { color: var(--ink); font-weight: 500; margin-bottom: .2rem; }
+.step:hover .step-detail, .step:focus-within .step-detail { opacity: 1; transform: none; }
+.step-title [tabindex] { cursor: help; }
 
 /* path: dot per step, line to the next; dashed line + hollow dot for future goals */
 .steps.path { flex-wrap: nowrap; }
