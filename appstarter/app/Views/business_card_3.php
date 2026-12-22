@@ -49,20 +49,8 @@
     </script>
 </head>
 <body class="<?= $locale ?>">
-<?php $site_languages = ['en' => 'English', 'th' => 'ภาษาไทย', 'zh-TW' => '國語', 'ja' => '日本語', 'en-Shaw' => '𐑖𐑱𐑝𐑾𐑯']; ?>
 <div class="page page-narrow">
-    <nav class="topbar" aria-label="Site">
-        <div class="crumbs">
-            <a href="<?= base_url($locale) ?>" aria-label="Home"><i class="fa-solid fa-home"></i></a>
-            <span class="sep">/</span><?= lang('BusinessCard.title') ?>
-        </div>
-        <ul class="langs" aria-label="Language">
-            <li><i class="fa-solid fa-language" aria-hidden="true" style="padding:.125rem .25rem;margin-right:.5rem"></i></li>
-            <?php foreach ($site_languages as $code => $name) : ?>
-                <li><a href="<?= base_url($code . '/business-card') ?>" hreflang="<?= $code ?>"<?= $code == $locale ? ' aria-current="page"' : '' ?>><?= $name ?></a></li>
-            <?php endforeach; ?>
-        </ul>
-    </nav>
+    <?php $slug = "business-card"; $page_title = lang('BusinessCard.title'); include "_top_menu.php"; ?>
 
     <img src="<?= base_url('assets/img/business-card-hero.webp') ?>" class="hero" alt="Business Card">
 
@@ -134,7 +122,7 @@
         <p class="updated">Updated 21 Dec 2026</p>
     </div>
     <footer class="page-foot">
-        <?php $slug = "business-card"; include_once "_footer_menu.php"; ?>
+        <?php include_once "_footer_menu.php"; ?>
     </footer>
 </div>
 </body>

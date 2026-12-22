@@ -52,7 +52,6 @@
 </head>
 <body class="<?= $locale ?>">
 <?php
-$site_languages = ['en' => 'English', 'th' => 'ภาษาไทย', 'zh-TW' => '國語', 'ja' => '日本語', 'en-Shaw' => '𐑖𐑱𐑝𐑾𐑯'];
 $cs_img = [
     '1' => 'from-chaos-to-clarity.webp',
     '2' => 'presenting-projection.webp',
@@ -176,18 +175,7 @@ $reviews = [
 $review_groups = ['LinkedIn' => $reviews['linkedin'], 'Letter of Recommendation' => $reviews['letter'], 'FastWork' => $reviews['fastwork']];
 ?>
 <div class="page">
-    <nav class="topbar" aria-label="Site">
-        <div class="crumbs">
-            <a href="<?= base_url($locale) ?>" aria-label="Home"><i class="fa-solid fa-home"></i></a>
-            <span class="sep">/</span><?= lang('Home.sections.portfolio.title') ?>
-        </div>
-        <ul class="langs" aria-label="Language">
-            <li><i class="fa-solid fa-language" aria-hidden="true" style="padding:.125rem .25rem;margin-right:.5rem"></i></li>
-            <?php foreach ($site_languages as $code => $name) : ?>
-                <li><a href="<?= base_url($code . '/portfolio') ?>" hreflang="<?= $code ?>"<?= $code == $locale ? ' aria-current="page"' : '' ?>><?= $name ?></a></li>
-            <?php endforeach; ?>
-        </ul>
-    </nav>
+    <?php $slug = "portfolio"; $page_title = lang('Home.sections.portfolio.title'); include "_top_menu.php"; ?>
 
     <header>
         <img src="<?= base_url('assets/img/portfolio-page/banner.webp') ?>" class="banner" alt="">

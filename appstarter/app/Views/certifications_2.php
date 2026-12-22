@@ -67,13 +67,6 @@ $cefr = [
     'C1' => lang('Certifications.cefr.levels.C1'),
     'C2' => lang('Certifications.cefr.levels.C2')
 ];
-$site_languages = [
-    'en'      => 'English',
-    'th'      => 'ภาษาไทย',
-    'zh-TW'   => '國語',
-    'ja'      => '日本語',
-    'en-Shaw' => '𐑖𐑱𐑝𐑾𐑯',
-];
 $cert_rows = certification_rows();
 $max_date = max(array_column($cert_rows, 'completed_date'));
 // Track layout: 'path' tracks draw a connecting line (a real progression), 'set' tracks are collections.
@@ -142,18 +135,7 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
 };
 ?>
 <div class="page">
-    <nav class="topbar" aria-label="Site">
-        <div class="crumbs">
-            <a href="<?= base_url($locale) ?>" aria-label="Home"><i class="fa-solid fa-home"></i></a>
-            <span class="sep">/</span><?= lang('Certifications.title') ?>
-        </div>
-        <ul class="langs" aria-label="Language">
-            <li><i class="fa-solid fa-language" aria-hidden="true" style="padding:.125rem .25rem;margin-right:.5rem"></i></li>
-            <?php foreach ($site_languages as $code => $name) : ?>
-                <li><a href="<?= base_url($code . '/certifications') ?>" hreflang="<?= $code ?>"<?= $code == $locale ? ' aria-current="page"' : '' ?>><?= $name ?></a></li>
-            <?php endforeach; ?>
-        </ul>
-    </nav>
+    <?php $slug = "certifications"; $page_title = lang('Certifications.title'); include "_top_menu.php"; ?>
 
     <header class="page-head">
         <h1><?= lang('Certifications.title') ?></h1>
@@ -278,7 +260,7 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
     </main>
 
     <footer class="page-foot">
-        <?php $slug = "certifications"; include_once "_footer_menu.php"; ?>
+        <?php include_once "_footer_menu.php"; ?>
     </footer>
 </div>
 </body>
