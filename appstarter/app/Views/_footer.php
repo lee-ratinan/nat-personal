@@ -1,44 +1,22 @@
 <footer id="footer" class="footer">
     <div class="container footer-top">
         <div class="row gy-4">
-            <div class="col-lg-5 col-md-12 footer-about">
+            <div class="col-lg-4 col-md-12 footer-about">
                 <a href="<?= base_url($locale) ?>" class="logo d-flex align-items-center">
                     <span class="sitename"><?= lang('Home.system.site-name-head') ?></span>
                 </a>
                 <p><?= lang('Home.system.footer-msg') ?></p>
             </div>
-            <div class="col-lg-3 col-6 footer-links">
-                <h4><?= lang('Home.system.useful-links') ?></h4>
-                <ul>
-                    <li><a href="<?= 'home' != $slug ? base_url($locale) : '#' ?>"><?= lang('Home.sections.home.title') ?></a></li>
-                    <li><a href="<?= 'personal-life' != $slug ? base_url($locale . '/personal-life') : '#' ?>"><?= lang('Home.system.pages.personal-life') ?></a></li>
-<!--                    <li><a href="--><?php //= 'writing' != $slug ? base_url($locale . '/writing') : '#' ?><!--">--><?php //= lang('Writing.title') ?><!--</a></li>-->
-                    <li><a href="<?= 'blog' != $slug ? base_url($locale . '/blog') : '?' ?>"><?= lang('Home.system.pages.blog') ?></a></li>
-                    <li><a href="<?= base_url($locale . '/portfolio') ?>"><?= lang('Home.sections.portfolio.title') ?></a></li>
-                    <li><a href="<?= base_url($locale . '/certifications') ?>"><?= lang('Certifications.title') ?></a></li>
-                    <li><a href="<?= base_url($locale . '/calendar') ?>"><?= lang('Home.calendar') ?></a></li>
-                    <li><a href="<?= base_url($locale . '/business-card') ?>"><?= lang('BusinessCard.title') ?></a></li>
-                    <li><a href="<?= base_url('/game') ?>"><?= lang('Home.game') ?></a></li>
-                </ul>
-            </div>
-            <div class="col-lg-3 col-6 footer-links">
-                <h4><?= lang('Home.system.change-language') ?></h4>
-                <?php
-                if ('home' == $slug) {
-                    $slug = '';
-                }
-                if (!isset($post_slug)) {
-                    $post_slug = '';
-                }
-                ?>
-                <ul>
-                    <li><a href="<?= base_url('en/' . $slug . $post_slug) ?>">English (US)</a></li>
-                    <li><a href="<?= base_url('th/' . $slug . $post_slug) ?>">ภาษาไทย</a></li>
-                    <li><a href="<?= base_url('ja/' . $slug . $post_slug) ?>">日本語 <sup>AI 翻訳</sup></a></li>
-                    <li><a href="<?= base_url('zh-TW/' . $slug . $post_slug) ?>">中文（台灣） <sup>AI 翻譯</sup></a></li>
-                    <li><a href="<?= base_url('en-Shaw/' . $slug . $post_slug) ?>">𐑖𐑱𐑝𐑾𐑯</a></li>
-                </ul>
-            </div>
+            <?php foreach (config('SiteMenu')->groups as $group => $pages) : ?>
+                <nav class="col-lg col-md-4 col-6 footer-links" aria-labelledby="menu-<?= $group ?>">
+                    <h4 id="menu-<?= $group ?>"><?= lang('Home.system.groups.' . $group) ?></h4>
+                    <ul>
+                        <?php foreach ($pages as $page) : ?>
+                            <li><?= menu_link($page, $locale, $slug) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </nav>
+            <?php endforeach; ?>
         </div>
     </div>
     <div class="container copyright text-center mt-4">

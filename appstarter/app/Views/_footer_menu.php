@@ -1,32 +1,20 @@
-<?php
-$menu_pages = [
-    ''                => lang('Home.sections.home.title'),
-    'personal-life'   => lang('Home.system.pages.personal-life'),
-    'portfolio'       => lang('Home.sections.portfolio.title'),
-    // 'writing'      => lang('Writing.title'),
-    'blog'            => lang('Home.system.pages.blog'),
-    'calendar'        => lang('Home.calendar'),
-    'business-card'   => lang('BusinessCard.title'),
-    'certifications'  => lang('Certifications.title'),
-    'game'            => lang('Home.game'),
-];
-?>
 <style>
-    .footer-links a {
-        color: #444;
-        margin-right: 10px;
-        text-decoration: none;
-    }
-    .footer-links a:hover {
-        color: #888;
-    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1rem 3rem; }
+    .footer-links ul { list-style: none; margin: 0; padding: 0; }
+    .footer-links a { color: #444; text-decoration: none; }
+    .footer-links a:hover { color: #888; }
+    .footer-links .group-name { font-weight: 500; margin: 0; }
 </style>
-<div class="row">
-    <nav class="col-12 footer-links" aria-label="Pages">
-        <p>
-            <?php foreach ($menu_pages as $path => $label) : ?>
-                <a href="<?= base_url('game' == $path ? '/game' : rtrim($locale . '/' . $path, '/')) ?>"<?= $path == $slug ? ' aria-current="page"' : '' ?>><?= $label ?></a>
-            <?php endforeach; ?>
-        </p>
-    </nav>
-</div>
+<nav class="footer-links" aria-label="Pages">
+    <p class="group-name"><a href="<?= base_url($locale) ?>"><?= lang('Home.sections.home.title') ?></a></p>
+    <?php foreach (config('SiteMenu')->groups as $group => $pages) : ?>
+        <div class="group">
+            <p class="group-name" id="menu-<?= $group ?>"><?= lang('Home.system.groups.' . $group) ?></p>
+            <ul aria-labelledby="menu-<?= $group ?>">
+                <?php foreach ($pages as $page) : ?>
+                    <li><?= menu_link($page, $locale, $slug) ?></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    <?php endforeach; ?>
+</nav>

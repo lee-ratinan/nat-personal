@@ -31,7 +31,7 @@
     <link href="<?= base_url('assets/vendor/glightbox/css/glightbox.min.css') ?>" rel="stylesheet">
     <link href="<?= base_url('assets/vendor/swiper/swiper-bundle.min.css') ?>" rel="stylesheet">
     <!-- Main CSS File -->
-    <link href="<?= base_url('assets/css/main.min.css') ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/main.min.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/main.min.css') ?>" rel="stylesheet">
     <!-- hreflang -->
     <link rel="alternate" hreflang="en" href="<?= base_url('en/personal-life') ?>"/>
     <link rel="alternate" hreflang="th" href="<?= base_url('th/personal-life') ?>"/>

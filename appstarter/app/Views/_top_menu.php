@@ -1,12 +1,12 @@
-<?php $site_languages = ['en' => 'English', 'th' => 'ภาษาไทย', 'zh-TW' => '國語', 'ja' => '日本語', 'en-Shaw' => '𐑖𐑱𐑝𐑾𐑯']; ?>
-<nav class="topbar" aria-label="Site">
-    <div class="crumbs">
-        <a href="<?= base_url($locale) ?>"><?= lang('Home.sections.about.ratinan-lee') ?></a>
-        <span><?= $page_title ?></span>
-    </div>
-    <ul class="langs" aria-label="Language">
-        <?php foreach ($site_languages as $code => $name) : ?>
-            <li><a href="<?= base_url($code . '/' . $slug) ?>" lang="<?= $code ?>" hreflang="<?= $code ?>"<?= $code == $locale ? ' aria-current="true"' : '' ?>><?= $name ?></a></li>
-        <?php endforeach; ?>
-    </ul>
-</nav>
+<div class="topbar">
+    <a class="site-name" href="<?= base_url($locale) ?>"><?= lang('Home.sections.about.ratinan-lee') ?></a>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-links" onclick="this.setAttribute('aria-expanded', 'true' !== this.getAttribute('aria-expanded'))"><?= lang('Home.system.menu') ?></button>
+    <nav id="site-links" class="site-links" aria-label="<?= lang('Home.system.menu') ?>">
+        <ul>
+            <?php foreach (config('SiteMenu')->topBar as $item) : ?>
+                <li><?= menu_link($item, $locale, $slug) ?></li>
+            <?php endforeach; ?>
+        </ul>
+    </nav>
+    <?php include "_language_menu.php"; ?>
+</div>

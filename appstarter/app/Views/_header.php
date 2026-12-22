@@ -5,17 +5,15 @@
             <!-- <img src="<?= base_url('assets/img/logo.webp') ?>" alt=""> -->
             <h1 class="sitename fw-bold"><?= lang('Home.system.site-name-head') ?></h1>
         </a>
-        <nav id="navmenu" class="navmenu">
+        <nav id="navmenu" class="navmenu" aria-label="<?= lang('Home.system.menu') ?>">
             <ul>
-                <li><a href="<?= 'home' != $slug ? base_url($locale) : '#' ?>"><?= lang('Home.sections.home.title') ?></a></li>
-                <li><a href="<?= 'personal-life' != $slug ? base_url($locale . '/personal-life') : '#' ?>"><?= lang('Home.system.pages.personal-life') ?></a></li>
-                <li><a href="<?= base_url($locale . '/portfolio') ?>"><?= lang('Home.sections.portfolio.title') ?></a></li>
-                <li><a href="<?= base_url($locale . '/business-card') ?>"><?= lang('Portfolio.contact-me') ?></a></li>
-<!--                <li><a href="--><?php //= 'writing' != $slug ? base_url($locale . '/writing') : '#' ?><!--">--><?php //= lang('Writing.title') ?><!--</a></li>-->
-                <li><a href="<?= 'blog' != $slug ? base_url($locale . '/blog') : '?' ?>"><?= lang('Home.system.pages.blog') ?></a></li>
-                <li><a href="#footer"><i class="bi bi-translate"></i></a></li>
+                <?php foreach (config('SiteMenu')->topBar as $item) : ?>
+                    <li><?= menu_link($item, $locale, $slug) ?></li>
+                <?php endforeach; ?>
             </ul>
-            <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+            <!-- main.js opens the menu and swaps the icon; this runs first, so it reads the state before the change -->
+            <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="<?= lang('Home.system.menu') ?>" aria-expanded="false" onclick="this.setAttribute('aria-expanded', !document.body.classList.contains('mobile-nav-active'))"></button>
         </nav>
+        <?php include "_language_menu.php"; ?>
     </div>
 </header>

@@ -50,7 +50,7 @@
 </head>
 <body class="<?= $locale ?>">
 <div class="page page-narrow">
-    <?php $slug = "business-card"; $page_title = lang('BusinessCard.title'); include "_top_menu.php"; ?>
+    <?php $slug = "business-card"; include "_top_menu.php"; ?>
 
     <img src="<?= base_url('assets/img/business-card-hero.webp') ?>" class="hero" alt="Business Card">
 
@@ -79,6 +79,7 @@
                     <?php $key = str_replace(['fa-solid ', 'fa-brands '], '', $fa_class) ?>
                     <li><a href="<?= $link ?>" target="_blank" rel="noopener"><i class="<?= $fa_class ?>" aria-hidden="true"></i><?= lang('BusinessCard.contact-key.' . $key) ?></a></li>
                 <?php endforeach; ?>
+                <li><a href="<?= base_url($locale . '/calendar') ?>"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><?= lang('Home.calendar') ?></a></li>
             </ul>
         </section>
 

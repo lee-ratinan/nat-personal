@@ -50,7 +50,7 @@
 </head>
 <body class="<?= $locale ?>">
 <div class="page page-narrow">
-    <?php $slug = "calendar"; $page_title = lang('Home.calendar'); include "_top_menu.php"; ?>
+    <?php $slug = "calendar"; include "_top_menu.php"; ?>
 
     <header class="page-head">
         <h1><?= lang('Home.calendar') ?></h1>

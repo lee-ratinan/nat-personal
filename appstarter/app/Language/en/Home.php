@@ -4,8 +4,13 @@ return [
         'website-name'    => 'Ratinan Lee Official',
         'site-name-head'  => 'RATINAN<span style="color:#0c0">LEE</span>',
         'footer-msg'      => 'This is an official personal website of Ratinan Lee. He is a senior software engineer and technology lead based in Singapore and Bangkok.',
-        'useful-links'    => 'Useful Links',
         'change-language' => 'Change Language',
+        'menu'            => 'Menu',
+        'groups'          => [
+            'work'    => 'Work',
+            'contact' => 'Contact',
+            'life'    => 'Life',
+        ],
         'pages'           => [
             'home'          => 'About Ratinan',
             'personal-life' => 'Personal Life',

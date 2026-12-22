@@ -175,7 +175,7 @@ $reviews = [
 $review_groups = ['LinkedIn' => $reviews['linkedin'], 'Letter of Recommendation' => $reviews['letter'], 'FastWork' => $reviews['fastwork']];
 ?>
 <div class="page">
-    <?php $slug = "portfolio"; $page_title = lang('Home.sections.portfolio.title'); include "_top_menu.php"; ?>
+    <?php $slug = "portfolio"; include "_top_menu.php"; ?>
 
     <header>
         <img src="<?= base_url('assets/img/portfolio-page/banner.webp') ?>" class="banner" alt="">

@@ -4,8 +4,13 @@ return [
         'website-name'    => '力川エイキン',
         'site-name-head'  => '力川<span style="color:#a00">エイキン</span>',
         'footer-msg'      => 'これは力川エイキンの公式個人サイトです。彼はシンガポールとバンコクを拠点とするシニアソフトウェアエンジニア兼テクノロジーリードです。',
-        'useful-links'    => '便利なリンク',
         'change-language' => '言語を変更',
+        'menu'            => 'メニュー',
+        'groups'          => [
+            'work'    => '仕事',
+            'contact' => '連絡先',
+            'life'    => 'ライフ',
+        ],
         'pages'           => [
             'home'          => 'エイキンについて',
             'personal-life' => 'プライベート',

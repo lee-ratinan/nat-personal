@@ -135,7 +135,7 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
 };
 ?>
 <div class="page">
-    <?php $slug = "certifications"; $page_title = lang('Certifications.title'); include "_top_menu.php"; ?>
+    <?php $slug = "certifications"; include "_top_menu.php"; ?>
 
     <header class="page-head">
         <h1><?= lang('Certifications.title') ?></h1>

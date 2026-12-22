@@ -4,8 +4,13 @@ return [
         'website-name'    => '李榮欽的網站',
         'site-name-head'  => '李<span style="color:#1B9431">榮欽</span>',
         'footer-msg'      => '這是李榮欽的官方個人網站。他是一位常駐新加坡與曼谷的資深軟體工程師與技術領導者。',
-        'useful-links'    => '實用連結',
         'change-language' => '切換語言',
+        'menu'            => '選單',
+        'groups'          => [
+            'work'    => '工作',
+            'contact' => '聯絡',
+            'life'    => '生活',
+        ],
         'pages'           => [
             'home'          => '關於榮欽',
             'personal-life' => '個人生活',
