@@ -34,6 +34,9 @@ body {
 /* body carries the locale as its class */
 body.en, body.vi, body.id, body.es { font-family: "Noto Serif", serif; }
 body.th { font-family: "Sarabun", sans-serif; }
+/* English headings and navigation: Oswald (body.en outranks the tight serif letter-spacing on titles) */
+body.en h1, body.en h2, body.en h3,
+.en .topbar, .en .tabs, .en .page-foot { font-family: "Oswald", sans-serif; letter-spacing: .01em; }
 /* Thai headings and navigation: Noto Sans Thai, SemiCondensed (wdth 87.5) */
 .th h1, .th h2, .th h3,
 .th .topbar, .th .tabs, .th .page-foot { font-family: "Noto Sans Thai", sans-serif; font-stretch: 87.5%; }

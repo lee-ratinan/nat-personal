@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <?php if (in_array($locale, ['en', 'vi', 'id', 'es', 'art-x-navi'])) : ?>
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap"
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap"
               rel="stylesheet">
     <?php elseif ('th' == $locale) : ?>
         <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wdth,wght@87.5,100..900&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -139,7 +139,7 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
 
     <header class="page-head">
         <h1><?= lang('Certifications.title') ?></h1>
-        <p>Updated <?= date('j M Y', strtotime($max_date)) ?></p>
+        <p><?= format_date([$max_date], $locale) ?></p>
     </header>
 
     <main>
