@@ -265,6 +265,21 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
 </div>
 </body>
 <script>
+    // After the tracks wrap: stop the line at each row's end, and pull hover cards back inside the page
+    function fitTracks() {
+        const edge = document.querySelector('main').getBoundingClientRect().right;
+        document.querySelectorAll('.step').forEach(function (step) {
+            const next = step.nextElementSibling;
+            step.classList.toggle('row-end', !!next && next.offsetTop > step.offsetTop);
+            const card = step.querySelector('.step-detail');
+            card.style.marginLeft = '';
+            card.style.marginLeft = Math.min(0, edge - card.getBoundingClientRect().right) + 'px';
+        });
+    }
+    window.addEventListener('load', fitTracks);
+    window.addEventListener('resize', fitTracks);
+    document.fonts.ready.then(fitTracks);
+
     document.addEventListener("DOMContentLoaded", function () {
         const filter = document.getElementById('cert-filter');
         let currentState = 'all';
