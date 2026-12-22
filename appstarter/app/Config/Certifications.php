@@ -36,7 +36,7 @@ class Certifications extends BaseConfig
     /**
      * No completed_date = future plan. Badges and the featured lists are shown in this order.
      * Optional: track_extra (shown below the main line), badge_image + badge_link, badge_tag ('advanced'),
-     * on (pages that also feature it: 'home', 'card', 'portfolio').
+     * on (pages that also feature it: 'card', 'portfolio', or 'home' for "Studying next", which hides it once it has a completed_date).
      */
     public array $items = [
         'psm-aie'                  => [
@@ -51,7 +51,7 @@ class Certifications extends BaseConfig
             'track_extra'          => true,
             'badge_image'          => 'psm-aie.webp',
             'badge_link'           => 'https://www.credly.com/badges/d2b2a635-20b1-461f-9ddb-fc60f9bc1127',
-            'on'                   => ['home', 'card', 'portfolio'],
+            'on'                   => ['card', 'portfolio'],
         ],
         'psm-i'                    => [
             'certification_type'   => 'professional',
@@ -78,7 +78,7 @@ class Certifications extends BaseConfig
             'badge_image'          => 'psm-ii.webp',
             'badge_link'           => 'https://www.credly.com/badges/ce16e50d-4345-4a90-ad02-a447f259ebec',
             'badge_tag'            => 'advanced',
-            'on'                   => ['home', 'card', 'portfolio'],
+            'on'                   => ['card', 'portfolio'],
         ],
         'pspo-i'                   => [
             'certification_type'   => 'professional',
@@ -105,7 +105,7 @@ class Certifications extends BaseConfig
             'badge_image'          => 'pspo-ii.webp',
             'badge_link'           => 'https://www.credly.com/badges/45b01461-905e-4fe1-8357-00ca88e4b810',
             'badge_tag'            => 'advanced',
-            'on'                   => ['home', 'card', 'portfolio'],
+            'on'                   => ['card', 'portfolio'],
         ],
         'csm'                      => [
             'certification_type'   => 'professional',
@@ -119,7 +119,7 @@ class Certifications extends BaseConfig
             'track_extra'          => true,
             'badge_image'          => 'csm.webp',
             'badge_link'           => 'https://www.scrumalliance.org/members/1729850',
-            'on'                   => ['home', 'card', 'portfolio'],
+            'on'                   => ['card', 'portfolio'],
         ],
         'google-prompting'         => [
             'certification_type' => 'professional',
@@ -130,7 +130,7 @@ class Certifications extends BaseConfig
             'track_extra'        => true,
             'badge_image'        => 'google_pe.webp',
             'badge_link'         => 'https://www.credly.com/badges/d8a998c4-662c-487b-acce-a7d4a7f5cf15',
-            'on'                 => ['home', 'portfolio'],
+            'on'                 => ['portfolio'],
         ],
         'google-pm'                => [
             'certification_type' => 'professional',
@@ -140,7 +140,7 @@ class Certifications extends BaseConfig
             'certification_link' => 'https://drive.google.com/file/d/10awMV64SaHAWuO0upOjSokFS06CcOLn6/view?usp=sharing',
             'badge_image'        => 'google_pm.webp',
             'badge_link'         => 'https://www.credly.com/badges/ae58262f-01ba-4886-b93d-4359646a8152',
-            'on'                 => ['home', 'portfolio'],
+            'on'                 => ['portfolio'],
         ],
         'google-ai-essentials'     => [
             'certification_type' => 'professional',
@@ -151,7 +151,7 @@ class Certifications extends BaseConfig
             'track_extra'        => true,
             'badge_image'        => 'google_aie.webp',
             'badge_link'         => 'https://www.credly.com/badges/143271c6-2815-40cb-a381-4f4e479f47b7',
-            'on'                 => ['home', 'card', 'portfolio'],
+            'on'                 => ['card', 'portfolio'],
         ],
         'google-ux'                => [
             'certification_type' => 'professional',
@@ -161,7 +161,7 @@ class Certifications extends BaseConfig
             'certification_link' => 'https://drive.google.com/file/d/10ouk8JgocsF2Ja2-1rYETea8xWnhzccx/view?usp=sharing',
             'badge_image'        => 'google_uxd.webp',
             'badge_link'         => 'https://www.credly.com/badges/f668d4fd-1d12-4ac6-8aef-9e82e5893857',
-            'on'                 => ['home', 'portfolio'],
+            'on'                 => ['portfolio'],
         ],
         'google-data'              => [
             'certification_type' => 'professional',
@@ -171,7 +171,7 @@ class Certifications extends BaseConfig
             'certification_link' => 'https://drive.google.com/file/d/10lrFQfwTKMfPK3p3YzQHInBL7FQ3bLSd/view?usp=sharing',
             'badge_image'        => 'google_da.webp',
             'badge_link'         => 'https://www.credly.com/badges/1ceac238-28ac-40d4-a92e-d4a52c4bd1e7',
-            'on'                 => ['home', 'portfolio'],
+            'on'                 => ['portfolio'],
         ],
         'google-ai-fundamentals'   => [
             'certification_type' => 'professional',
@@ -256,12 +256,13 @@ class Certifications extends BaseConfig
             'completed_date'     => '2026-12-16',
             'certification_link' => 'https://drive.google.com/file/d/19PBwg7geolO0SFSmcrna4Y8MXs8fVbdt/view?usp=sharing',
             'track_extra'        => true,
-            'on'                 => ['home', 'portfolio'],
+            'on'                 => ['portfolio'],
         ],
         'google-people-management' => [
             'certification_type' => 'professional',
             'track'              => 'google',
             'institution'        => 'google',
+            'on'                 => ['home'],
         ],
         'psm-iii'                  => [
             'certification_type' => 'professional',
@@ -420,6 +421,7 @@ class Certifications extends BaseConfig
             'certification_type' => 'language',
             'track'              => 'japanese',
             'institution'        => 'jf',
+            'on'                 => ['home'],
         ],
         'jlpt-n4'                  => [
             'certification_type' => 'language',

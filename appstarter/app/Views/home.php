@@ -14,378 +14,154 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <?php if ('en' == $locale) : ?>
-        <link href="https://fonts.googleapis.com/css2?family=Story+Script&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
     <?php elseif ('th' == $locale) : ?>
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&family=Sriracha&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wdth,wght@87.5,100..900&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <?php elseif ('zh-TW' == $locale) : ?>
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&family=Stick&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@100..900&display=swap" rel="stylesheet">
     <?php elseif ('ja' == $locale) : ?>
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200..900&family=Yusei+Magic&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@100..900&display=swap" rel="stylesheet">
     <?php else : ?>
         <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Shavian&display=swap" rel="stylesheet">
     <?php endif; ?>
     <!-- Vendor CSS Files -->
     <link href="<?= base_url('assets/vendor/bootstrap/css/bootstrap.min.css') ?>" rel="stylesheet">
-    <link href="<?= base_url('assets/vendor/bootstrap-icons/bootstrap-icons.css') ?>" rel="stylesheet">
-    <link href="<?= base_url('assets/vendor/aos/aos.css') ?>" rel="stylesheet">
-    <link href="<?= base_url('assets/vendor/glightbox/css/glightbox.min.css') ?>" rel="stylesheet">
-    <link href="<?= base_url('assets/vendor/swiper/swiper-bundle.min.css') ?>" rel="stylesheet">
-    <!-- Main CSS File -->
-    <link href="<?= base_url('assets/css/main.min.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/main.min.css') ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/vendor/fontawesome-free-7.1.0-web/css/all.min.css') ?>" rel="stylesheet">
     <!-- hreflang -->
     <link rel="alternate" hreflang="en" href="<?= base_url('en') ?>"/>
     <link rel="alternate" hreflang="th" href="<?= base_url('th') ?>"/>
     <link rel="alternate" hreflang="ja" href="<?= base_url('ja') ?>"/>
     <link rel="alternate" hreflang="zh-TW" href="<?= base_url('zh-TW') ?>"/>
+    <link rel="alternate" hreflang="en-Shaw" href="<?= base_url('en-Shaw') ?>"/>
     <link rel="alternate" hreflang="x-default" href="<?= base_url() ?>"/>
     <link rel="canonical" href="<?= current_url() ?>">
-    <!-- =======================================================
-    * Template Name: Craftivo
-    * Template URL: https://bootstrapmade.com/craftivo-bootstrap-portfolio-template/
-    * Updated: Oct 04 2025 with Bootstrap v5.3.8
-    * Author: BootstrapMade.com
-    * License: https://bootstrapmade.com/license/
-    ======================================================== -->
+    <link href="<?= base_url('assets/css/minimal.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/minimal.css') ?>" rel="stylesheet">
+    <script>
+        function applySystemTheme(e) {
+            const isDark = e.matches;
+            document.documentElement.setAttribute('data-bs-theme', isDark ? 'dark' : 'light');
+        }
+        const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        applySystemTheme(colorSchemeQuery);
+        colorSchemeQuery.addEventListener('change', applySystemTheme);
+    </script>
 </head>
-<body class="index-page <?= $locale ?>">
 <?php
 $experience_years = date('Y') - 2012;
-include "_header.php";
+$occupations      = array_map('trim', explode(',', lang('Home.sections.home.occupations')));
+$comma            = get_comma($locale);
+// Chinese and Japanese take no space after the subject
+$i_am  = lang('Home.sections.home.i-am-a') . (in_array($locale, ['ja', 'zh-TW']) ? '' : ' ') . implode($comma, $occupations);
+$facts = [
+    lang('Home.sections.about.counts.certificates') => count(array_column(certification_rows(), 'completed_date')), // future plans have no date
+];
+foreach (lang('Home.sections.about.boxes') as $i => $box) {
+    $facts[$box['label']] = lang('Home.sections.about.boxes.' . $i . '.value', [$experience_years]);
+}
+$studying = array_filter(certification_rows('home'), fn($cert) => empty($cert['completed_date']));
 ?>
-<main class="main">
-    <!-- Hero Section -->
-    <section id="hero" class="hero section dark-background">
-        <picture data-aos="fade-in">
-            <source media="(min-width: 768px)" srcset="<?= base_url('assets/img/profile/profile-hero.webp') ?>">
-            <img src="<?= base_url('assets/img/profile/profile-hero-mobile.webp') ?>" alt="Hero Image" />
-        </picture>
-        <div class="container" data-aos="fade-up" data-aos-delay="100">
-            <div class="row justify-content-center">
-                <div class="col-lg-8 text-center">
-                    <h2><?= lang('Home.sections.home.greetings') ?></h2>
-                    <p><?= lang('Home.sections.home.i-am-a') ?> <span class="typed" data-typed-items="<?= lang('Home.sections.home.occupations') ?>"></span><span class="typed-cursor" aria-hidden="true"></span></p>
-                    <div class="social-links">
-                        <a href="https://www.linkedin.com/in/ratinanlee" target="_blank"><i class="bi bi-linkedin"></i></a>
-                        <a href="https://github.com/lee-ratinan" target="_blank"><i class="bi bi-github"></i></a>
-                        <a href="https://www.instagram.com/ratinanlee/" target="_blank"><i class="bi bi-instagram"></i></a>
-                    </div>
-                </div>
+<body class="<?= $locale ?>">
+<header class="photo-hero home-hero">
+    <div class="page">
+        <?php include "_top_menu.php"; ?>
+    </div>
+    <div class="page photo-hero-text">
+        <h1><?= lang('Home.sections.home.greetings') ?></h1>
+        <p class="visually-hidden"><?= $i_am ?></p>
+        <p aria-hidden="true"><?= lang('Home.sections.home.i-am-a') ?> <span id="typed"></span></p>
+        <p class="profile-links">
+            <a href="https://www.linkedin.com/in/ratinanlee" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+            <a href="https://github.com/lee-ratinan" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+            <a href="https://www.instagram.com/ratinanlee/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i>Instagram</a>
+        </p>
+    </div>
+</header>
+<div class="page">
+    <main>
+        <section id="about" class="home-about">
+            <div>
+                <h2><?= lang('Home.sections.about.about-me') ?></h2>
+                <p class="home-lede"><?= lang('Home.sections.about.main-paragraph') ?></p>
+                <h3><?= lang('Home.sections.about.secondary.title') ?></h3>
+                <p><?= lang('Home.sections.about.secondary.paragraph-1') ?></p>
+                <p><?= lang('Home.sections.about.secondary.paragraph-2') ?></p>
             </div>
-        </div>
-    </section><!-- /Hero Section -->
-    <!-- About Section -->
-    <section id="about" class="about section">
-        <!-- Section Title -->
-        <div class="container section-title" data-aos="fade-up">
-            <span class="subtitle"><?= lang('Home.numbers.1') ?></span>
-            <h2><?= lang('Home.sections.about.about-me') ?></h2>
-            <p><?= lang('Home.sections.about.main-paragraph') ?></p>
-        </div><!-- End Section Title -->
-        <div class="container" data-aos="fade-up" data-aos-delay="100">
-            <div class="row gy-5">
-                <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="150">
-                    <div class="profile-card">
-                        <div class="profile-header">
-                            <div class="profile-avatar">
-                                <img src="<?= base_url('assets/img/profile/profile-img.webp') ?>" class="img-fluid" alt="<?= lang('Home.sections.about.ratinan-lee') ?>">
-                                <div class="status-indicator"></div>
-                            </div>
-                            <h3><?= lang('Home.sections.about.ratinan-lee') ?></h3>
-                            <span class="role"><?= lang('Home.sections.about.main-occupations') ?></span>
-                            <div class="rating">
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <span>5.0</span>
-                            </div>
-                        </div>
-                        <div class="profile-stats">
-                            <div class="stat-item">
-                                <h4>20+</h4>
-                                <p><?= lang('Home.sections.about.counts.products') ?></p>
-                            </div>
-                            <div class="stat-item">
-                                <h4><?= $experience_years ?>+</h4>
-                                <p><?= lang('Home.sections.about.counts.years') ?></p>
-                            </div>
-                            <div class="stat-item">
-                                <h4><?= count(array_column(certification_rows(), 'completed_date')) // future plans have no date ?></h4>
-                                <p><?= lang('Home.sections.about.counts.certificates') ?></p>
-                            </div>
-                        </div>
-                        <div class="profile-actions">
-                            <a href="#" class="btn-primary d-none"><i class="bi bi-download"></i> <?= lang('Home.sections.about.download-cv') ?></a>
-                            <a href="<?= base_url($locale . '/business-card') ?>" class="btn-secondary"><i class="bi bi-envelope"></i> <?= lang('Home.sections.contact.title') ?></a>
-                        </div>
-                        <div class="social-connect">
-                            <a href="https://www.linkedin.com/in/ratinanlee" target="_blank"><i class="bi bi-linkedin"></i></a>
-                            <a href="https://github.com/lee-ratinan" target="_blank"><i class="bi bi-github"></i></a>
-                            <a href="https://www.instagram.com/ratinanlee/" target="_blank"><i class="bi bi-instagram"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-8" data-aos="fade-left" data-aos-delay="200">
-                    <div class="content-wrapper">
-                        <div class="bio-section">
-                            <div class="section-tag"><?= lang('Home.sections.about.about-me') ?></div>
-                            <h2><?= lang('Home.sections.about.secondary.title') ?></h2>
-                            <p><?= lang('Home.sections.about.secondary.paragraph-1') ?></p>
-                            <p><?= lang('Home.sections.about.secondary.paragraph-2') ?></p>
-                        </div>
-                        <div class="details-grid">
-                            <div class="detail-item" data-aos="fade-up" data-aos-delay="250">
-                                <i class="bi bi-briefcase"></i>
-                                <div class="detail-content">
-                                    <span><?= lang('Home.sections.about.boxes.1.label') ?></span>
-                                    <strong><?= lang('Home.sections.about.boxes.1.value', [$experience_years]) ?></strong>
-                                </div>
-                            </div>
-                            <div class="detail-item" data-aos="fade-up" data-aos-delay="300">
-                                <i class="bi bi-mortarboard"></i>
-                                <div class="detail-content">
-                                    <span><?= lang('Home.sections.about.boxes.2.label') ?></span>
-                                    <strong><?= lang('Home.sections.about.boxes.2.value') ?></strong>
-                                </div>
-                            </div>
-                            <div class="detail-item" data-aos="fade-up" data-aos-delay="350">
-                                <i class="bi bi-geo-alt"></i>
-                                <div class="detail-content">
-                                    <span><?= lang('Home.sections.about.boxes.3.label') ?></span>
-                                    <strong><?= lang('Home.sections.about.boxes.3.value') ?></strong>
-                                </div>
-                            </div>
-                            <div class="detail-item" data-aos="fade-up" data-aos-delay="200">
-                                <i class="bi bi-calendar-check"></i>
-                                <div class="detail-content">
-                                    <span><?= lang('Home.sections.about.boxes.4.label') ?></span>
-                                    <strong><?= lang('Home.sections.about.boxes.4.value') ?></strong>
-                                </div>
-                            </div>
-                            <div class="detail-item" data-aos="fade-up" data-aos-delay="350">
-                                <i class="bi bi-translate"></i>
-                                <div class="detail-content">
-                                    <span><?= lang('Home.sections.about.boxes.5.label') ?></span>
-                                    <strong><?= lang('Home.sections.about.boxes.5.value') ?></strong>
-                                </div>
-                            </div>
-                            <div class="detail-item" data-aos="fade-up" data-aos-delay="200">
-                                <i class="bi bi-person-vcard"></i>
-                                <div class="detail-content">
-                                    <span><?= lang('Home.sections.about.boxes.6.label') ?></span>
-                                    <strong><?= lang('Home.sections.about.boxes.6.value') ?></strong>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div>
+                <img class="mx-auto" src="<?= base_url('assets/img/profile/profile-img.webp') ?>" width="876" height="876" alt="<?= lang('Home.sections.about.ratinan-lee') ?>">
+                <dl>
+                    <?php foreach ($facts as $label => $value) : ?>
+                        <div><dt><?= $label ?></dt><dd><?= $value ?></dd></div>
+                    <?php endforeach; ?>
+                </dl>
             </div>
-        </div>
-    </section><!-- /About Section -->
-    <!-- Resume Section -->
-    <section id="resume" class="resume section">
-        <!-- Section Title -->
-        <div class="container section-title" data-aos="fade-up">
-            <span class="subtitle"><?= lang('Home.numbers.2') ?></span>
-            <h2><?= lang('Home.sections.resume.title') ?></h2>
-        </div><!-- End Section Title -->
-        <div class="container" data-aos="fade-up" data-aos-delay="100">
-            <div class="row gy-5">
-                <div class="col-lg-6">
-                    <div class="experience-section">
-                        <div class="section-header" data-aos="fade-right" data-aos-delay="200">
-                            <div class="header-content">
-                                <span class="section-badge"><?= lang('Home.sections.resume.experience.label') ?></span>
-                                <h2><?= lang('Home.sections.resume.experience.title') ?></h2>
-                            </div>
-                        </div>
-                        <div class="experience-cards">
-                            <div class="exp-card featured" data-aos="zoom-in" data-aos-delay="300">
-                                <div class="card-header">
-                                    <div class="company-logo">
-                                        <i class="bi bi-buildings"></i>
-                                    </div>
-                                    <div class="period-badge"><?= lang('Home.sections.resume.experience.records.1.current') ?></div>
-                                </div>
-                                <div class="card-body">
-                                    <h3><?= lang('Home.sections.resume.experience.records.1.title') ?></h3>
-                                    <p class="company-name"><?= lang('Home.sections.resume.experience.records.1.companies') ?></p>
-                                    <span class="duration"><?= calculate_years(lang('Home.sections.resume.experience.records.1.year'), $locale, ' - ') ?></span>
-                                    <p class="description"><?= lang('Home.sections.resume.experience.records.1.paragraph') ?></p>
-                                    <div class="skills-tags">
-                                        <span class="skill-tag"><?= lang('Home.sections.resume.experience.records.1.tags.1') ?></span>
-                                        <span class="skill-tag"><?= lang('Home.sections.resume.experience.records.1.tags.2') ?></span>
-                                        <span class="skill-tag"><?= lang('Home.sections.resume.experience.records.1.tags.3') ?></span>
-                                        <span class="skill-tag"><?= lang('Home.sections.resume.experience.records.1.tags.4') ?></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="exp-card" data-aos="zoom-in" data-aos-delay="350">
-                                <div class="card-header">
-                                    <div class="company-logo">
-                                        <i class="bi bi-laptop"></i>
-                                    </div>
-                                </div>
-                                <div class="card-body">
-                                    <h3><?= lang('Home.sections.resume.experience.records.2.title') ?></h3>
-                                    <p class="company-name"><?= lang('Home.sections.resume.experience.records.2.companies') ?></p>
-                                    <span class="duration"><?= calculate_years(lang('Home.sections.resume.experience.records.2.year'), $locale, ' - ') ?></span>
-                                    <p class="description"><?= lang('Home.sections.resume.experience.records.2.paragraph') ?></p>
-                                    <div class="skills-tags">
-                                        <span class="skill-tag"><?= lang('Home.sections.resume.experience.records.2.tags.1') ?></span>
-                                        <span class="skill-tag"><?= lang('Home.sections.resume.experience.records.2.tags.2') ?></span>
-                                        <span class="skill-tag"><?= lang('Home.sections.resume.experience.records.2.tags.3') ?></span>
-                                        <span class="skill-tag"><?= lang('Home.sections.resume.experience.records.2.tags.4') ?></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="exp-card" data-aos="zoom-in" data-aos-delay="400">
-                                <div class="card-header">
-                                    <div class="company-logo">
-                                        <i class="bi bi-keyboard"></i>
-                                    </div>
-                                </div>
-                                <div class="card-body">
-                                    <h3><?= lang('Home.sections.resume.experience.records.3.title') ?></h3>
-                                    <p class="company-name"><?= lang('Home.sections.resume.experience.records.3.companies') ?></p>
-                                    <span class="duration"><?= calculate_years(lang('Home.sections.resume.experience.records.3.year'), $locale, ' - ') ?></span>
-                                    <p class="description"><?= lang('Home.sections.resume.experience.records.3.paragraph') ?></p>
-                                    <div class="skills-tags">
-                                        <span class="skill-tag"><?= lang('Home.sections.resume.experience.records.3.tags.1') ?></span>
-                                        <span class="skill-tag"><?= lang('Home.sections.resume.experience.records.3.tags.2') ?></span>
-                                        <span class="skill-tag"><?= lang('Home.sections.resume.experience.records.3.tags.3') ?></span>
-                                        <span class="skill-tag"><?= lang('Home.sections.resume.experience.records.3.tags.4') ?></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+        </section>
+
+        <section id="now">
+            <h2><?= lang('Home.sections.now.title') ?></h2>
+            <dl class="now">
+                <div>
+                    <dt><?= lang('Home.sections.now.work') ?></dt>
+                    <dd><?= lang('Home.sections.resume.experience.records.1.title') ?></dd>
+                    <dd class="muted"><?= lang('Home.sections.now.career', [$experience_years]) ?></dd>
+                    <dd><a href="<?= base_url($locale . '/portfolio') ?>"><?= lang('Home.sections.portfolio.title') ?></a></dd>
                 </div>
-                <div class="col-lg-6">
-                    <div class="education-section">
-                        <div class="section-header" data-aos="fade-left" data-aos-delay="200">
-                            <div class="header-content">
-                                <span class="section-badge"><?= lang('Home.sections.resume.education.label') ?></span>
-                                <h2><?= lang('Home.sections.resume.education.title') ?></h2>
-                                <a class="btn btn-outline-success rounded-pill" href="<?= base_url($locale . '/certifications') ?>"><?= lang('Certifications.title') ?> <i class="bi bi-arrow-right-circle"></i></a>
-                            </div>
-                        </div>
-                        <?php
-                        $certs = certification_rows('home');
-                        usort($certs, fn($a, $b) => strcmp($b['completed_date'], $a['completed_date'])); // newest first
-                        $cert_years = array_map(fn($cert) => (int) $cert['completed_date'], $certs);
-                        ?>
-                        <div class="education-timeline" data-aos="fade-left" data-aos-delay="300">
-                            <div class="timeline-track">
-                                <div class="timeline-item">
-                                    <div class="timeline-marker">
-                                        <i class="bi bi-patch-check-fill"></i>
-                                    </div>
-                                    <div class="timeline-content">
-                                        <div class="education-meta">
-                                            <span class="year-range"><?= calculate_years([min($cert_years), max($cert_years)], $locale, ' - ') ?></span>
-                                            <span class="degree-level"><?= lang('Home.sections.resume.education.records.certificates.label') ?></span>
-                                        </div>
-                                        <h4><?= lang('Home.sections.resume.education.records.certificates.title') ?></h4>
-                                        <div class="certifications-list">
-                                            <?php foreach ($certs as $i => $cert) : ?>
-                                                <div class="cert-item">
-                                                    <span class="cert-name"><?= $cert['certification_title'] ?></span>
-                                                    <span class="cert-year"><?= calculate_years([$cert_years[$i]], $locale) ?></span>
-                                                </div>
-                                            <?php endforeach ?>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="timeline-item">
-                                    <div class="timeline-marker">
-                                        <i class="bi bi-mortarboard-fill"></i>
-                                    </div>
-                                    <div class="timeline-content">
-                                        <div class="education-meta">
-                                            <span class="year-range"><?= calculate_years([2014, 2015], $locale, ' - ') ?></span>
-                                            <span class="degree-level"><?= lang('Home.sections.resume.education.records.masters.label') ?></span>
-                                        </div>
-                                        <h4><?= lang('Home.sections.resume.education.records.masters.title') ?></h4>
-                                        <p class="institution"><?= lang('Home.sections.resume.education.records.masters.university') ?></p>
-                                        <p class="description"><?= lang('Home.sections.resume.education.records.masters.paragraph') ?></p>
-                                    </div>
-                                </div>
-                                <div class="timeline-item">
-                                    <div class="timeline-marker">
-                                        <i class="bi bi-mortarboard-fill"></i>
-                                    </div>
-                                    <div class="timeline-content">
-                                        <div class="education-meta">
-                                            <span class="year-range"><?= calculate_years([2008, 2012], $locale, ' - ') ?></span>
-                                            <span class="degree-level"><?= lang('Home.sections.resume.education.records.bachelor.label') ?></span>
-                                        </div>
-                                        <h4><?= lang('Home.sections.resume.education.records.bachelor.title') ?></h4>
-                                        <p class="institution"><?= lang('Home.sections.resume.education.records.bachelor.university') ?></p>
-                                        <p class="description"><?= lang('Home.sections.resume.education.records.bachelor.paragraph') ?></p>
-                                        <div class="achievement">
-                                            <i class="bi bi-award"></i>
-                                            <span><?= lang('Home.sections.resume.education.records.bachelor.honors') ?></span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                <?php if ($studying) : ?>
+                    <div>
+                        <dt><?= lang('Home.sections.now.study') ?></dt>
+                        <dd>&middot; <?= implode('<br>&middot; ', array_column($studying, 'certification_title')) ?></dd>
+                        <dd><a href="<?= base_url($locale . '/certifications') ?>"><?= lang('Certifications.title') ?></a></dd>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section><!-- /Resume Section -->
-    <!-- Services Section -->
-    <section id="services" class="services section">
-        <!-- Section Title -->
-        <div class="container section-title" data-aos="fade-up">
-            <span class="subtitle"><?= lang('Home.numbers.3') ?></span>
-            <h2><?= lang('Home.sections.services.title') ?></h2>
-        </div><!-- End Section Title -->
-        <div class="container" data-aos="fade-up" data-aos-delay="100">
-            <div class="row gy-4">
-                <?php
-                $icons = [
-                        'kanban', // leadership + management
-                        'palette', // system analysis design
-                        'code-slash', // development
-                        'megaphone'  // coaching
-                ];
-                ?>
-                <?php for ($i = 0; $i < 4; $i++) : ?>
-                    <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="<?= $i + 1 ?>00">
-                        <div class="service-item">
-                            <?php if (0 == $i) : ?>
-                                <div class="featured-tag"><?= lang('Home.sections.services.featured') ?></div><?php endif ?>
-                            <div class="icon-wrapper">
-                                <i class="bi bi-<?= $icons[$i] ?>"></i>
-                            </div>
-                            <h4><?= lang('Home.sections.services.list.' . $i . '.item') ?></h4>
-                            <p><?= lang('Home.sections.services.list.' . $i . '.description') ?></p>
-                        </div>
+                <?php endif; ?>
+                <?php if ($wishes_left) : ?>
+                    <div>
+                        <dt><?= lang('Home.sections.now.travel') ?></dt>
+                        <dd><?= lang('Home.sections.now.wishes', [$wishes_left]) ?></dd>
+                        <dd><a href="<?= base_url($locale . '/personal-life#bucket-list') ?>"><?= lang('Home.system.pages.personal-life') ?></a></dd>
                     </div>
-                <?php endfor; ?>
+                <?php endif; ?>
+            </dl>
+        </section>
+
+        <section>
+            <figure class="pull">
+                <blockquote lang="en">“I’ve no doubt that Nat will always value add to whichever team he works with or manages.”</blockquote>
+                <figcaption>I. Tan, Secretlab<br><a href="<?= base_url($locale . '/portfolio#tab-reviews') ?>"><?= lang('Portfolio.reviews.title') ?></a></figcaption>
+            </figure>
+        </section>
+
+        <section id="latest">
+            <h2><?= lang('PersonalLife.sections.gallery.filters.latest') ?></h2>
+            <div class="tiles">
+                <?php if ($trip) : ?>
+                    <a class="tile" href="<?= base_url($locale . '/personal-life#gallery') ?>">
+                        <img src="<?= base_url('assets/img/gallery/' . $trip['code'] . '.webp') ?>" alt="" loading="lazy">
+                        <span class="tile-title"><?= esc($trip['title']) ?></span>
+                        <?php // month only: exact dates stay private ?>
+                        <span class="tile-meta"><?= format_date([substr($trip['dates'][0], 0, 7) . '-00'], $locale) ?><br><?= esc(implode($comma, array_map(fn($place) => lang('PersonalLife.locations.' . $place), $trip['locations']))) ?></span>
+                    </a>
+                <?php endif; ?>
+                <div id="wordpress-posts"></div>
             </div>
-            <div class="row mt-5">
-                <div class="col-12" data-aos="fade-up" data-aos-delay="200">
-                    <div class="cta-box">
-                        <div class="row align-items-center">
-                            <div class="col-lg-8">
-                                <h3><?= lang('Home.sections.services.cta-title') ?></h3>
-                                <p><?= lang('Home.sections.services.cta-paragraph') ?></p>
-                            </div>
-                            <div class="col-lg-4 text-lg-end text-center">
-                                <a href="<?= base_url($locale . '/business-card') ?>" class="cta-btn"><?= lang('Home.sections.services.cta') ?></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section><!-- /Services Section -->
-</main>
-<?php include "_footer.php"; ?>
+            <p class="more"><a href="<?= base_url($locale . '/blog') ?>"><?= lang('Portfolio.blog.title') ?></a></p>
+        </section>
+    </main>
+
+    <footer class="page-foot">
+        <?php include_once "_footer_menu.php"; ?>
+    </footer>
+</div>
+<?php include "_latest_posts.php"; ?>
+<script src="<?= base_url('assets/vendor/typed.js/typed.umd.js') ?>"></script>
+<script>
+    (() => {
+        // Without motion, the typed line shows its full text
+        const occupations = <?= json_encode($occupations) ?>;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.getElementById('typed').textContent = occupations.join('<?= $comma ?>');
+        } else {
+            new Typed('#typed', {strings: occupations, loop: true, typeSpeed: 100, backSpeed: 50, backDelay: 2000});
+        }
+    })();
+</script>
 </body>
 </html>

@@ -66,19 +66,19 @@ return [
                     'label' => 'Based in',
                     'value' => 'Singapore &amp; Bangkok'
                 ],
-                '4' => [
-                    'label' => 'Availability',
-                    'value' => 'Open to Work'
-                ],
-                '5' => [
-                    'label' => 'I speak',
-                    'value' => 'English (C2), Thai (native)<br>Japanese (beginner)'
-                ],
                 '6' => [
                     'label' => 'Nationality',
                     'value' => 'Thai'
                 ]
             ]
+        ],
+        'now'       => [
+            'title'  => 'Now',
+            'work'   => 'Work',
+            'study'  => 'Studying next',
+            'travel' => 'Travel',
+            'career' => '{0, number}+ years in fintech and e-commerce, from software engineer to team lead',
+            'wishes' => '{0, number} things left on my bucket list',
         ],
         'resume'    => [
             'title'      => 'Resume',

@@ -9,6 +9,7 @@ use App\Models\TripBucketListModel;
 use App\Models\TripLinkModel;
 use App\Models\TripMasterModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
+use CodeIgniter\Database\Exceptions\DatabaseException;
 use CodeIgniter\HTTP\RedirectResponse;
 
 class Home extends BaseController
@@ -1321,10 +1322,20 @@ class Home extends BaseController
      */
     public function index(): string
     {
-        $data = [
-            'slug'   => 'home',
-            'locale' => $this->request->getLocale()
+        $locale = $this->request->getLocale();
+        $data   = [
+            'slug'        => 'home',
+            'locale'      => $locale,
+            'trip'        => null,
+            'wishes_left' => 0,
         ];
+        try {
+            $data['trip']        = array_values((new TripMasterModel())->getGalleries($locale))[0] ?? null;
+            $done                = (new TripBucketListLogModel())->distinct()->select('bucket_list_id')->findAll();
+            $data['wishes_left'] = (new TripBucketListModel())->countAllResults() - count($done);
+        } catch (DatabaseException $e) {
+            log_message('error', 'Home page without trips: ' . $e->getMessage()); // the rest of the page needs no database
+        }
         return view('home', $data);
     }
 
