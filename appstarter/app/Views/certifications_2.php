@@ -121,7 +121,7 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
                     <span><?= $row['institution_name'] ?><?= empty($row['institution_native_name']) ? '' : ' (' . $row['institution_native_name'] . ')' ?><?= empty($row['country_code']) ? '' : get_comma($locale) . lang('Certifications.country.' . strtolower($row['country_code'])) ?></span>
                     <span><?= $done ? format_date([$row['completed_date']], $locale) : lang('Certifications.wishlisted') ?></span>
                 </span>
-                <span class="step-meta"><?php if (!empty($row['institution_code'])) : ?><span class="step-org"><?= $row['institution_code'] ?></span> &middot; <?php endif; ?><?= $done ? calculate_years([(int) substr($row['completed_date'], 0, 4)], $locale) : lang('Certifications.wishlisted') ?></span>
+                <span class="step-meta"><?php if (!empty($row['institution_code'])) : ?><span class="step-org"><?= $row['institution_code'] ?></span><br/><?php endif; ?><?= $done ? calculate_years([(int) substr($row['completed_date'], 0, 4)], $locale) : lang('Certifications.wishlisted') ?></span>
                 <?php if (!empty($row['result_value'])) : ?>
                     <span class="step-meta"><?= $row['result_value'] ?></span>
                 <?php endif; ?>
@@ -201,9 +201,9 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
 
         <section>
             <details class="all-records">
-                <summary><?= lang('Certifications.all-records') ?> (<?= count($cert_rows) ?>)</summary>
+                <summary><?= lang('Certifications.all-records') ?></summary>
                 <div class="segmented" id="cert-filter" role="group" aria-label="<?= lang('Certifications.hide-toggle') ?>">
-                    <button type="button" data-state="all" aria-pressed="true"><?= lang('Certifications.states.all') ?></button>
+                    <button type="button" data-state="all" aria-pressed="true"><?= lang('Certifications.states.all') ?> (<?= count($cert_rows) ?>)</button>
                     <button type="button" data-state="completed" aria-pressed="false"><?= lang('Certifications.states.completed') ?> (<?= count($done_dates) ?>)</button>
                     <button type="button" data-state="future" aria-pressed="false"><?= lang('Certifications.states.future') ?> (<?= count($cert_rows) - count($done_dates) ?>)</button>
                 </div>

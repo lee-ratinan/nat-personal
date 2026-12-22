@@ -91,7 +91,7 @@ return [
         'aws'              => 'AWS',
     ],
     'all-records' => 'รายการทั้งหมด',
-    'badges'      => 'เหรียญตราดิจิทัล',
+    'badges'      => 'เหรียญดิจิทัล',
     // keys match Config/Certifications.php
     'titles' => [
         'primary'     => 'ประถมศึกษา',
