@@ -1,27 +1,21 @@
 <?php
 /**
- * Convert year to Japanese Era
+ * Convert a date to its Japanese era year, e.g. 令和元年
+ * With only a year, the era at the end of that year is used (2019 = 令和元年).
  * @param int $year
- * @return string
+ * @param int $month
+ * @param int $day
+ * @return string empty before the Showa era
  */
-function japanese_year_converter (int $year): string
+function japanese_year_converter (int $year, int $month = 12, int $day = 31): string
 {
-    // 1. Reiwa Era (May 1, 2019 - Present)
-    if ($year >= 2019) {
-        $eraYear = $year - 2018;
-        $eraYear = ($eraYear == 1 ? "元" : $eraYear);
-        return "令和{$eraYear}年";
-    }
-    // 2. Heisei Era (Jan 8, 1989 - Apr 30, 2019)
-    if ($year >= 1989) {
-        $eraYear = $year - 1988;
-        $eraYear = ($eraYear == 1 ? "元" : $eraYear);
-        return "平成{$eraYear}年";
-    }
-    if ($year >= 1926) {
-        $eraYear = $year - 1925;
-        $eraYear = ($eraYear == 1 ? "元" : $eraYear);
-        return "昭和{$eraYear}年";
+    $eras = ['令和' => '2019-05-01', '平成' => '1989-01-08', '昭和' => '1926-12-25'];
+    $date = sprintf('%04d-%02d-%02d', $year, $month, $day);
+    foreach ($eras as $era => $start) {
+        if ($date >= $start) {
+            $era_year = $year - (int) $start + 1;
+            return $era . (1 == $era_year ? '元' : $era_year) . '年';
+        }
     }
     return '';
 }
@@ -89,80 +83,50 @@ function calculate_years (array $input_years, string $locale, string $separator 
 
 /**
  * Format dates
- * @param string[] $dates array of dates in YYYY-MM-DD or YYYY-MM-00 format
+ * @param string[] $dates array of dates in YYYY-MM-DD, or YYYY-MM-00 / YYYY-00-00 when the day / month is not known
  * @param string $locale accept all acceptable locales in this system
- * @param string $separator mainly accept ', ' and ' - ', the rest will not get fixed by the locale
+ * @param string $separator ', ' for a list or ' - ' for a range; a range within one year shows the year once
  * @return string
  */
 function format_date (array $dates, string $locale, string $separator = ', '): string
 {
-    $months = [
+    $months     = [
         'en'      => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
         'en-Shaw' => ['𐑡𐑨𐑯', '𐑓𐑧𐑚', '𐑥𐑸𐑗', '𐑱𐑐𐑮', '𐑥𐑱', '𐑡𐑵𐑯', '𐑡𐑩𐑤', '𐑷𐑜𐑩', '𐑕𐑧𐑐', '𐑪𐑒𐑑', '𐑯𐑴𐑝', '𐑛𐑦𐑕'],
         'th'      => ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
     ];
-    $year_adj = [
-        'en'      => 0,
-        'ja'      => 0,
-        'th'      => 543,
-        'zh-TW'   => -1911,
-        'en-Shaw' => 0
-    ];
-    $formats = [
-        'en'      => 'MMMM d, YYYY',
-        'en-Shaw' => 'd MMMM YYYY',
-        'th'      => 'd MMMM YYYY',
-        'zh-TW'   => 'YYYY年m月d日',
-        'ja'      => 'YYYY年m月d日',
-    ];
-    $ym_formats = [
-        'en'      => 'MMMM YYYY',
-        'en-Shaw' => 'MMMM YYYY',
-        'th'      => 'MMMM YYYY',
-        'zh-TW'   => 'YYYY年m月',
-        'ja'      => 'YYYY年m月',
-    ];
-    // fix separators
-    if (', ' == $separator && in_array($locale, ['zh-TW', 'ja'])) {
-        $separator = '、';
-    } else if (' - ' == $separator && 'ja' == $locale) {
-        $separator = '〜';
-    }
-    $outputs = [];
+    $year_first = in_array($locale, ['zh-TW', 'ja']);
+    $years      = [];
+    $days       = []; // month and day
     foreach ($dates as $date) {
-        $explode = explode('-', $date);
-        $yyyy    = intval($explode[0]) + $year_adj[$locale];
-        $mm      = intval($explode[1]);
-        if (0 == $mm) {
-            $outputs[] = calculate_years([$yyyy], $locale);
+        [$year, $month, $day] = array_map('intval', explode('-', $date)) + [0, 0, 0];
+        if (0 == $month) {
+            $years[] = calculate_years([$year], $locale);
+            $days[]  = '';
             continue;
         }
-        $mm_ind  = $mm-1;
-        $dd      = intval($explode[2]);
-        if (0 == $dd) {
-            $dd  = ''; // allow the situation when date is not set
-        }
-        if (in_array($locale, ['zh-TW', 'ja'])) {
-            if (0 < $dd) {
-                $dt = str_replace('YYYY', $yyyy, $formats[$locale]);
-                $dt = str_replace('m', $mm, $dt);
-                $outputs[] = str_replace('d', $dd, $dt);
-            } else {
-                $dt = str_replace('YYYY', $yyyy, $ym_formats[$locale]);
-                $outputs[] = str_replace('m', $mm, $dt);
-            }
+        $years[] = match ($locale) {
+            'ja'    => japanese_year_converter($year, $month, $day ?: 31) ?: $year . '年',
+            'zh-TW' => ($year - 1911) . '年',
+            'th'    => ' ' . ($year + 543),
+            'en'    => ($day ? ', ' : ' ') . $year,
+            default => ' ' . $year,
+        };
+        if ($year_first) {
+            $days[] = $month . '月' . ($day ? $day . '日' : '');
         } else {
-            if (0 < $dd) {
-                $dt = str_replace('YYYY', $yyyy, $formats[$locale]);
-                $dt = str_replace('MMMM', $months[$locale][$mm_ind], $dt);
-                $outputs[] = str_replace('d', $dd, $dt);
-            } else {
-                $dt = str_replace('YYYY', $yyyy, $ym_formats[$locale]);
-                $outputs[] = str_replace('MMMM', $months[$locale][$mm_ind], $dt);
-            }
+            $name   = $months[$locale][$month - 1];
+            $days[] = $day ? ('en' == $locale ? "$name $day" : "$day $name") : $name;
         }
     }
-    return implode($separator, $outputs);
+    // 令和8年8月2日〜8月5日, Aug 2 - Aug 5, 2026
+    if (' - ' == $separator && 2 == count($dates) && $years[0] === $years[1] && !in_array('', $days)) {
+        $years[$year_first ? 1 : 0] = '';
+    }
+    if ($year_first) {
+        $separator = [', ' => '、', ' - ' => '〜'][$separator] ?? $separator;
+    }
+    return implode($separator, array_map(fn($y, $d) => $year_first ? $y . $d : $d . $y, $years, $days));
 }
 
 /**
