@@ -28,6 +28,7 @@ return [
             'title'   => 'Travel Gallery',
             'heading' => 'Explore the World Through My Gallery',
             'filters' => [
+                'latest'         => 'Latest',
                 'all'            => 'All',
                 'southeast-asia' => 'Southeast Asia',
                 'east-asia'      => 'East Asia',

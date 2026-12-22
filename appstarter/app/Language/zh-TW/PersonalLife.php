@@ -28,6 +28,7 @@ return [
             'title'   => '旅遊相簿',
             'heading' => '透過我的相簿一起探索世界',
             'filters' => [
+                'latest'         => '最新',
                 'all'            => '全部',
                 'southeast-asia' => '東南亞',
                 'east-asia'      => '東亞',

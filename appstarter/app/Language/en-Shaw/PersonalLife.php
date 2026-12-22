@@ -28,6 +28,7 @@ return [
             'title'   => '𐑑𐑮𐑨𐑝𐑩𐑤 𐑜𐑨𐑤𐑼𐑦',
             'heading' => '𐑦𐑒𐑕𐑐𐑤𐑹 𐑞 𐑢𐑻𐑤𐑛 𐑔𐑮𐑵 𐑥𐑲 𐑜𐑨𐑤𐑼𐑦',
             'filters' => [
+                'latest'         => '𐑤𐑱𐑑𐑩𐑕𐑑',
                 'all'            => '𐑷𐑤',
                 'southeast-asia' => '𐑕𐑬𐑔𐑰𐑕𐑑 𐑱𐑠𐑩',
                 'east-asia'      => '𐑰𐑕𐑑 𐑱𐑠𐑩',

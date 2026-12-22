@@ -231,4 +231,5 @@ return [
     'advanced'       => '上級',
     'previous'       => '前へ',
     'next'           => '次へ',
+    'close'          => '閉じる',
 ];

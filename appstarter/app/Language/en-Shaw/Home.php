@@ -231,4 +231,5 @@ return [
     'advanced'       => '𐑩𐑛𐑝𐑨𐑯𐑕𐑑',
     'previous'       => '𐑐𐑮𐑰𐑝𐑾𐑕',
     'next'           => '𐑯𐑧𐑒𐑕𐑑',
+    'close'          => '𐑒𐑤𐑴𐑟',
 ];

@@ -1,6 +1,6 @@
 /*--------------------------------------------------------------
 # Minimal theme
-# Used by: certifications_2.php, portfolio_2.php, business_card_3.php, calendar_2.php
+# Used by: certifications_2.php, portfolio_2.php, business_card_3.php, calendar_2.php, personal_life.php
 # (main.css is the separate dark home-page theme; don't load both.)
 --------------------------------------------------------------*/
 
@@ -379,6 +379,93 @@ a.step-meta { color: var(--seal); }
 /* negative margin + overflow clips Google's footer bar under the embed */
 .embed { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
 .embed iframe { display: block; width: 100%; height: min(600px, 80vh); border: 0; margin-bottom: -25px; }
+
+/*--------------------------------------------------------------
+# Personal life page
+--------------------------------------------------------------*/
+/* the accent here is the sepia of the collage at the top, not the site blue */
+.life { --seal: #7d6118; }
+[data-bs-theme="dark"] .life { --seal: #d3b46a; }
+/* always dark, whatever the theme, because the text and menu sit on the photo */
+.life-hero {
+    --paper: #14181f; --ink: #fff; --muted: #eceef1; --line: rgba(255, 255, 255, .35); --tint: rgba(255, 255, 255, .15); --seal: #e6cb88;
+    display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; color: var(--ink);
+    background: linear-gradient(rgba(6, 6, 6, .65), rgba(6, 6, 6, .65)), url("../img/profile/profile-hero.webp") center / cover;
+}
+.life-hero > .page { width: 100%; }
+.life-greeting { margin: auto; padding-top: 2rem; padding-bottom: 5rem; text-align: center; }
+.life-greeting h1 { margin: 0 0 1rem; font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 300; line-height: 1.2; }
+.life-greeting p { font-size: 1.375rem; }
+.life-greeting .profile-links { justify-content: center; margin-top: 1.5rem; font-size: 1rem; }
+
+.life-about { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2rem 4rem; }
+.life-about h2 { grid-column: 1 / -1; margin: 0; }
+.life-about p { max-width: 38rem; }
+.life-about p:first-child { font-size: 1.125rem; }
+.life-about p:last-child { margin: 0; color: var(--muted); }
+.tally { margin: 0; }
+.tally div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: center; padding: .75rem 0; border-top: 1px solid var(--line); }
+.tally div:first-child { border-top: 0; padding-top: 0; }
+.tally dt { grid-column: 2; grid-row: 1; font-size: .875rem; font-weight: 500; line-height: 1.35; }
+.tally dt small { font-size: .8125rem; font-weight: 400; color: var(--muted); }
+.tally dd { grid-column: 1; margin: 0; font-size: 1.75rem; font-weight: 300; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.en .tally dd, .en .trip-year, .en .filters { font-family: "Oswald", sans-serif; }
+
+/* Filters: the .tabs device, but wrapping */
+.filters { display: flex; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.filters button {
+    border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: .875rem;
+    color: var(--muted); padding: .625rem .75rem; white-space: nowrap;
+}
+.filters button:hover { color: var(--ink); }
+.filters button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); background: var(--tint); }
+.filters span { margin-left: .25rem; font-size: .75rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+/* Trips: a time ruler. A year sits on the line where it begins; trips in the same year follow it. */
+.trips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+.trip { display: flex; flex-direction: column; }
+.trip-year { height: 2.5rem; font-size: 1.5rem; font-weight: 300; line-height: 2.5rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.trip:not(.year-start) .trip-year { visibility: hidden; }
+.trip > a { display: block; padding-top: .75rem; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.trip.year-start > a { box-shadow: 0 -1px 0 var(--ink); border-top-color: var(--ink); }
+.trip img, .wish img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; margin-bottom: .625rem; background: var(--tint); }
+.trip-title { display: block; font-weight: 500; line-height: 1.4; }
+.trip > a:hover .trip-title { color: var(--seal); }
+.trip-meta { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: .25rem; font-size: .8125rem; line-height: 1.5; color: var(--muted); }
+
+/* Bucket list: one row of photos per category, in the badge slider. A dashed frame is still waiting for its photo. */
+.wish-count { margin-left: .35rem; font-size: .875rem; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--muted); }
+.wish-head { display: flex; align-items: center; gap: 1.25rem; min-height: 2.75rem; margin: 1.75rem 0 .25rem; }
+.wish-head h3 { margin: 0; }
+.wish-head .cert-nav { flex: 1; margin: 0; }
+.wish { flex: 0 0 14rem; scroll-snap-align: start; }
+.wish > a { display: block; color: var(--ink); text-decoration: none; }
+.wish > a:hover .trip-title { color: var(--seal); }
+.wish-frame { display: grid; place-items: center; aspect-ratio: 3 / 2; margin-bottom: .625rem; padding: 1rem; border: 1px dashed var(--muted); border-radius: 4px; font-weight: 500; line-height: 1.4; text-align: center; color: var(--muted); }
+
+.shot-title { display: block; font-weight: 500; line-height: 1.4; }
+.shot-notes { margin: .5rem 0 0; padding: 0; list-style: none; font-size: .875rem; color: var(--muted); }
+.shot-more { display: inline-block; margin-top: .5rem; font-size: .875rem; }
+
+/* Photo viewer, shared by trips and bucket list */
+.lightbox { width: min(56rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 8px; background: var(--paper); color: var(--ink); }
+.lightbox::backdrop { background: rgba(10, 14, 20, .8); }
+.lightbox img { display: block; width: 100%; aspect-ratio: 3 / 2; max-height: calc(100dvh - 13rem); object-fit: contain; background: var(--tint); }
+.lightbox-foot { display: flex; flex-wrap: wrap; gap: .75rem 2rem; align-items: start; justify-content: space-between; padding: 1rem 1.25rem; }
+.lightbox-foot > div:first-child { flex: 1 1 16rem; }
+.lightbox-nav button { min-height: 2.75rem; padding: 0 .75rem; border: 0; border-radius: 4px; background: none; font: inherit; font-size: .875rem; color: var(--muted); }
+.lightbox-nav button:hover { background: var(--tint); color: var(--ink); }
+html:has(.lightbox[open]) { overflow: hidden; }
+
+@media (max-width: 900px) {
+    .trips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .life-about { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+    .trips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
+    .wish { flex-basis: 11rem; }
+    .life-hero { background-image: linear-gradient(rgba(6, 6, 6, .65), rgba(6, 6, 6, .65)), url("../img/profile/personal-life-hero-mobile.webp"); }
+}
 
 /*--------------------------------------------------------------
 # Responsive & motion

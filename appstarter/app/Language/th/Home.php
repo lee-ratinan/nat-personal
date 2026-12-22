@@ -231,4 +231,5 @@ return [
     'advanced'       => 'ขั้นสูง',
     'previous'       => 'ก่อนหน้า',
     'next'           => 'ถัดไป',
+    'close'          => 'ปิด',
 ];

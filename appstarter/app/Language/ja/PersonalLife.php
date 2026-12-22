@@ -28,6 +28,7 @@ return [
             'title'   => 'トラベルギャラリー',
             'heading' => 'ギャラリーを通して世界を旅しよう',
             'filters' => [
+                'latest'         => '最新',
                 'all'            => 'すべて',
                 'southeast-asia' => '東南アジア',
                 'east-asia'      => '東アジア',
