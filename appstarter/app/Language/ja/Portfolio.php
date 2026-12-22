@@ -1,7 +1,7 @@
 <?php
 return [
     'title'        => 'ポートフォリオ',
-    'title-name'   => '力川<ruby>栄欽<rt>エイキン</rt></ruby>',
+    'title-name'   => '<ruby>力川<rt>リキカワ</rt></ruby><ruby>栄欽<rt>エイキン</rt></ruby>',
     'subtitle'     => 'Scrumの実践 | スクラムマスター、テクニカルリーダー、プロジェクトマネージャーとしての歩み',
     'intro'        => [
         'name'          => '力川栄欽',

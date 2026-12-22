@@ -1,7 +1,7 @@
 <?php
 return [
     'title'         => '名刺',
-    'name'          => '<ruby>力<rt>りき　</rt>川<rt>かわ　</rt>栄<rt>えい　</rt>欽<rt>きん　</rt></ruby>',
+    'name'          => '<ruby>力<rt>リキ</rt>川<rt>カワ</rt>栄<rt>エイ</rt>欽<rt>キン</rt></ruby>',
     'name2'         => '（ナット）',
     'tagline'       => '理学修士（MSc）、PSM AI Essentials、PSM 1〜2、PSPO 1〜2',
     'dob'           => '出生年: 平成元年',
