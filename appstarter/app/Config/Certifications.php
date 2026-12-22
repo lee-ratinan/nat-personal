@@ -213,9 +213,9 @@ class Certifications extends BaseConfig
             'track_extra'          => false,
             'institution'          => 'google',
             'completed_date'       => '2026-12-22',
-            'certification_link'   => '#',
+            'certification_link'   => 'https://drive.google.com/file/d/136ww2OacwzeGyV_RodVro_YcFNBLNawc/view?usp=sharing',
             'badge_image'          => 'google_ai_ab.webp',
-            'badge_link'           => '#',
+            'badge_link'           => 'https://www.credly.com/badges/8da8de8c-2a26-45b8-9132-0c1504829605',
         ],
         'google-genai-leader' => [
             'certification_type'   => 'professional',
