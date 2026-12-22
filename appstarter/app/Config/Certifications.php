@@ -167,6 +167,16 @@ class Certifications extends BaseConfig
             'badge_link'           => 'https://www.credly.com/badges/1ceac238-28ac-40d4-a92e-d4a52c4bd1e7',
             'on'                   => ['home', 'portfolio'],
         ],
+        'google-ai-fundamentals' => [
+            'certification_type'   => 'professional',
+            'track'                => 'google-ai',
+            'institution'          => 'google',
+            'completed_date'       => '2026-12-22',
+            'certification_link'   => '#',
+            'track_extra'          => false,
+            'badge_image'          => 'google_aif.webp',
+            'badge_link'           => '#',
+        ],
         'google-ai-content' => [
             'certification_type'   => 'professional',
             'track'                => 'google-ai',
@@ -217,6 +227,21 @@ class Certifications extends BaseConfig
             'badge_image'          => 'google_ai_ab.webp',
             'badge_link'           => 'https://www.credly.com/badges/8da8de8c-2a26-45b8-9132-0c1504829605',
         ],
+        'google-ai-analysis' => [
+            'certification_type'   => 'professional',
+            'track'                => 'google-ai',
+            'institution'          => 'google',
+        ],
+        'google-ai-deployment' => [
+            'certification_type'   => 'professional',
+            'track'                => 'google-ai',
+            'institution'          => 'google',
+        ],
+        'google-ai-certificate' => [
+            'certification_type'   => 'professional',
+            'track'                => 'google-ai',
+            'institution'          => 'google',
+        ],
         'google-genai-leader' => [
             'certification_type'   => 'professional',
             'track'                => 'google',
@@ -224,6 +249,11 @@ class Certifications extends BaseConfig
             'completed_date'       => '2026-12-16',
             'certification_link'   => 'https://drive.google.com/file/d/19PBwg7geolO0SFSmcrna4Y8MXs8fVbdt/view?usp=sharing',
             'on'                   => ['home', 'portfolio'],
+        ],
+        'google-people-management' => [
+            'certification_type'   => 'professional',
+            'track'                => 'google',
+            'institution'          => 'google',
         ],
         'psm-iii' => [
             'certification_type'   => 'professional',

@@ -3,7 +3,7 @@
     <summary><span class="visually-hidden"><?= lang('Home.system.change-language') ?>: </span><?= $site_languages[$locale][0] ?></summary>
     <ul>
         <?php foreach ($site_languages as $code => [$name, $note]) : ?>
-            <li><a href="<?= base_url(rtrim($code . '/' . ('home' == $slug ? '' : $slug) . ($post_slug ?? ''), '/')) ?>" lang="<?= $code ?>" hreflang="<?= $code ?>"<?= $code == $locale ? ' aria-current="true"' : '' ?>><?= $name ?><?= $note ? ' <small>' . $note . '</small>' : '' ?></a></li>
+            <li><a href="<?= base_url(rtrim($code . '/' . ('home' == $slug ? '' : $slug) . ($post_slug ?? ''), '/')) ?>" lang="<?= $code ?>" hreflang="<?= $code ?>"<?= $code == $locale ? ' aria-current="true"' : '' ?>><?= $name ?><?= $note ? ' <sup>' . $note . '</sup>' : '' ?></a></li>
         <?php endforeach; ?>
     </ul>
 </details>

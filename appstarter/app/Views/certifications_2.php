@@ -51,7 +51,6 @@
         colorSchemeQuery.addEventListener('change', applySystemTheme);
     </script>
 </head>
-<body class="<?= $locale ?>">
 <?php
 $languages = [
     ['cefr' => 'C2', 'flag' => '🇺🇸🇬🇧🇦🇺'],      // English
@@ -134,6 +133,7 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
     <?php
 };
 ?>
+<body class="<?= $locale ?>">
 <div class="page">
     <?php $slug = "certifications"; include "_top_menu.php"; ?>
 
@@ -254,7 +254,7 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
         </section>
 
         <section class="badge-wall">
-            <h2><?= lang('Certifications.badges') ?></h2>
+            <h2><?= lang('Certifications.badges') ?> <sup><a href="https://www.credly.com/users/ratinanlee" target="_blank">credly.com</a></sup></h2>
             <?php include "_professional_certifications.php"; ?>
         </section>
     </main>
