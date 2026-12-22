@@ -111,7 +111,7 @@ include "_header.php";
                                 <p><?= lang('Home.sections.about.counts.years') ?></p>
                             </div>
                             <div class="stat-item">
-                                <h4><?= count(certification_rows()) ?></h4>
+                                <h4><?= count(array_column(certification_rows(), 'completed_date')) // future plans have no date ?></h4>
                                 <p><?= lang('Home.sections.about.counts.certificates') ?></p>
                             </div>
                         </div>

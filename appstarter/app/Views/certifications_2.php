@@ -67,7 +67,8 @@ $cefr = [
     'C2' => lang('Certifications.cefr.levels.C2')
 ];
 $cert_rows = certification_rows();
-$max_date = max(array_column($cert_rows, 'completed_date'));
+$done_dates = array_column($cert_rows, 'completed_date'); // future plans have no date
+$max_date = max($done_dates);
 // Track layout: 'path' tracks draw a connecting line (a real progression), 'set' tracks are collections.
 $track_groups = [
     'academic'     => ['school' => 'path', 'university' => 'path', 'ntu-courses' => 'set'],
@@ -203,8 +204,8 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
                 <summary><?= lang('Certifications.all-records') ?> (<?= count($cert_rows) ?>)</summary>
                 <div class="segmented" id="cert-filter" role="group" aria-label="<?= lang('Certifications.hide-toggle') ?>">
                     <button type="button" data-state="all" aria-pressed="true"><?= lang('Certifications.states.all') ?></button>
-                    <button type="button" data-state="completed" aria-pressed="false"><?= lang('Certifications.states.completed') ?></button>
-                    <button type="button" data-state="future" aria-pressed="false"><?= lang('Certifications.states.future') ?></button>
+                    <button type="button" data-state="completed" aria-pressed="false"><?= lang('Certifications.states.completed') ?> (<?= count($done_dates) ?>)</button>
+                    <button type="button" data-state="future" aria-pressed="false"><?= lang('Certifications.states.future') ?> (<?= count($cert_rows) - count($done_dates) ?>)</button>
                 </div>
                 <div class="table-responsive">
                 <table id="certifications" class="record">
@@ -220,7 +221,7 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
                     </thead>
                     <tbody>
                     <?php foreach ($cert_rows as $row) : ?>
-                        <?php $is_future = empty($row['certification_link']); ?>
+                        <?php $is_future = empty($row['completed_date']); ?>
                         <tr class="<?= $is_future ? 'wishlisted' : 'completed' ?>">
                             <td class="c-date" data-sort="<?= $row['completed_date'] ?? '9999-12-31' ?>">
                                 <?= !empty($row['completed_date']) ? format_date([$row['completed_date']], $locale) : '<i class="fa-solid fa-bullseye goal-mark" title="' . lang('Certifications.wishlisted') . '"></i>' ?>
