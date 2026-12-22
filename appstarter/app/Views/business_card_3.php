@@ -106,8 +106,8 @@
         <section>
             <h2><?= lang('BusinessCard.certification.title') ?></h2>
             <ul class="list">
-                <?php foreach (lang('BusinessCard.certification.list') as $row) : ?>
-                    <li><?= $row ?></li>
+                <?php foreach (certification_rows('card') as $row) : ?>
+                    <li><?= $row['certification_title'] ?></li>
                 <?php endforeach; ?>
             </ul>
             <p class="profiles">

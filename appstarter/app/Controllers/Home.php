@@ -2,7 +2,6 @@
 
 namespace App\Controllers;
 
-use App\Models\CertificationMasterModel;
 use App\Models\JourneyMasterModel;
 use App\Models\JourneyTransportModel;
 use App\Models\TripBucketListLogModel;
@@ -1438,14 +1437,9 @@ class Home extends BaseController
      */
     public function certifications(): string
     {
-        $locale = $this->request->getLocale();
-        $model  = new CertificationMasterModel();
-        $rows   = $model->retrieveData();
-        $data   = [
-            'locale'  => $locale,
-            'db_rows' => $rows,
-        ];
-        return view('certifications_2', $data);
+        return view('certifications_2', [
+            'locale' => $this->request->getLocale(),
+        ]);
     }
 
     /**

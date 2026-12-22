@@ -271,6 +271,11 @@ include "_header.php";
                                 <a class="btn btn-outline-success rounded-pill" href="<?= base_url($locale . '/certifications') ?>"><?= lang('Certifications.title') ?> <i class="bi bi-arrow-right-circle"></i></a>
                             </div>
                         </div>
+                        <?php
+                        $certs = certification_rows('home');
+                        usort($certs, fn($a, $b) => strcmp($b['completed_date'], $a['completed_date'])); // newest first
+                        $cert_years = array_map(fn($cert) => (int) $cert['completed_date'], $certs);
+                        ?>
                         <div class="education-timeline" data-aos="fade-left" data-aos-delay="300">
                             <div class="timeline-track">
                                 <div class="timeline-item">
@@ -279,15 +284,15 @@ include "_header.php";
                                     </div>
                                     <div class="timeline-content">
                                         <div class="education-meta">
-                                            <span class="year-range"><?= calculate_years([2024, 2025], $locale, ' - ') ?></span>
+                                            <span class="year-range"><?= calculate_years([min($cert_years), max($cert_years)], $locale, ' - ') ?></span>
                                             <span class="degree-level"><?= lang('Home.sections.resume.education.records.certificates.label') ?></span>
                                         </div>
                                         <h4><?= lang('Home.sections.resume.education.records.certificates.title') ?></h4>
                                         <div class="certifications-list">
-                                            <?php foreach (lang('Home.sections.resume.education.records.certificates.list') as $line) : ?>
+                                            <?php foreach ($certs as $i => $cert) : ?>
                                                 <div class="cert-item">
-                                                    <span class="cert-name"><?= $line[0] ?></span>
-                                                    <span class="cert-year"><?= calculate_years($line[1], $locale) ?></span>
+                                                    <span class="cert-name"><?= $cert['certification_title'] ?></span>
+                                                    <span class="cert-year"><?= calculate_years([$cert_years[$i]], $locale) ?></span>
                                                 </div>
                                             <?php endforeach ?>
                                         </div>

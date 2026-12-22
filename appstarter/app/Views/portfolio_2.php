@@ -97,56 +97,10 @@ $school = [
         lang('Portfolio.location.bangkok'), 2008, 2012
     ],
 ];
-$certifications = [
-    [
-        'scrum-org.webp',
-        'Scrum.org',
-        [
-            [
-                'Professional Scrum Master', [
-                ['PSM I', 2024],
-                ['PSM II', 2024],
-                ['PSM AI Essentials', 2026]
-            ]
-            ],
-            [
-                'Professional Scrum Product Owner', [
-                ['PSPO I', 2024],
-                ['PSPO II', 2025]
-            ]
-            ]
-        ]
-    ],
-    [
-        'scrum-alliance.webp',
-        'Scrum Alliance',
-        [
-            [
-                'Certified ScrumMaster',
-                [
-                    ['CSM', 2025]
-                ]
-            ]
-        ]
-    ],
-    [
-        'google.webp',
-        'Google',
-        [
-            [
-                'Google Professional Certificate',
-                [
-                    ['Google Project Management', 2024],
-                    ['Google AI Essentials', 2024],
-                    ['Google UX Design', 2024],
-                    ['Google Data Analytics', 2024],
-                    ['Generative AI Leader', 2026],
-                    ['Google Prompting Essentials', 2026]
-                ]
-            ]
-        ]
-    ]
-];
+$certifications = [];
+foreach (certification_rows('portfolio') as $row) {
+    $certifications[$row['institution']][] = $row;
+}
 $reviews = [
     'linkedin' => [
         [
@@ -340,20 +294,14 @@ $review_groups = ['LinkedIn' => $reviews['linkedin'], 'Letter of Recommendation'
 
                     <h2 style="margin-top:3rem"><?= lang('Portfolio.certifications.section-title') ?></h2>
                     <ul class="entries">
-                        <?php foreach ($certifications as $row) : ?>
+                        <?php foreach ($certifications as $institution => $certs) : ?>
                             <li class="entry">
-                                <img src="<?= base_url('assets/img/portfolio-page/companies/' . $row[0]) ?>" alt="" loading="lazy"/>
+                                <img src="<?= base_url('assets/img/portfolio-page/companies/' . $institution . '.webp') ?>" alt="" loading="lazy"/>
                                 <div>
-                                    <strong><?= $row[1] ?></strong>
+                                    <strong><?= $certs[0]['institution_code'] ?></strong>
                                     <ul>
-                                        <?php foreach ($row[2] as $type) : ?>
-                                            <li><?= $type[0] ?>
-                                                <ul>
-                                                    <?php foreach ($type[1] as $cert) : ?>
-                                                        <li><?= $cert[0] ?>, <?= calculate_years([$cert[1]], $locale) ?></li>
-                                                    <?php endforeach; ?>
-                                                </ul>
-                                            </li>
+                                        <?php foreach ($certs as $cert) : ?>
+                                            <li><?= $cert['certification_title'] ?>, <?= calculate_years([(int) $cert['completed_date']], $locale) ?></li>
                                         <?php endforeach; ?>
                                     </ul>
                                 </div>

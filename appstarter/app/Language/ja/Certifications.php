@@ -87,8 +87,33 @@ return [
         'product-owner'    => 'プロダクトオーナー',
         'agile-leadership' => 'アジャイルリーダーシップ',
         'google'           => 'Google',
+        'google-ai'        => 'Google AI',
         'aws'              => 'AWS',
     ],
     'all-records' => 'すべての記録',
     'badges'      => 'デジタルバッジ',
+    // keys match Config/Certifications.php
+    'titles' => [
+        'primary'     => '小学校',
+        'junior-high' => '中学校',
+        'senior-high' => '高等学校',
+        'bsc'         => 'コンピュータサイエンス理学学士（第一級優等学位）',
+        'msc'         => '情報システム理学修士',
+        'mba'         => '経営学修士',
+        'tocfl'       => '🇹🇼 国語: 華語文能力測験 (TOCFL)',
+        'jlpt-n5'     => '🇯🇵 日本語: JLPT N5 (日本語能力試験)',
+        'jlpt-n4'     => '🇯🇵 日本語: JLPT N4 (日本語能力試験)',
+        'jlpt-n3'     => '🇯🇵 日本語: JLPT N3 (日本語能力試験)',
+    ],
+    'institutions' => [
+        'hwn'  => 'Horwang Nonthaburi School',
+        'ntu'  => '南洋理工大学',
+        'ptd'  => 'Phraharuthai Donmuang School',
+        'tu'   => 'タンマサート大学',
+        'unsw' => 'ニューサウスウェールズ大学',
+        'jf'   => '国際交流基金',
+    ],
+    'institution-codes' => [
+        'jf' => '基金',
+    ],
 ];

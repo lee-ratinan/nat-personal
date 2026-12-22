@@ -39,13 +39,6 @@ return [
     ],
     'certification' => [
         'title' => 'ประกาศนียบัตรวิชาชีพ',
-        'list'  => [
-            'PSM AI Essentials',
-            'PSM I, II (Professional Scrum Master™)',
-            'PSPO I, II (Professional Scrum product Owner™)',
-            'CSM (Certified Scrum Master)',
-            'Google AI Essentials'
-        ]
     ],
     'language'      => [
         'title' => 'ความสามารถทางภาษา',

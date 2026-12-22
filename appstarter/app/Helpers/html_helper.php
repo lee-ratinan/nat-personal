@@ -210,3 +210,30 @@ function format_money (float $amount, string $currency): string
     ];
     return str_replace('###', $str_amount, $formats[$currency]);
 }
+
+/**
+ * All certifications from Config/Certifications.php, with titles and institution names in the current locale
+ * @param string|null $page only those featured on this page: 'home', 'card' or 'portfolio'
+ * @return array[] keyed by certification ID
+ */
+function certification_rows(?string $page = null): array
+{
+    $config = config('Certifications');
+    $rows   = [];
+    foreach ($config->items as $id => $item) {
+        if (null !== $page && !in_array($page, $item['on'] ?? [])) {
+            continue;
+        }
+        $institution = $config->institutions[$item['institution']];
+        $name        = lang('Certifications.institutions.' . $item['institution']);
+        if (($institution['institution_native_name'] ?? '') === $name) {
+            unset($institution['institution_native_name']); // the locale already uses the native name
+        }
+        $rows[$id] = $item + $institution + [
+            'certification_title' => lang('Certifications.titles.' . $id),
+            'institution_name'    => $name,
+            'institution_code'    => lang('Certifications.institution-codes.' . $item['institution']),
+        ];
+    }
+    return $rows;
+}

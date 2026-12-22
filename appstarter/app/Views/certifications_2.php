@@ -74,16 +74,19 @@ $site_languages = [
     'ja'      => '日本語',
     'en-Shaw' => '𐑖𐑱𐑝𐑾𐑯',
 ];
-$max_date = max(array_column($db_rows, 'completed_date'));
+$cert_rows = certification_rows();
+$max_date = max(array_column($cert_rows, 'completed_date'));
 // Track layout: 'path' tracks draw a connecting line (a real progression), 'set' tracks are collections.
 $track_groups = [
     'academic'     => ['school' => 'path', 'university' => 'path', 'ntu-courses' => 'set'],
-    'professional' => ['scrum-master' => 'path', 'product-owner' => 'path', 'agile-leadership' => 'set', 'google' => 'set', 'aws' => 'path'],
+    'professional' => ['scrum-master' => 'path', 'product-owner' => 'path', 'agile-leadership' => 'set', 'google' => 'set', 'google-ai' => 'path', 'aws' => 'set'],
 ];
 $lang_tracks = [0 => 'english', 2 => 'mandarin', 3 => 'japanese']; // index into BusinessCard.language.table
+$known_tracks = array_merge($lang_tracks, ...array_map('array_keys', array_values($track_groups)));
 $by_track = [];
-foreach ($db_rows as $row) {
-    $by_track[$row['track'] ?? 'others'][] = $row;
+foreach ($cert_rows as $row) {
+    // a track missing from the lists above still shows, under "others"
+    $by_track[in_array($row['track'], $known_tracks) ? $row['track'] : 'others'][] = $row;
 }
 foreach ($by_track as &$rows) {
     usort($rows, fn($a, $b) => strcmp($a['completed_date'] ?? '9999-12-31', $b['completed_date'] ?? '9999-12-31'));
@@ -101,7 +104,7 @@ $short_title = function (array $row): string {
     if (preg_match('/\(([A-Z][A-Z-]+)\)\s*$/u', $t, $m)) {
         return $m[1];
     }
-    $t = trim(preg_replace('/\s*\(.*$/u', '', $t));
+    $t = trim(preg_replace('/\s*[(（].*$/u', '', $t));
     return in_array($row['track'], ['google', 'aws']) ? preg_replace('/^(Google|AWS)\s+/', '', $t) : $t;
 };
 $render_steps = function (array $rows, string $kind) use ($short_title, $locale) {
@@ -215,7 +218,7 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
 
         <section>
             <details class="all-records">
-                <summary><?= lang('Certifications.all-records') ?> (<?= count($db_rows) ?>)</summary>
+                <summary><?= lang('Certifications.all-records') ?> (<?= count($cert_rows) ?>)</summary>
                 <div class="segmented" id="cert-filter" role="group" aria-label="<?= lang('Certifications.hide-toggle') ?>">
                     <button type="button" data-state="all" aria-pressed="true"><?= lang('Certifications.states.all') ?></button>
                     <button type="button" data-state="completed" aria-pressed="false"><?= lang('Certifications.states.completed') ?></button>
@@ -234,7 +237,7 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
                         </tr>
                     </thead>
                     <tbody>
-                    <?php foreach ($db_rows as $row) : ?>
+                    <?php foreach ($cert_rows as $row) : ?>
                         <?php $is_future = empty($row['certification_link']); ?>
                         <tr class="<?= $is_future ? 'wishlisted' : 'completed' ?>">
                             <td class="c-date" data-sort="<?= $row['completed_date'] ?? '9999-12-31' ?>">
@@ -258,7 +261,7 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
                                     <a class="doc-link" href="<?= $row['external_link'] ?>" target="_blank" rel="noopener" aria-label="External link"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                                 <?php endif; ?>
                             </td>
-                            <td class="c-result"><?= $row['result_value'] ?></td>
+                            <td class="c-result"><?= $row['result_value'] ?? '' ?></td>
                         </tr>
                     <?php endforeach; ?>
                     </tbody>

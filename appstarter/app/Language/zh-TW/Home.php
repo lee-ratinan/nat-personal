@@ -130,17 +130,6 @@ return [
                     'certificates' => [
                         'label' => '專業證照',
                         'title' => '專業證照',
-                        'list'  => [
-                            ['Google Prompting Essentials', [2026]],
-                            ['Generative AI Leader', [2026]],
-                            ['Certified Scrum Master', [2025]],
-                            ['Professional Scrum Master I, II', [2024]],
-                            ['Professional Scrum Product Owner I, II', [2024, 2025]],
-                            ['Google Project Management', [2024]],
-                            ['Google AI Essentials', [2024]],
-                            ['Google Data Analytics', [2024]],
-                            ['Google UX Design', [2024]],
-                        ]
                     ],
                     'masters'      => [
                         'label'      => '碩士學位',
