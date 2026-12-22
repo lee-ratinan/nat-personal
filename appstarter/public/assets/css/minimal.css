@@ -1,6 +1,7 @@
 /*--------------------------------------------------------------
 # Minimal theme
-# Used by: home.php, certifications_2.php, portfolio_2.php, business_card_3.php, calendar_2.php, personal_life.php, blog.php, blog-post.php
+# Used by: home.php, certifications_2.php, portfolio_2.php, business_card_3.php, calendar_2.php, personal_life.php, blog.php, blog-post.php,
+#          game/index.php, game/nihongo_home.php
 # (main.css is the older dark theme, still used by the trip and writing pages; don't load both.)
 --------------------------------------------------------------*/
 
@@ -347,6 +348,14 @@ a.step-meta { color: var(--seal); }
 .tile:hover img { opacity: .85; }
 .tile-title { display: block; font-weight: 500; line-height: 1.4; }
 .tile-meta { display: block; font-size: .8125rem; color: var(--muted); margin-top: .35rem; }
+/* games: always three across, square pictures */
+.tiles.games { grid-template-columns: repeat(3, 1fr); margin-bottom: 3.5rem; }
+.games .tile img { aspect-ratio: 1; }
+.tile-glyph {
+    display: grid; place-items: center; aspect-ratio: 1; margin-bottom: .875rem; border-radius: 8px;
+    background: var(--tint); font: 500 clamp(3rem, 13vw, 9rem)/1 "Noto Serif JP", serif; transition: color .2s;
+}
+.tile:hover .tile-glyph { color: var(--seal); }
 .tile[aria-pressed="true"] .tile-title { color: var(--seal); }
 .tile[aria-pressed="true"] img { outline: 2px solid var(--seal); outline-offset: 3px; }
 .more { margin-top: 2rem; font-size: .9375rem; }

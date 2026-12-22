@@ -3,44 +3,60 @@
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Game Center - <?= lang('Home.system.website-name') ?></title>
+    <title>Japanese Game - <?= lang('Home.system.website-name') ?></title>
     <!-- Favicons -->
     <link href="<?= base_url('assets/img/favicon.png') ?>" rel="icon">
     <link href="<?= base_url('assets/img/apple-touch-icon.png') ?>" rel="apple-touch-icon">
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Story+Script&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Noto+Sans+Thai:wght@100..900&family=Noto+Sans+TC:wght@100..900&family=Noto+Serif+JP:wght@200..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Noto+Serif+JP:wght@200..900&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
     <!-- Vendor CSS Files -->
     <link href="<?= base_url('assets/vendor/bootstrap/css/bootstrap.min.css') ?>" rel="stylesheet">
     <link rel="canonical" href="<?= current_url() ?>">
-    <style>
-        body {
-            background: #5f9c30;
-            background: linear-gradient(172deg, rgba(95, 156, 48, 1) 0%, rgba(148, 15, 15, 1) 44%, rgba(26, 75, 130, 1) 77%, rgba(252, 176, 69, 1) 100%);
-            color: white;
-            height: 100vh;
-            width: 100vw;
+    <link href="<?= base_url('assets/css/minimal.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/minimal.css') ?>" rel="stylesheet">
+    <script>
+        function applySystemTheme(e) {
+            const isDark = e.matches;
+            document.documentElement.setAttribute('data-bs-theme', isDark ? 'dark' : 'light');
         }
-        a {
-            color: white;
-            text-decoration: none;
-        }
-    </style>
+        const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        applySystemTheme(colorSchemeQuery);
+        colorSchemeQuery.addEventListener('change', applySystemTheme);
+    </script>
 </head>
-<body>
-<div class="container">
-    <div class="row">
-        <div class="col-12 mt-5">
-            <h1>Japanese Game</h1>
-            <p><a href="<?= base_url('game') ?>">Back to Game Center</a></p>
-        </div>
-        <div class="col-12">
-            <a class="btn btn-danger btn-lg p-5 mb-5 w-100" href="<?= base_url('game/nihongo/hiragana') ?>">Hiragana・ひらがな</a>
-            <a class="btn btn-danger btn-lg p-5 mb-5 w-100" href="<?= base_url('game/nihongo/katakana') ?>">Katakana・カタカナ</a>
-            <a class="btn btn-danger btn-lg p-5 mb-5 w-100" href="<?= base_url('game/nihongo/vocabulary') ?>">Vocabulary・語彙</a>
-        </div>
-    </div>
+<?php $slug = 'game'; $locale = 'en'; ?>
+<body class="en">
+<div class="page">
+    <?php include dirname(__DIR__) . '/_top_menu.php'; ?>
+
+    <header class="page-head">
+        <h1>Japanese Game</h1>
+        <p><a href="<?= base_url('game') ?>">Back to Game Center</a></p>
+    </header>
+
+    <main class="tiles games">
+        <a class="tile" href="<?= base_url('game/nihongo/hiragana') ?>">
+            <span class="tile-glyph" lang="ja" aria-hidden="true">あ</span>
+            <span class="tile-title">Hiragana</span>
+            <span class="tile-meta" lang="ja">ひらがな</span>
+        </a>
+        <a class="tile" href="<?= base_url('game/nihongo/katakana') ?>">
+            <span class="tile-glyph" lang="ja" aria-hidden="true">ア</span>
+            <span class="tile-title">Katakana</span>
+            <span class="tile-meta" lang="ja">カタカナ</span>
+        </a>
+        <a class="tile" href="<?= base_url('game/nihongo/vocabulary') ?>">
+            <span class="tile-glyph" lang="ja" aria-hidden="true">語</span>
+            <span class="tile-title">Vocabulary</span>
+            <span class="tile-meta" lang="ja">語彙</span>
+        </a>
+    </main>
+
+    <footer class="page-foot">
+        <?php include dirname(__DIR__) . '/_footer_menu.php'; ?>
+    </footer>
 </div>
+<?php include dirname(__DIR__) . '/_aos.php'; ?>
 </body>
 </html>

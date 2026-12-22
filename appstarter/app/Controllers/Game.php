@@ -9,6 +9,7 @@ class Game extends BaseController
 
     public function index(): string
     {
+        $this->request->setLocale('en'); // no locale in the URL: the menus must not follow the browser's language
         return view('game/index');
     }
 
@@ -499,6 +500,7 @@ class Game extends BaseController
 
     public function nihongoHome(): string
     {
+        $this->request->setLocale('en'); // no locale in the URL: the menus must not follow the browser's language
         return view('game/nihongo_home');
     }
 

@@ -8,5 +8,5 @@
             <?php endforeach; ?>
         </ul>
     </nav>
-    <?php include "_language_menu.php"; ?>
+    <?php if ('game' !== $slug) { include "_language_menu.php"; } // the games are in English only ?>
 </div>
