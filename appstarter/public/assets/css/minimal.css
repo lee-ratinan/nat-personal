@@ -109,7 +109,7 @@ section + section { border-top: 1px solid var(--line); }
 .photo-hero {
     --paper: #14181f; --ink: #fff; --muted: #eceef1; --line: rgba(255, 255, 255, .35); --tint: rgba(255, 255, 255, .15); --seal: #e6cb88;
     display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; color: var(--ink);
-    background: linear-gradient(rgba(6, 6, 6, .65), rgba(6, 6, 6, .65)), var(--photo) center / cover;
+    background: linear-gradient(rgba(6, 6, 6, var(--shade, .65)), rgba(6, 6, 6, var(--shade, .65))), var(--photo) center / cover;
 }
 .photo-hero > .page { width: 100%; }
 .photo-hero-text { margin: auto; padding-top: 2rem; padding-bottom: 5rem; text-align: center; }
@@ -164,7 +164,7 @@ div.badge-wall { padding: 3rem 0; border-top: 1px solid var(--line); }
 /*--------------------------------------------------------------
 # Home page
 --------------------------------------------------------------*/
-.home-hero { --photo: url("../img/profile/profile-hero.webp"); }
+.home-hero { --photo: url("../img/profile/home-hero.webp"); --shade: .5; }
 .home-about { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 2rem 4rem; }
 .home-about p { max-width: 38rem; }
 .home-lede { font-size: 1.25rem; line-height: 1.6; }
@@ -188,8 +188,8 @@ figure.pull { max-width: 44rem; }
     .home-about { grid-template-columns: 1fr; }
     .home-about img { max-width: 24rem; }
 }
-@media (max-width: 600px) {
-    .home-hero { --photo: url("../img/profile/profile-hero-mobile.webp"); }
+@media (max-width: 600px), (orientation: portrait) { /* portrait tablets too: the wide image crops to its empty middle */
+    .home-hero { --photo: url("../img/profile/home-hero-mobile.webp"); }
 }
 
 /*--------------------------------------------------------------
@@ -390,7 +390,14 @@ a.step-meta { color: var(--seal); }
 /*--------------------------------------------------------------
 # Business card page
 --------------------------------------------------------------*/
-.card-hero { --photo: url("../img/business-card-hero.webp"); }
+.card-hero { --photo: url("../img/profile/contact-hero.webp"); --shade: .5; }
+@media (max-width: 600px), (orientation: portrait) {
+    .card-hero { --photo: url("../img/profile/contact-hero-mobile.webp"); }
+    .card-hero .photo-hero-text { margin-top: 0; padding-top: 5svh; } /* over the trees, above the face */
+}
+@media (max-width: 600px) {
+    .card-hero .photo-hero-text p { font-size: 1.125rem; text-wrap: balance; } /* two lines at most */
+}
 .facts { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0; }
 .facts li { background: var(--tint); border-radius: 999px; padding: .25rem .875rem; font-size: .8125rem; }
 .facts li i { color: var(--muted); margin-right: .35rem; }
@@ -425,7 +432,7 @@ a.step-meta { color: var(--seal); }
 /* the accent here is the sepia of the collage at the top, not the site blue */
 .life { --seal: #7d6118; }
 [data-bs-theme="dark"] .life { --seal: #d3b46a; }
-.life .photo-hero { --photo: url("../img/profile/profile-hero.webp"); }
+.life .photo-hero { --photo: url("../img/profile/personal-life-hero.webp"); --shade: .5; }
 
 .life-about { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2rem 4rem; }
 .life-about h2 { grid-column: 1 / -1; margin: 0; }
@@ -493,7 +500,13 @@ html:has(.lightbox[open]) { overflow: hidden; }
 @media (max-width: 600px) {
     .trips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
     .wish { flex-basis: 11rem; }
-    .life .photo-hero { --photo: url("../img/profile/personal-life-hero-mobile.webp"); }
+}
+@media (max-width: 600px), (orientation: portrait) {
+    .life .photo-hero { --photo: url("../img/profile/personal-life-hero-mobile.webp"); background-position: 25% center; }
+    .life .photo-hero-text { margin-top: 0; padding-top: 5svh; } /* in the sky, above the face */
+}
+@media (max-width: 600px) {
+    .ja .life .photo-hero-text h1 { font-size: 1.75rem; } /* two lines, clear of the face */
 }
 
 /*--------------------------------------------------------------

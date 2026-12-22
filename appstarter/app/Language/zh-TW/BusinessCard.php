@@ -13,7 +13,7 @@ return [
         'hogwarts-house'  => ['霍格華茲學院', '雷文克勞'],
         'camp-half-blood' => ['混血營小屋', '雅典娜'],
     ],
-    'contact'       => '联系信息',
+    'contact'       => '聯絡資訊',
     'contact-key'   => [
         'fa-globe-asia' => '網站',
         'fa-envelope'   => '電子郵件',
