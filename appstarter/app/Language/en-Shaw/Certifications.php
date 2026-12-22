@@ -87,6 +87,7 @@ return [
         'product-owner'    => '𐑐𐑮𐑪𐑛𐑳𐑒𐑑 𐑴𐑯𐑼',
         'agile-leadership' => '𐑨𐑡𐑲𐑤 𐑤𐑰𐑛𐑼𐑖𐑦𐑐',
         'google'           => 'Google',
+        'google-ai'        => 'Google AI',
         'aws'              => 'AWS',
     ],
     'all-records' => '𐑷𐑤 𐑮𐑧𐑒𐑼𐑛𐑟',

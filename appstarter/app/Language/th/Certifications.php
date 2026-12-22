@@ -87,6 +87,7 @@ return [
         'product-owner'    => 'Product Owner',
         'agile-leadership' => 'Agile Leadership',
         'google'           => 'Google',
+        'google-ai'        => 'Google AI',
         'aws'              => 'AWS',
     ],
     'all-records' => 'รายการทั้งหมด',

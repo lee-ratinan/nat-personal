@@ -49,6 +49,18 @@ $cert_list = [
         'google_ai_cc.webp', 'Google AI for Content Creation', 'Google', '2026-12-21',
         'https://www.credly.com/badges/dacc0117-42a4-4a9f-b4aa-5b6fed0de795'
     ],
+    [
+        'google_ai_bsp.webp', 'Google AI for Brainstorming and Planning', 'Google', '2026-12-22',
+        'https://www.credly.com/badges/86884aad-a56a-432f-bff2-c2e24bbb3aa1'
+    ],
+//    [
+//        'google_ai_wc.webp', 'Google AI for Writing and Communicating', 'Google', '2026-12-22',
+//        '#'
+//    ],
+//    [
+//        'google_ai_ri.webp', 'Google AI for Research and Insights', 'Google', '2026-12-23',
+//        '#'
+//    ],
 ];
 $new_since = strtotime('-90 days midnight');
 ?>

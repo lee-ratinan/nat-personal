@@ -78,12 +78,14 @@ $max_date = max(array_column($db_rows, 'completed_date'));
 // Track layout: 'path' tracks draw a connecting line (a real progression), 'set' tracks are collections.
 $track_groups = [
     'academic'     => ['school' => 'path', 'university' => 'path', 'ntu-courses' => 'set'],
-    'professional' => ['scrum-master' => 'path', 'product-owner' => 'path', 'agile-leadership' => 'set', 'google' => 'set', 'aws' => 'path'],
+    'professional' => ['scrum-master' => 'path', 'product-owner' => 'path', 'agile-leadership' => 'set', 'google' => 'set', 'google-ai' => 'path', 'aws' => 'set'],
 ];
 $lang_tracks = [0 => 'english', 2 => 'mandarin', 3 => 'japanese']; // index into BusinessCard.language.table
+$known_tracks = array_merge($lang_tracks, ...array_map('array_keys', array_values($track_groups)));
 $by_track = [];
 foreach ($db_rows as $row) {
-    $by_track[$row['track'] ?? 'others'][] = $row;
+    // a track missing from the lists above still shows, under "others"
+    $by_track[in_array($row['track'], $known_tracks) ? $row['track'] : 'others'][] = $row;
 }
 foreach ($by_track as &$rows) {
     usort($rows, fn($a, $b) => strcmp($a['completed_date'] ?? '9999-12-31', $b['completed_date'] ?? '9999-12-31'));

@@ -87,6 +87,7 @@ return [
         'product-owner'    => 'プロダクトオーナー',
         'agile-leadership' => 'アジャイルリーダーシップ',
         'google'           => 'Google',
+        'google-ai'        => 'Google AI',
         'aws'              => 'AWS',
     ],
     'all-records' => 'すべての記録',
