@@ -89,6 +89,7 @@ return [
         'google'           => 'Google',
         'google-ai'        => 'Google AI',
         'aws'              => 'AWS',
+        'claude'           => 'Anthropic Claude',
     ],
     'all-records'       => 'All records',
     'badges'            => 'Digital Badges',
@@ -141,6 +142,11 @@ return [
         'jlpt-n5'                  => '🇯🇵 Japanese: JLPT N5 (Japanese-Language Proficiency Test)',
         'jlpt-n4'                  => '🇯🇵 Japanese: JLPT N4 (Japanese-Language Proficiency Test)',
         'jlpt-n3'                  => '🇯🇵 Japanese: JLPT N3 (Japanese-Language Proficiency Test)',
+        'claude-101'               => 'Claude 101',
+        'claude-code-101'          => 'Claude Code 101',
+        'claude-code-in-action'    => 'Claude Code In Action',
+        'claude-ai-fluency'        => 'AI Fluency - Framework and Foundations',
+        'claude-ai-capabilities'   => 'AI Capabilities and Limitations',
     ],
     'institutions'      => [
         'aws'            => 'Coursera / AWS',
@@ -158,6 +164,7 @@ return [
         'tomo'           => 'Tomo Japanese Language School',
         'tu'             => 'Thammasat University',
         'unsw'           => 'University of New South Wales',
+        'claude'         => 'Claude Academy'
     ],
     'institution-codes' => [
         'aws'            => 'AWS',
@@ -175,5 +182,6 @@ return [
         'tomo'           => 'TOMO',
         'tu'             => 'TU',
         'unsw'           => 'UNSW',
+        'claude'         => 'Claude'
     ],
 ];

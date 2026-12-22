@@ -72,7 +72,7 @@ $max_date = max($done_dates);
 // Track layout: 'path' tracks draw a connecting line (a real progression), 'set' tracks are collections.
 $track_groups = [
     'academic'     => ['school' => 'path', 'university' => 'path', 'ntu-courses' => 'set'],
-    'professional' => ['scrum-master' => 'path', 'product-owner' => 'path', 'agile-leadership' => 'set', 'google' => 'set', 'google-ai' => 'path', 'aws' => 'set'],
+    'professional' => ['scrum-master' => 'path', 'product-owner' => 'path', 'agile-leadership' => 'set', 'google' => 'set', 'google-ai' => 'path', 'aws' => 'set', 'claude' => 'set'],
 ];
 $lang_tracks = [0 => 'english', 2 => 'mandarin', 3 => 'japanese']; // index into BusinessCard.language.table
 $known_tracks = array_merge($lang_tracks, ...array_map('array_keys', array_values($track_groups)));
