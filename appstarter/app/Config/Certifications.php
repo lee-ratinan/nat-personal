@@ -119,10 +119,11 @@ class Certifications extends BaseConfig
         ],
         'google-prompting' => [
             'certification_type'   => 'professional',
-            'track'                => 'google',
+            'track'                => 'google-ai',
             'institution'          => 'google',
             'completed_date'       => '2026-12-21',
             'certification_link'   => 'https://drive.google.com/file/d/1i9kcT5Fzx4j82RRoZJvugnyaUOSxgV2t/view?usp=sharing',
+            'track_extra'          => true,
             'badge_image'          => 'google_pe.webp',
             'badge_link'           => 'https://www.credly.com/badges/d8a998c4-662c-487b-acce-a7d4a7f5cf15',
             'on'                   => ['home', 'portfolio'],
@@ -139,10 +140,11 @@ class Certifications extends BaseConfig
         ],
         'google-ai-essentials' => [
             'certification_type'   => 'professional',
-            'track'                => 'google',
+            'track'                => 'google-ai',
             'institution'          => 'google',
             'completed_date'       => '2024-09-12',
             'certification_link'   => 'https://drive.google.com/file/d/10jpbZByUaNmu0_s3WfM_zgr1Fb27zCLz/view?usp=sharing',
+            'track_extra'          => true,
             'badge_image'          => 'google_aie.webp',
             'badge_link'           => 'https://www.credly.com/badges/143271c6-2815-40cb-a381-4f4e479f47b7',
             'on'                   => ['home', 'card', 'portfolio'],
@@ -245,10 +247,11 @@ class Certifications extends BaseConfig
         ],
         'google-genai-leader' => [
             'certification_type'   => 'professional',
-            'track'                => 'google',
+            'track'                => 'google-ai',
             'institution'          => 'google',
             'completed_date'       => '2026-12-16',
             'certification_link'   => 'https://drive.google.com/file/d/19PBwg7geolO0SFSmcrna4Y8MXs8fVbdt/view?usp=sharing',
+            'track_extra'          => true,
             'on'                   => ['home', 'portfolio'],
         ],
         'google-people-management' => [
