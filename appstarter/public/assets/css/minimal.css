@@ -11,7 +11,7 @@
     --muted: #6b7380;
     --line: #e6e8ec;
     --tint: #f3f5f8;
-    --seal: #2b4c7e;
+    --seal: #2bcc6e;
     --flag: #a4453b; /* muted red, matches --seal's weight; "New" tags only */
 }
 [data-bs-theme="dark"] {
@@ -20,7 +20,7 @@
     --muted: #98a1ad;
     --line: #2a313b;
     --tint: #1b212a;
-    --seal: #8fb0e0;
+    --seal: #65f883;
     --flag: #d98c84;
 }
 
@@ -107,7 +107,7 @@ section + section { border-top: 1px solid var(--line); }
 /* ---------- Photo hero: Home, Personal life and Business card. Each page sets --photo ---------- */
 /* always dark, whatever the theme, because the text and menu sit on the photo */
 .photo-hero {
-    --paper: #14181f; --ink: #fff; --muted: #eceef1; --line: rgba(255, 255, 255, .35); --tint: rgba(255, 255, 255, .15); --seal: #e6cb88;
+    --paper: #14181f; --ink: #fff; --muted: #eceef1; --line: rgba(255, 255, 255, .35); --tint: rgba(255, 255, 255, .15);
     display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; color: var(--ink);
     background: linear-gradient(rgba(6, 6, 6, var(--shade, .65)), rgba(6, 6, 6, var(--shade, .65))), var(--photo) center / cover;
 }
@@ -430,8 +430,6 @@ a.step-meta { color: var(--seal); }
 # Personal life page
 --------------------------------------------------------------*/
 /* the accent here is the sepia of the collage at the top, not the site blue */
-.life { --seal: #7d6118; }
-[data-bs-theme="dark"] .life { --seal: #d3b46a; }
 .life .photo-hero { --photo: url("../img/profile/personal-life-hero.webp"); --shade: .5; }
 
 .life-about { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2rem 4rem; }
