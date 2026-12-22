@@ -225,6 +225,7 @@ return [
     'read-cnt'       => '${minutes} minute${minutes !== 1 ? "s" : ""} read (${words} words)',
     'password'       => 'Password',
     'password-error' => 'Password is incorrect',
+    'password-prompt' => 'This post is protected. Enter the password to read it.',
     'submit'         => 'Submit',
     'game'           => 'Game Center',
     'new'            => 'New',

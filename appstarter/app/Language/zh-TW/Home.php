@@ -225,6 +225,7 @@ return [
     'read-cnt'       => '閱讀時間：${minutes}分鐘（${words}字）',
     'password'       => '密碼',
     'password-error' => '密碼錯誤',
+    'password-prompt' => '這篇文章受密碼保護，請輸入密碼以閱讀。',
     'submit'         => '提交',
     'game'           => '遊戲中心',
     'new'            => '新登場',

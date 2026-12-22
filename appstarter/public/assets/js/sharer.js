@@ -38,7 +38,7 @@ function handleShare(event) {
             navigator.clipboard.writeText(shareUrl)
                 .then(() => {
                     button.textContent = "Copied!";
-                    setTimeout(() => $('.btn-share-copy-link').html('<i class="bi bi-clipboard-check"></i> Copy'), 5000);
+                    setTimeout(() => $('.btn-share-copy-link').html('<i class="fa-regular fa-copy" aria-hidden="true"></i> Copy'), 5000);
                 })
                 .catch(err => console.error('Failed to copy link: ', err));
         }

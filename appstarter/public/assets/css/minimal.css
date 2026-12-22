@@ -1,6 +1,6 @@
 /*--------------------------------------------------------------
 # Minimal theme
-# Used by: certifications_2.php, portfolio_2.php, business_card_3.php, calendar_2.php, personal_life.php
+# Used by: certifications_2.php, portfolio_2.php, business_card_3.php, calendar_2.php, personal_life.php, blog.php, blog-post.php
 # (main.css is the separate dark home-page theme; don't load both.)
 --------------------------------------------------------------*/
 
@@ -411,12 +411,12 @@ a.step-meta { color: var(--seal); }
 
 /* Filters: the .tabs device, but wrapping */
 .filters { display: flex; flex-wrap: wrap; margin-bottom: 1.5rem; }
-.filters button {
+.filters button, .filters a {
     border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: .875rem;
-    color: var(--muted); padding: .625rem .75rem; white-space: nowrap;
+    color: var(--muted); padding: .625rem .75rem; text-decoration: none; white-space: nowrap;
 }
-.filters button:hover { color: var(--ink); }
-.filters button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); background: var(--tint); }
+.filters button:hover, .filters a:hover { color: var(--ink); }
+.filters button[aria-pressed="true"], .filters a[aria-current] { color: var(--ink); border-bottom-color: var(--ink); background: var(--tint); }
 .filters span { margin-left: .25rem; font-size: .75rem; font-variant-numeric: tabular-nums; color: var(--muted); }
 
 /* Trips: a time ruler. A year sits on the line where it begins; trips in the same year follow it. */
@@ -464,6 +464,72 @@ html:has(.lightbox[open]) { overflow: hidden; }
     .wish { flex-basis: 11rem; }
     .life .photo-hero { --photo: url("../img/profile/personal-life-hero-mobile.webp"); }
 }
+
+/*--------------------------------------------------------------
+# Blog page
+--------------------------------------------------------------*/
+.post { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2rem; padding: 2rem 0; border-top: 1px solid var(--line); }
+.post:first-child { border-top: 0; padding-top: .5rem; }
+.post-img img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; background: var(--tint); }
+.post-body { grid-column: 2; max-width: 42rem; overflow-wrap: anywhere; }
+.post h2 { margin: 0 0 .375rem; line-height: 1.35; }
+.post h2 a { color: var(--ink); text-decoration: none; }
+.post h2 a:hover { color: var(--seal); }
+.post-meta { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0 0 .75rem; font-size: .8125rem; color: var(--muted); }
+.post-pin { color: var(--flag); }
+.post-excerpt p { margin: 0; font-size: .9375rem; }
+.post-tags { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: .75rem; font-size: .8125rem; }
+#wordpress-posts.is-loading { opacity: .5; }
+.pager { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0 3rem; border-top: 1px solid var(--line); font-size: .875rem; color: var(--muted); }
+.pager button { min-height: 2.75rem; padding: 0 .75rem; border: 0; border-radius: 4px; background: none; color: var(--ink); }
+.pager button:hover { background: var(--tint); }
+.pager button[aria-disabled="true"] { opacity: .3; cursor: default; background: none; }
+@media (max-width: 600px) {
+    .post { grid-template-columns: 1fr; gap: 1rem; }
+    .post-body { grid-column: 1; }
+}
+
+/*--------------------------------------------------------------
+# Blog post page. Everything inside .post-content is WordPress markup
+--------------------------------------------------------------*/
+.post-full { max-width: 45rem; margin: 0 auto; }
+.post-full .page-head h1 { margin: .5rem 0 0; font-size: clamp(1.875rem, 4vw, 2.75rem); line-height: 1.25; overflow-wrap: anywhere; }
+.post-cover { display: block; width: 100%; height: auto; margin: 1.5rem 0 2rem; border-radius: 4px; }
+.post-content { font-size: 1.0625rem; line-height: 1.75; overflow-wrap: anywhere; }
+.post-content p, .post-content ul, .post-content ol { margin: 0 0 1.25rem; }
+.post-content li > ul, .post-content li > ol { margin-bottom: 0; }
+.post-content h2 { margin: 2.75rem 0 1rem; font-size: 1.5rem; }
+.post-content h3 { font-size: 1.1875rem; }
+.post-content h4, .post-content h5 { margin: 1.75rem 0 .5rem; font-size: 1.0625rem; font-weight: 600; }
+.post-content blockquote { margin: 2rem 0; padding-left: 1.25rem; border-left: 2px solid var(--line); color: var(--muted); }
+.post-content pre { padding: 1rem 1.25rem; border-radius: 4px; background: var(--tint); font-size: .875rem; }
+.post-content figure { margin: 0 0 1.5rem; }
+.post-content figure img { display: block; max-width: 100%; max-height: 85vh; width: auto; height: auto; margin: 0 auto; border-radius: 4px; }
+.post-content figcaption { margin-top: .5rem; font-size: .8125rem; line-height: 1.5; text-align: center; color: var(--muted); }
+.post-content iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 4px; }
+.post-content .wp-embed-aspect-9-16 iframe { max-width: 20rem; margin: 0 auto; aspect-ratio: 9 / 16; }
+.post-content .has-text-align-center { text-align: center; }
+.post-content .wp-block-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1rem; }
+.post-content .wp-block-gallery figure { margin: 0; }
+.post-content .wp-block-gallery > figcaption { grid-column: 1 / -1; }
+.post-content .wp-block-gallery a { display: block; text-decoration: none; }
+.post-content .wp-block-gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--tint); }
+.post-content .wp-block-columns { display: flex; gap: 0 2rem; }
+.post-content .wp-block-column { flex: 1 1 0; min-width: 0; }
+.post-full .post-tags { margin-top: 2rem; }
+.gslide-desc { color: #000; } /* the photo viewer's caption box is always white */
+.post-share { display: flex; flex-wrap: wrap; gap: .25rem; margin: 2rem 0 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .875rem; }
+.post-share button, .post-password button { min-width: 2.75rem; min-height: 2.75rem; padding: 0 .75rem; border: 0; border-radius: 4px; background: none; color: var(--muted); }
+.post-share button:hover { background: var(--tint); color: var(--ink); }
+.post-password { max-width: 20rem; margin: 3rem auto; }
+.post-password #password-error { margin: .5rem 0 0; font-size: .875rem; }
+.post-password button { width: 100%; margin-top: 1rem; background: var(--ink); color: var(--paper); }
+@media (max-width: 600px) {
+    .post-content .wp-block-columns { flex-direction: column; }
+    .post-content .wp-block-column { flex-basis: auto !important; } /* WordPress sets widths inline */
+}
+.post-password button:disabled { opacity: .5; }
+#post-title:focus { outline: 0; } /* focused by script after unlocking, not a control */
 
 /*--------------------------------------------------------------
 # Responsive & motion

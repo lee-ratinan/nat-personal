@@ -225,6 +225,7 @@ return [
     'read-cnt'       => '${minutes} 𐑥𐑦𐑯𐑦𐑑${minutes !== 1 ? "𐑕" : ""} 𐑮𐑰𐑛 (${words} 𐑢𐑻𐑛𐑟)',
     'password'       => '𐑐𐑭𐑕𐑢𐑻𐑛',
     'password-error' => '𐑐𐑭𐑕𐑢𐑻𐑛 𐑦𐑟 𐑦𐑯𐑒𐑼𐑧𐑒𐑑',
+    'password-prompt' => '𐑞𐑦𐑕 𐑐𐑴𐑕𐑑 𐑦𐑟 𐑐𐑮𐑩𐑑𐑧𐑒𐑑𐑩𐑛. 𐑧𐑯𐑑𐑼 𐑞 𐑐𐑭𐑕𐑢𐑻𐑛 𐑑 𐑮𐑰𐑛 𐑦𐑑.',
     'submit'         => '𐑕𐑩𐑚𐑥𐑦𐑑',
     'game'           => '𐑜𐑱𐑥 𐑕𐑧𐑯𐑑𐑼',
     'new'            => '𐑯𐑿',

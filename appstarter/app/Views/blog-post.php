@@ -14,100 +14,80 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <?php if ('en' == $locale) : ?>
-        <link href="https://fonts.googleapis.com/css2?family=Story+Script&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Noto+Sans+Thai:wght@100..900&family=Noto+Sans+TC:wght@100..900&family=Noto+Serif+JP:wght@200..900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
     <?php elseif ('th' == $locale) : ?>
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&family=Sriracha&family=Noto+Sans+TC:wght@100..900&family=Noto+Serif+JP:wght@200..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wdth,wght@87.5,100..900&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <?php elseif ('zh-TW' == $locale) : ?>
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&family=Stick&family=Noto+Sans+Thai:wght@100..900&family=Noto+Serif+JP:wght@200..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@100..900&display=swap" rel="stylesheet">
     <?php elseif ('ja' == $locale) : ?>
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200..900&family=Yusei+Magic&family=Noto+Sans+TC:wght@100..900&family=Noto+Sans+Thai:wght@100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@100..900&display=swap" rel="stylesheet">
     <?php else : ?>
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Shavian&family=Noto+Sans+TC:wght@100..900&family=Noto+Sans+Thai:wght@100..900&family=Noto+Serif+JP:wght@200..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Shavian&display=swap" rel="stylesheet">
     <?php endif; ?>
     <!-- Vendor CSS Files -->
     <link href="<?= base_url('assets/vendor/bootstrap/css/bootstrap.min.css') ?>" rel="stylesheet">
-    <link href="<?= base_url('assets/vendor/bootstrap-icons/bootstrap-icons.css') ?>" rel="stylesheet">
-    <link href="<?= base_url('assets/vendor/aos/aos.css') ?>" rel="stylesheet">
-    <link href="<?= base_url('assets/vendor/glightbox/css/glightbox.min.css') ?>" rel="stylesheet">
-    <link href="<?= base_url('assets/vendor/swiper/swiper-bundle.min.css') ?>" rel="stylesheet">
-    <!-- Main CSS File -->
-    <link href="<?= base_url('assets/css/main.min.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/main.min.css') ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/vendor/fontawesome-free-7.1.0-web/css/all.min.css') ?>" rel="stylesheet">
     <!-- hreflang -->
     <link rel="alternate" hreflang="en" href="<?= base_url('en/blog-post' . @$post_slug) ?>"/>
     <link rel="alternate" hreflang="th" href="<?= base_url('th/blog-post' . @$post_slug) ?>"/>
     <link rel="alternate" hreflang="ja" href="<?= base_url('ja/blog-post' . @$post_slug) ?>"/>
     <link rel="alternate" hreflang="zh-TW" href="<?= base_url('zh-TW/blog-post' . @$post_slug) ?>"/>
+    <link rel="alternate" hreflang="en-Shaw" href="<?= base_url('en-Shaw/blog-post' . @$post_slug) ?>"/>
     <link rel="alternate" hreflang="x-default" href="<?= base_url('blog-post' . @$post_slug) ?>"/>
     <link rel="canonical" href="<?= current_url() ?>">
-    <style>
-        .wp-block-columns{box-sizing:border-box;display:flex;flex-wrap:wrap!important}@media (min-width:782px){.wp-block-columns{flex-wrap:nowrap!important}}.wp-block-columns{align-items:normal!important}.wp-block-columns.are-vertically-aligned-top{align-items:flex-start}.wp-block-columns.are-vertically-aligned-center{align-items:center}.wp-block-columns.are-vertically-aligned-bottom{align-items:flex-end}@media (max-width:781px){.wp-block-columns:not(.is-not-stacked-on-mobile)>.wp-block-column{flex-basis:100%!important}}@media (min-width:782px){.wp-block-columns:not(.is-not-stacked-on-mobile)>.wp-block-column{flex-basis:0;flex-grow:1}.wp-block-columns:not(.is-not-stacked-on-mobile)>.wp-block-column[style*=flex-basis]{flex-grow:0}}.wp-block-columns.is-not-stacked-on-mobile{flex-wrap:nowrap!important}.wp-block-columns.is-not-stacked-on-mobile>.wp-block-column{flex-basis:0;flex-grow:1}.wp-block-columns.is-not-stacked-on-mobile>.wp-block-column[style*=flex-basis]{flex-grow:0}:where(.wp-block-columns){margin-bottom:1.75em}:where(.wp-block-columns.has-background){padding:1.25em 2.375em}.wp-block-column{flex-grow:1;min-width:0;overflow-wrap:break-word;word-break:break-word}.wp-block-column.is-vertically-aligned-top{align-self:flex-start}.wp-block-column.is-vertically-aligned-center{align-self:center}.wp-block-column.is-vertically-aligned-bottom{align-self:flex-end}.wp-block-column.is-vertically-aligned-stretch{align-self:stretch}.wp-block-column.is-vertically-aligned-bottom,.wp-block-column.is-vertically-aligned-center,.wp-block-column.is-vertically-aligned-top{width:100%}
-        .wp-block-pullquote{box-sizing:border-box;margin:0 0 1em;overflow-wrap:break-word;padding:4em 0;text-align:center}.wp-block-pullquote blockquote,.wp-block-pullquote p{color:inherit}.wp-block-pullquote blockquote{margin:0}.wp-block-pullquote p{margin-top:0}.wp-block-pullquote p:last-child{margin-bottom:0}.wp-block-pullquote.alignleft,.wp-block-pullquote.alignright{max-width:420px}.wp-block-pullquote cite,.wp-block-pullquote footer{position:relative}.wp-block-pullquote .has-text-color a{color:inherit}.wp-block-pullquote.has-text-align-left blockquote{text-align:left}.wp-block-pullquote.has-text-align-right blockquote{text-align:right}.wp-block-pullquote.has-text-align-center blockquote{text-align:center}.wp-block-pullquote.is-style-solid-color{border:none}.wp-block-pullquote.is-style-solid-color blockquote{margin-left:auto;margin-right:auto;max-width:60%}.wp-block-pullquote.is-style-solid-color blockquote p{font-size:2em;margin-bottom:0;margin-top:0}.wp-block-pullquote.is-style-solid-color blockquote cite{font-style:normal;text-transform:none}.wp-block-pullquote :where(cite){color:inherit;display:block}
-        .max-400{max-width:400px;width:100%}
-        #post-title, .wp-post__body p, .wp-post__body h1, .wp-post__body h2, .wp-post__body h3, .wp-post__body h4, .wp-post__body h5, .wp-post__body h6, .wp-post__body li {font-family: Ubuntu, 'Noto Sans Thai', 'Noto Sans JP', 'Noto Sans TC', sans-serif !important;}
-    </style>
-    <!-- =======================================================
-    * Template Name: Craftivo
-    * Template URL: https://bootstrapmade.com/craftivo-bootstrap-portfolio-template/
-    * Updated: Oct 04 2025 with Bootstrap v5.3.8
-    * Author: BootstrapMade.com
-    * License: https://bootstrapmade.com/license/
-    ======================================================== -->
+    <link href="<?= base_url('assets/css/minimal.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/minimal.css') ?>" rel="stylesheet">
+    <script>
+        function applySystemTheme(e) {
+            const isDark = e.matches;
+            document.documentElement.setAttribute('data-bs-theme', isDark ? 'dark' : 'light');
+        }
+        const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        applySystemTheme(colorSchemeQuery);
+        colorSchemeQuery.addEventListener('change', applySystemTheme);
+    </script>
 </head>
 <body class="<?= $locale ?>">
-<?php include "_header.php"; ?>
-<main class="main mt-5 pt-5">
-    <section id="about" class="about section">
-        <div class="container">
-            <div class="row g-5 align-items-center">
-                <div class="col-12 col-md-10 col-xl-9">
-                    <p><a href="<?= base_url($locale . '/blog') ?>"><?= lang('Home.system.pages.blog') ?></a> /</p>
-                    <h1 id="post-title">[POST-TITLE]</h1>
-                    <hr />
-                    <div id="share-container" class="mt-3 mb-5">
-                        <button class="btn btn-outline-success btn-sm btn-share btn btn-outline-success btn-sm btn-share-facebook"><i class="bi bi-facebook"></i></button>
-                        <button class="btn btn-outline-success btn-sm btn-share btn btn-outline-success btn-sm btn-share-twitter"><i class="bi bi-twitter-x"></i></button>
-                        <button class="btn btn-outline-success btn-sm btn-share btn btn-outline-success btn-sm btn-share-threads"><i class="bi bi-threads"></i></button>
-                        <button class="btn btn-outline-success btn-sm btn-share btn btn-outline-success btn-sm btn-share-bookmark"><i class="bi bi-bookmark-check"></i> Bookmark</button>
-                        <button class="btn btn-outline-success btn-sm btn-share btn btn-outline-success btn-sm btn-share-copy-link"><i class="bi bi-clipboard-check"></i> Copy</button>
-                        <button class="btn btn-outline-success btn-sm btn-share btn btn-outline-success btn-sm btn-share-qr"><i class="bi bi-qr-code-scan"></i></button>
-                    </div>
-                    <div class="text-center my-5" id="qr-code" style="display:none">
-                        <canvas id="canvas"></canvas>
-                    </div>
-                    <div id="wordpress-post">
-                        <div class="text-center m-5"><i class="bi bi-gear-fill spinner-border"></i></div>
-                    </div>
-                    <div class="text-center my-5 py-5 d-none" id="password-form">
-                        <div class="row">
-                            <div class="col-12 col-md-6 offset-md-3 col-lg-4 offset-lg-4">
-                                <p class="alert alert-danger d-none" id="password-error"><?= lang('Home.password-error') ?></p>
-                                <label for="password-input" class="form-label"><?= lang('Home.password') ?></label>
-                                <input type="password" class="form-control" name="password-input" id="password-input" placeholder="<?= lang('Home.password') ?>">
-                                <button class="btn btn-success w-100 mt-3" id="btn-submit-password"><?= lang('Home.submit') ?></button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<div class="page">
+    <?php include "_top_menu.php"; ?>
+
+    <main class="post-full">
+        <header class="page-head">
+            <p><a href="<?= base_url($locale . '/blog') ?>"><?= lang('Home.system.pages.blog') ?></a></p>
+            <h1 id="post-title" tabindex="-1"></h1>
+        </header>
+        <div id="wordpress-post">
+            <div class="text-center m-5"><span class="spinner-border"></span></div>
         </div>
-    </section>
-</main>
-<?php include "_footer.php"; ?>
+        <form class="post-password" id="password-form" hidden>
+            <p><i class="fa-solid fa-lock" aria-hidden="true"></i> <?= lang('Home.password-prompt') ?></p>
+            <label for="password-input" class="form-label"><?= lang('Home.password') ?></label>
+            <input type="password" class="form-control" id="password-input" aria-describedby="password-error" required>
+            <p class="post-pin" id="password-error" role="alert"></p>
+            <button type="submit"><?= lang('Home.submit') ?></button>
+        </form>
+        <div id="share-container" class="post-share">
+            <button type="button" class="btn-share btn-share-facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></button>
+            <button type="button" class="btn-share btn-share-twitter" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></button>
+            <button type="button" class="btn-share btn-share-threads" aria-label="Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></button>
+            <button type="button" class="btn-share btn-share-bookmark"><i class="fa-regular fa-bookmark" aria-hidden="true"></i> Bookmark</button>
+            <button type="button" class="btn-share btn-share-copy-link"><i class="fa-regular fa-copy" aria-hidden="true"></i> Copy</button>
+            <button type="button" class="btn-share btn-share-qr" aria-label="QR code"><i class="fa-solid fa-qrcode" aria-hidden="true"></i></button>
+        </div>
+        <div class="text-center mb-5" id="qr-code" style="display:none">
+            <canvas id="canvas"></canvas>
+        </div>
+    </main>
+
+    <footer class="page-foot">
+        <?php include_once "_footer_menu.php"; ?>
+    </footer>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
 <script src="<?= base_url('assets/js/sharer.js') ?>"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.1/js/glightbox.min.js" integrity="sha512-XL54SjceXZFzblziNnaFFaXggzqCuZrFS4loWPpvPJ6Kg0kc2HyL89+cPeH0GMq0sKL2SegzUmA8Lx9a0st2ow==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.1/css/glightbox.min.css" integrity="sha512-T+KoG3fbDoSnlgEXFQqwcTC9AdkFIxhBlmoaFqYaIjq2ShhNwNao9AKaLUPMfwiBPL0ScxAtc+UYbHAgvd+sjQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-<style>.gslide-desc {color:#000;}</style>
 <script>
-    // HASH
-    function djb2Hash(str) {
-        let hash = 5381;
-        for (let i = 0; i < str.length; i++) {
-            hash = (hash * 33) ^ str.charCodeAt(i);
-        }
-        return hash >>> 0; // Force output to be an unsigned 32-bit integer
-    }
     /**
      * WordPress REST API — Single Post Fetcher & Renderer
      * Requires: jQuery
@@ -125,7 +105,6 @@
      */
     const WPPost = (() => {
         // ─── Config ──────────────────────────────────────────────────────────────
-        let passwordProtected = false;
         const CONFIG = {
             baseUrl: '',
         };
@@ -140,18 +119,40 @@
 
         /**
          * Fetch and render a single post by its numeric ID.
+         * A protected post comes back without its content until the right password is sent.
          * @param {number} id
+         * @param {string} [password]
          */
-        async function loadById(id) {
+        async function loadById(id, password) {
             _setLoading(true);
+            $('#password-error').text('');
             try {
-                const post = await _fetchById(id);
+                const post = await _fetchById(id, password);
+                if (post.content?.protected && !post.content.rendered) {
+                    _askPassword(post, password);
+                    return;
+                }
                 const enriched = await _enrich(post);
                 renderPost(enriched);
+                if (password) {
+                    $('#password-form').prop('hidden', true);
+                    $('#post-title').trigger('focus');
+                }
             } catch (err) {
-                _renderError(err);
+                // a failed attempt keeps the form, so the visitor can try again
+                password ? $('#password-error').text(_errorText(err)) : _renderError(err);
             } finally {
                 _setLoading(false);
+            }
+        }
+
+        function _askPassword(post, password) {
+            $('#post-title').html(post.title?.rendered || '(Untitled)');
+            $('#wordpress-post').empty();
+            $('#password-form').prop('hidden', false);
+            if (password) {
+                $('#password-error').text(<?= json_encode(lang('Home.password-error')) ?>);
+                $('#password-input').val('').trigger('focus');
             }
         }
 
@@ -176,13 +177,16 @@
 
         // ─── Step 1a: Fetch by ID ────────────────────────────────────────────────
 
-        function _fetchById(id) {
+        function _fetchById(id, password) {
+            const url = `${CONFIG.baseUrl}/wp-json/wp/v2/posts/${id}`;
+            const _fields = 'id,date_gmt,excerpt,title,content,featured_media,slug,tags,author';
+            if (!password) return $.ajax({ url, data: { _fields } });
+            // sent in the body, not the address, so the password stays out of server logs and caches
             return $.ajax({
-                url: `${CONFIG.baseUrl}/wp-json/wp/v2/posts/${id}`,
-                method: 'GET',
-                data: {
-                    _fields: 'id,date_gmt,excerpt,title,content,featured_media,slug,tags,author',
-                },
+                url: `${url}?_method=GET`,
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ password, _fields }),
             });
         }
 
@@ -305,24 +309,6 @@
             });
         }
 
-        async function _fixRowCol() {
-            // .wp-block-gallery figure
-            $('.wp-block-gallery').each(function () {
-                $(this).addClass('row');
-            });
-            $('.wp-block-gallery figure').each(function () {
-                $(this).addClass('col-6 col-md-4 col-xl-3');
-            });
-            $('.wp-block-gallery img').each(function () {
-                $(this).addClass('img-fluid rounded mx-auto');
-            });
-            $('.wp-block-image img').each(function () {
-                $(this).addClass('img-fluid rounded max-400');
-            });
-            $('.wp-block-image').each(function () {
-                $(this).addClass('text-center');
-            });
-        }
         // ─── Renderer ────────────────────────────────────────────────────────────
 
         function renderReadingTime(htmlString) {
@@ -386,46 +372,29 @@
             const imgSrc  = post.mediaObj?.source_url || '';
             const imgAlt  = post.mediaObj?.alt_text   || title;
             const imgHtml = imgSrc
-                ? `<div class="text-center"><img class="img-fluid rounded mb-3" style="width:100%;" src="${imgSrc}" alt="${_esc(imgAlt)}"></div>`
+                ? `<img class="post-cover" src="${_esc(imgSrc)}" alt="${_esc(imgAlt)}">`
                 : '';
 
-            // Author — with avatar if available
-            const authorName   = '<i class="bi bi-person-circle"></i>  ' + post.authorObj?.name + ' &nbsp; ' || '';
+            const authorName = post.authorObj?.name || '';
 
             // Tags
             const tagsHtml = (post.tagObjs || [])
-                .map((t) => `<a class="btn btn-sm btn-outline-success m-1" href="<?= base_url($locale . '/blog') ?>?m=tags&ms=${_esc(t.name)}&id=${_esc(t.id)}" target="_blank" rel="noopener"><i class="bi bi-tag"></i> ${_esc(t.name)}</a>`)
+                .map((t) => `<a href="<?= base_url($locale . '/blog') ?>?m=tags&ms=${encodeURIComponent(t.name)}&id=${_esc(t.id)}">${_esc(t.name)}</a>`)
                 .join('');
-            for (const value of post.tagObjs) {
-                if (90 === value.id) {
-                    passwordProtected = true;
-                }
-            }
             // Reading time
             let readingTimeString = renderReadingTime(content);
 
             $('#post-title').html(title);
             $container.html(`
-      <article class="wp-post" id="main-post" data-id="${post.id}" data-slug="${_esc(post.slug)}">
+      <article id="main-post" data-id="${post.id}" data-slug="${_esc(post.slug)}">
+        <p class="post-meta"><time datetime="${post.date_gmt}">${date}</time><span>${_esc(authorName)}</span><span>${readingTimeString}</span></p>
         ${imgHtml}
-        <div class="wp-post__body">
-          <div class="wp-post__meta my-3">
-            ${authorName}
-            <time class="wp-post__date" datetime="${post.date_gmt}"><i class="bi bi-calendar-plus"></i>  ${date}</time> &nbsp;
-            <i class="bi bi-eye"></i> ${readingTimeString}
-          </div>
-          ${tagsHtml ? `<div class="wp-post__tags">${tagsHtml}</div>` : ''}
-          <div class="wp-post__content mt-4">${content}</div>
-        </div>
+        <div class="post-content">${content}</div>
+        ${tagsHtml ? `<div class="post-tags">${tagsHtml}</div>` : ''}
       </article>
     `);
             _glightboxInit();
-            _fixRowCol();
             _countImg();
-            if (passwordProtected) {
-                $('#main-post').addClass('d-none');
-                $('#password-form').removeClass('d-none');
-            }
         }
 
         // ─── Utility helpers ─────────────────────────────────────────────────────
@@ -433,7 +402,7 @@
         function _countImg() {
             // Look for the required elements
             const imageContainer = document.querySelector('.count-img');
-            const contentContainer = document.querySelector('.wp-post__content');
+            const contentContainer = document.querySelector('.post-content');
 
 // Proceed only if both elements exist on the page
             if (imageContainer && contentContainer) {
@@ -443,9 +412,9 @@
                 // Create a element to display the count
                 const countDisplay = document.createElement('p');
                 countDisplay.className = 'image-count-display';
-                countDisplay.innerHTML = `<i class="bi bi-images"></i> ${count}`;
+                countDisplay.innerHTML = `<i class="fa-regular fa-images" aria-hidden="true"></i> ${count}`;
 
-                // Append it to the end of .wp-post__content
+                // Append it to the end of .post-content
                 contentContainer.appendChild(countDisplay);
             }
         }
@@ -455,11 +424,15 @@
 
         function _setLoading(state) {
             $('#wordpress-post').toggleClass('is-loading', state);
+            $('#password-form button').prop('disabled', state);
+        }
+
+        function _errorText(err) {
+            return `Failed to load post: ${err?.responseJSON?.message || err?.statusText || 'Unknown error'}`;
         }
 
         function _renderError(err) {
-            const msg = err?.responseJSON?.message || err?.statusText || 'Unknown error';
-            $('#wordpress-post').html(`<p class="wp-error">Failed to load post: ${_esc(msg)}</p>`);
+            $('#wordpress-post').html(`<p class="wp-error">${_esc(_errorText(err))}</p>`);
         }
 
         function _esc(str) {
@@ -473,24 +446,10 @@
     $(function () {
       WPPost.init({ baseUrl: 'https://blog.ratinan.com' });
       WPPost.loadById(<?= $post_id ?>);
-      function checkPassword() {
-          const actualPassword = 571009401;
-          let inputPassword = $('#password-input').val(),
-              hashedInputPassword = djb2Hash(inputPassword);
-          if ('' === inputPassword) {
-              $('#password-input').focus();
-              return;
-          }
-          if (actualPassword === hashedInputPassword) {
-              $('#main-post').removeClass('d-none');
-              $('#password-form').addClass('d-none');
-          } else {
-              $('#password-error').removeClass('d-none');
-              $('#password-input').val('').focus();
-          }
-      }
-      $('#btn-submit-password').click(function () {checkPassword();});
-      $('#password-input').change(function () {checkPassword();})
+      $('#password-form').on('submit', function (event) {
+          event.preventDefault();
+          WPPost.loadById(<?= $post_id ?>, $('#password-input').val());
+      });
     });
 </script>
 </body>

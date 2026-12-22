@@ -225,6 +225,7 @@ return [
     'read-cnt'       => '所要時間${minutes}分（${words}語）',
     'password'       => 'パスワード',
     'password-error' => 'パスワードが間違っています',
+    'password-prompt' => 'この記事はパスワードで保護されています。閲覧するにはパスワードを入力してください。',
     'submit'         => '送信',
     'game'           => 'ゲームセンター',
     'new'            => '新着',

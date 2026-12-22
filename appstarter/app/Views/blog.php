@@ -14,77 +14,82 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <?php if ('en' == $locale) : ?>
-        <link href="https://fonts.googleapis.com/css2?family=Story+Script&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Noto+Sans+Thai:wght@100..900&family=Noto+Sans+TC:wght@100..900&family=Noto+Serif+JP:wght@200..900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
     <?php elseif ('th' == $locale) : ?>
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&family=Sriracha&family=Noto+Sans+TC:wght@100..900&family=Noto+Serif+JP:wght@200..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wdth,wght@87.5,100..900&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <?php elseif ('zh-TW' == $locale) : ?>
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&family=Stick&family=Noto+Sans+Thai:wght@100..900&family=Noto+Serif+JP:wght@200..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@100..900&display=swap" rel="stylesheet">
     <?php elseif ('ja' == $locale) : ?>
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200..900&family=Yusei+Magic&family=Noto+Sans+TC:wght@100..900&family=Noto+Sans+Thai:wght@100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@100..900&display=swap" rel="stylesheet">
     <?php else : ?>
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Shavian&family=Noto+Sans+TC:wght@100..900&family=Noto+Sans+Thai:wght@100..900&family=Noto+Serif+JP:wght@200..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Shavian&display=swap" rel="stylesheet">
     <?php endif; ?>
     <!-- Vendor CSS Files -->
     <link href="<?= base_url('assets/vendor/bootstrap/css/bootstrap.min.css') ?>" rel="stylesheet">
-    <link href="<?= base_url('assets/vendor/bootstrap-icons/bootstrap-icons.css') ?>" rel="stylesheet">
-    <link href="<?= base_url('assets/vendor/aos/aos.css') ?>" rel="stylesheet">
-    <link href="<?= base_url('assets/vendor/glightbox/css/glightbox.min.css') ?>" rel="stylesheet">
-    <link href="<?= base_url('assets/vendor/swiper/swiper-bundle.min.css') ?>" rel="stylesheet">
-    <!-- Main CSS File -->
-    <link href="<?= base_url('assets/css/main.min.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/main.min.css') ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/vendor/fontawesome-free-7.1.0-web/css/all.min.css') ?>" rel="stylesheet">
     <!-- hreflang -->
     <link rel="alternate" hreflang="en" href="<?= base_url('en/blog') ?>"/>
     <link rel="alternate" hreflang="th" href="<?= base_url('th/blog') ?>"/>
     <link rel="alternate" hreflang="ja" href="<?= base_url('ja/blog') ?>"/>
     <link rel="alternate" hreflang="zh-TW" href="<?= base_url('zh-TW/blog') ?>"/>
+    <link rel="alternate" hreflang="en-Shaw" href="<?= base_url('en-Shaw/blog') ?>"/>
     <link rel="alternate" hreflang="x-default" href="<?= base_url('blog') ?>"/>
     <link rel="canonical" href="<?= current_url() ?>">
-    <!-- =======================================================
-    * Template Name: Craftivo
-    * Template URL: https://bootstrapmade.com/craftivo-bootstrap-portfolio-template/
-    * Updated: Oct 04 2025 with Bootstrap v5.3.8
-    * Author: BootstrapMade.com
-    * License: https://bootstrapmade.com/license/
-    ======================================================== -->
-    <style>
-        .wp-post__title, .wp-post__meta, .wp-post__excerpt {font-family: Ubuntu, 'Noto Sans Thai', 'Noto Sans JP', 'Noto Sans TC', sans-serif !important;}
-    </style>
+    <link href="<?= base_url('assets/css/minimal.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/minimal.css') ?>" rel="stylesheet">
+    <script>
+        function applySystemTheme(e) {
+            const isDark = e.matches;
+            document.documentElement.setAttribute('data-bs-theme', isDark ? 'dark' : 'light');
+        }
+        const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        applySystemTheme(colorSchemeQuery);
+        colorSchemeQuery.addEventListener('change', applySystemTheme);
+    </script>
 </head>
+<?php
+$tags = [
+    ['Portfolio', 'portfolio', 62],
+    ['Gallery', 'gallery', 76],
+    ['Song', 'song', 75],
+];
+$id = (int) $id;
+// a tag or category picked inside a post gets its own place in the row
+if ('posts' != $mode && ('tags' != $mode || !in_array($id, array_column($tags, 2)))) {
+    $picked = $ms;
+}
+?>
 <body class="<?= $locale ?>">
-<?php include "_header.php"; ?>
-<main class="main mt-5 pt-5">
-    <section id="about" class="about section">
-        <div class="container">
-            <div class="row g-5 align-items-center">
-                <div class="col-12 col-md-10 col-xl-9">
-                    <h1 class="mb-5"><?= lang('Home.system.pages.blog') ?></h1>
-                    <?php if ('posts' != $mode) { echo '<h2>' . ucfirst($mode) . ': ' . $ms . '</h2><p><a href="?">View All</a></p>'; } ?>
-                    <div class="mb-3">
-                        <?php
-                        $tag_links = [
-                            'blog?m=tags&ms=portfolio&id=62' => 'Portfolio',
-                            'blog?m=tags&ms=gallery&id=76'   => 'Gallery',
-                            'blog?m=tags&ms=song&id=75'      => 'Song',
-                        ];
-                        foreach ($tag_links as $link => $name) {
-                            echo '<a class="btn btn-outline-success btn-sm me-1" href="' . $link . '"><i class="bi bi-tag"></i> ' . $name . '</a>';
-                        }
-                        ?>
-                    </div>
-                    <div id="wordpress-posts">
-                        <div class="text-center m-5"><i class="bi bi-gear-fill spinner-border"></i></div>
-                    </div>
-                    <nav class="wp-pagination text-center">
-                        <button id="wp-prev" class="btn btn-success">← Previous</button>
-                        <span id="wp-page-info"></span>
-                        <button id="wp-next" class="btn btn-success">Next →</button>
-                    </nav>
-                </div>
-            </div>
+<div class="page">
+    <?php include "_top_menu.php"; ?>
+
+    <header class="page-head">
+        <h1><?= lang('Home.system.pages.blog') ?></h1>
+    </header>
+
+    <main>
+        <nav class="filters" aria-label="<?= lang('Home.system.pages.blog') ?>">
+            <a href="?"<?= 'posts' == $mode ? ' aria-current="true"' : '' ?>><?= lang('PersonalLife.sections.gallery.filters.all') ?></a>
+            <?php foreach ($tags as [$name, $tag, $tag_id]) : ?>
+                <a href="?m=tags&amp;ms=<?= $tag ?>&amp;id=<?= $tag_id ?>"<?= 'tags' == $mode && $id == $tag_id ? ' aria-current="true"' : '' ?>><?= $name ?></a>
+            <?php endforeach; ?>
+            <?php if (isset($picked)) : ?>
+                <a aria-current="true"><?= esc($picked) ?></a>
+            <?php endif; ?>
+        </nav>
+        <div id="wordpress-posts" aria-live="polite">
+            <div class="text-center m-5"><span class="spinner-border"></span></div>
         </div>
-    </section>
-</main>
-<?php include "_footer.php"; ?>
+        <nav class="pager" aria-label="<?= lang('Home.previous') ?> / <?= lang('Home.next') ?>">
+            <button type="button" id="wp-prev" aria-disabled="true"><?= lang('Home.previous') ?></button>
+            <span id="wp-page-info"></span>
+            <button type="button" id="wp-next" aria-disabled="true"><?= lang('Home.next') ?></button>
+        </nav>
+    </main>
+
+    <footer class="page-foot">
+        <?php include_once "_footer_menu.php"; ?>
+    </footer>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
     /**
@@ -276,40 +281,29 @@
                 const title   = post.title?.rendered   || '(Untitled)';
                 const excerpt = post.excerpt?.rendered || '';
                 const date    = post.date_gmt ? renderDate(post.date_gmt) : '';
-                const sticky  = (post.sticky ? '<span class="float-end"><i class="bi bi-pin-angle-fill"></i> <?= lang('PersonalLife.pinned') ?></span>' : '')
+                const sticky  = (post.sticky ? '<span class="post-pin"><i class="fa-solid fa-thumbtack" aria-hidden="true"></i> <?= lang('PersonalLife.pinned') ?></span>' : '')
 
                 const imgSrc  = post.mediaObj?.source_url || '';
                 const imgAlt  = post.mediaObj?.alt_text   || title;
+                const postLink = `<?= base_url($locale . '/blog-post') ?>/${_esc(post.id)}/${_esc(post.slug)}`;
                 const imgHtml = imgSrc
-                    ? `<a href="<?= base_url($locale . '/blog-post') ?>/${_esc(post.id)}/${_esc(post.slug)}"><img class="img-fluid rounded" src="${imgSrc}" alt="${_esc(imgAlt)}"></a>`
+                    ? `<a class="post-img" href="${postLink}" tabindex="-1" aria-hidden="true"><img src="${_esc(imgSrc)}" alt="${_esc(imgAlt)}" loading="lazy"></a>`
                     : '';
 
                 const authorName = post.authorObj?.name || '';
-                const authorHtml = authorName
-                    ? `<i class="bi bi-person-circle"></i> ${_esc(authorName)} &nbsp; `
-                    : '';
-
                 const tagsHtml = (post.tagObjs || [])
-                    .map((t) => `<a class="wp-post__tag btn btn-sm btn-outline-success m-1" href="?m=tags&ms=${_esc(t.name)}&id=${_esc(t.id)}"><i class="bi bi-tag"></i> ${_esc(t.name)}</a>`)
+                    .map((t) => `<a href="?m=tags&ms=${encodeURIComponent(t.name)}&id=${_esc(t.id)}">${_esc(t.name)}</a>`)
                     .join('');
-                const postLink = `<?= base_url($locale . '/blog-post') ?>/${_esc(post.id)}/${_esc(post.slug)}`;
 
                 const $card = $(`
-        <article class="wp-post row" data-id="${post.id}" data-slug="${_esc(post.slug)}">
-          <div class="col-12 col-md-4 col-lg-3 col-xl-2 mb-3 wp-post__img">${imgHtml}</div>
-          <div class="col-12 col-md-8 col-lg-9 col-xl-10 mb-3 wp-post__body">
-            ${sticky}
-            <h2 class="wp-post__title">
-              <a href="${postLink}">${title}</a>
-            </h2>
-            <div class="wp-post__meta">
-              ${authorHtml}
-              <time class="wp-post__date" datetime="${post.date_gmt}"><i class="bi bi-calendar-plus"></i>  ${date}</time>
-            </div>
-            <div class="wp-post__excerpt">${excerpt}</div>
-            ${tagsHtml ? `<div class="wp-post__tags">${tagsHtml}</div>` : ''}
+        <article class="post" data-id="${post.id}" data-slug="${_esc(post.slug)}">
+          ${imgHtml}
+          <div class="post-body">
+            <h2><a href="${postLink}">${title}</a></h2>
+            <p class="post-meta">${sticky}<time datetime="${post.date_gmt}">${date}</time><span>${_esc(authorName)}</span></p>
+            <div class="post-excerpt">${excerpt}</div>
+            ${tagsHtml ? `<div class="post-tags">${tagsHtml}</div>` : ''}
           </div>
-          <hr />
         </article>
       `);
 
@@ -324,30 +318,18 @@
 
             $('#wp-page-info').text(`Page ${currentPage} of ${totalPages}`);
 
-            const $prev = $('#wp-prev');
-            if (currentPage <= 1) {
-                $prev.addClass('is-disabled btn-outline-secondary').removeClass('btn-success').attr({ 'aria-disabled': 'true', tabindex: '-1' });
-            } else {
-                $prev.addClass('btn-success').removeClass('is-disabled btn-outline-secondary').removeAttr('aria-disabled').attr('tabindex', '0');
-            }
-            $prev.addClass('btn-sm me-3');
-
-            const $next = $('#wp-next');
-            if (currentPage >= totalPages) {
-                $next.addClass('is-disabled btn-outline-secondary').removeClass('btn-success').attr({ 'aria-disabled': 'true', tabindex: '-1' });
-            } else {
-                $next.addClass('btn-success').removeClass('is-disabled btn-outline-secondary').removeAttr('aria-disabled').attr('tabindex', '0');
-            }
-            $next.addClass('btn-sm ms-3');
+            // aria-disabled, not disabled: the button keeps keyboard focus on the first and last page
+            $('#wp-prev').attr('aria-disabled', currentPage <= 1);
+            $('#wp-next').attr('aria-disabled', currentPage >= totalPages);
         }
 
         function _bindControls() {
             $(document).on('click', '#wp-prev', function () {
-                if (!$(this).hasClass('is-disabled')) loadPage(CONFIG.currentPage - 1);
+                if ('true' !== $(this).attr('aria-disabled')) loadPage(CONFIG.currentPage - 1);
             });
 
             $(document).on('click', '#wp-next', function () {
-                if (!$(this).hasClass('is-disabled')) loadPage(CONFIG.currentPage + 1);
+                if ('true' !== $(this).attr('aria-disabled')) loadPage(CONFIG.currentPage + 1);
             });
         }
 
