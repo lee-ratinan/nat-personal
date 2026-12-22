@@ -71,11 +71,11 @@ foreach ($bucket_list_data as $item) {
 ?>
 <body class="<?= $locale ?>">
 <div class="life">
-<header class="life-hero">
+<header class="photo-hero">
     <div class="page">
         <?php include "_top_menu.php"; ?>
     </div>
-    <div class="page life-greeting">
+    <div class="page photo-hero-text">
         <h1><?= lang('PersonalLife.sections.home.greetings') ?></h1>
         <p class="visually-hidden"><?= $i_am ?></p>
         <p aria-hidden="true"><?= lang('PersonalLife.sections.home.i-am-a') ?> <span id="typed"></span></p>

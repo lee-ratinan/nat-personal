@@ -104,6 +104,20 @@ section + section { border-top: 1px solid var(--line); }
 }
 .page-head p { color: var(--muted); margin: 0; font-size: .9375rem; }
 
+/* ---------- Photo hero: Personal life and Business card. Each page sets --photo ---------- */
+/* always dark, whatever the theme, because the text and menu sit on the photo */
+.photo-hero {
+    --paper: #14181f; --ink: #fff; --muted: #eceef1; --line: rgba(255, 255, 255, .35); --tint: rgba(255, 255, 255, .15); --seal: #e6cb88;
+    display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; color: var(--ink);
+    background: linear-gradient(rgba(6, 6, 6, .65), rgba(6, 6, 6, .65)), var(--photo) center / cover;
+}
+.photo-hero > .page { width: 100%; }
+.photo-hero-text { margin: auto; padding-top: 2rem; padding-bottom: 5rem; text-align: center; }
+.photo-hero-text h1 { margin: 0 0 1rem; font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 300; line-height: 1.2; }
+.photo-hero-text p { font-size: 1.375rem; }
+.photo-hero-text .profile-links { justify-content: center; margin-top: 1.5rem; font-size: 1rem; }
+.photo-hero-text h1 small { display: block; margin-top: .5rem; font-size: .5em; color: var(--muted); }
+
 /* ---------- Footer ---------- */
 .page-foot { padding: 1.5rem 0 4rem; font-size: .875rem; }
 .page-foot .footer-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); }
@@ -345,14 +359,8 @@ a.step-meta { color: var(--seal); }
 /*--------------------------------------------------------------
 # Business card page
 --------------------------------------------------------------*/
-.hero { width: 100%; border-radius: 12px; display: block; }
-.card-head { padding: 3rem 0 2.5rem; border-bottom: 1px solid var(--line); }
-.card-head h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); font-weight: 300; letter-spacing: -.02em; line-height: 1.15; margin: 0 0 .75rem; }
-.card-head h1 small { display: block; font-size: .5em; color: var(--muted); letter-spacing: 0; margin-top: .5rem; }
-.ja .card-head h1, .zh-TW .card-head h1 { writing-mode: vertical-rl; text-orientation: upright; float: right; margin: 0 0 1.5rem 1.5rem; letter-spacing: .1em; }
-.ja .card-head h1 small, .zh-TW .card-head h1 small { margin: 0 .75rem 0 0; }
-.tagline { color: var(--muted); font-size: 1.0625rem; margin: 0; clear: both; }
-.facts { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1.75rem 0 0; }
+.card-hero { --photo: url("../img/business-card-hero.webp"); }
+.facts { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0; }
 .facts li { background: var(--tint); border-radius: 999px; padding: .25rem .875rem; font-size: .8125rem; }
 .facts li i { color: var(--muted); margin-right: .35rem; }
 .facts li span { color: var(--muted); }
@@ -386,17 +394,7 @@ a.step-meta { color: var(--seal); }
 /* the accent here is the sepia of the collage at the top, not the site blue */
 .life { --seal: #7d6118; }
 [data-bs-theme="dark"] .life { --seal: #d3b46a; }
-/* always dark, whatever the theme, because the text and menu sit on the photo */
-.life-hero {
-    --paper: #14181f; --ink: #fff; --muted: #eceef1; --line: rgba(255, 255, 255, .35); --tint: rgba(255, 255, 255, .15); --seal: #e6cb88;
-    display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; color: var(--ink);
-    background: linear-gradient(rgba(6, 6, 6, .65), rgba(6, 6, 6, .65)), url("../img/profile/profile-hero.webp") center / cover;
-}
-.life-hero > .page { width: 100%; }
-.life-greeting { margin: auto; padding-top: 2rem; padding-bottom: 5rem; text-align: center; }
-.life-greeting h1 { margin: 0 0 1rem; font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 300; line-height: 1.2; }
-.life-greeting p { font-size: 1.375rem; }
-.life-greeting .profile-links { justify-content: center; margin-top: 1.5rem; font-size: 1rem; }
+.life .photo-hero { --photo: url("../img/profile/profile-hero.webp"); }
 
 .life-about { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2rem 4rem; }
 .life-about h2 { grid-column: 1 / -1; margin: 0; }
@@ -464,7 +462,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 @media (max-width: 600px) {
     .trips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
     .wish { flex-basis: 11rem; }
-    .life-hero { background-image: linear-gradient(rgba(6, 6, 6, .65), rgba(6, 6, 6, .65)), url("../img/profile/personal-life-hero-mobile.webp"); }
+    .life .photo-hero { --photo: url("../img/profile/personal-life-hero-mobile.webp"); }
 }
 
 /*--------------------------------------------------------------
@@ -501,7 +499,6 @@ html:has(.lightbox[open]) { overflow: hidden; }
     .avatar { width: 112px; height: 112px; border-width: 4px; }
     .cols { grid-template-columns: 1fr; gap: 1rem; }
     .tiles { grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; }
-    .card-head { padding: 2rem 0; }
     .contacts { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {

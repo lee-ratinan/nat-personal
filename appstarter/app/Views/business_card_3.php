@@ -49,29 +49,33 @@
     </script>
 </head>
 <body class="<?= $locale ?>">
-<div class="page page-narrow">
-    <?php $slug = "business-card"; include "_top_menu.php"; ?>
-
-    <img src="<?= base_url('assets/img/business-card-hero.webp') ?>" class="hero" alt="Business Card">
-
-    <header class="card-head">
+<header class="photo-hero card-hero">
+    <div class="page">
+        <?php $slug = "business-card"; include "_top_menu.php"; ?>
+    </div>
+    <div class="page photo-hero-text">
         <h1>
             <?= lang('BusinessCard.name') ?>
             <?php $name2 = lang('BusinessCard.name2'); ?>
             <?php if (!empty($name2)) : ?><small><?= $name2 ?></small><?php endif; ?>
         </h1>
-        <p class="tagline"><?= lang('BusinessCard.tagline') ?></p>
-        <ul class="facts">
-            <?php foreach (lang('BusinessCard.badges') as $value) : ?>
-                <li><span><?= $value[0] ?></span> <?= $value[1] ?></li>
-            <?php endforeach; ?>
-            <li><?= lang('BusinessCard.dob') ?></li>
-            <li><i class="fa-solid fa-passport" aria-hidden="true"></i><?= lang('BusinessCard.passport') ?></li>
-            <li><i class="fa-solid fa-home" aria-hidden="true"></i><?= lang('BusinessCard.residency') ?></li>
-        </ul>
-    </header>
+        <p><?= lang('BusinessCard.tagline') ?></p>
+    </div>
+</header>
 
+<div class="page page-narrow">
     <main>
+        <section>
+            <ul class="facts">
+                <?php foreach (lang('BusinessCard.badges') as $value) : ?>
+                    <li><span><?= $value[0] ?></span> <?= $value[1] ?></li>
+                <?php endforeach; ?>
+                <li><?= lang('BusinessCard.dob') ?></li>
+                <li><i class="fa-solid fa-passport" aria-hidden="true"></i><?= lang('BusinessCard.passport') ?></li>
+                <li><i class="fa-solid fa-home" aria-hidden="true"></i><?= lang('BusinessCard.residency') ?></li>
+            </ul>
+        </section>
+
         <section>
             <h2><?= lang('BusinessCard.contact') ?></h2>
             <ul class="contacts">
