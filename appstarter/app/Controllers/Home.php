@@ -1443,21 +1443,6 @@ class Home extends BaseController
     }
 
     /**
-     * @deprecated
-     * Portfolio page
-     * @return string
-     */
-    public function portfolio_backup(): string
-    {
-        $locale = $this->request->getLocale();
-        $data   = [
-            'slug'   => 'portfolio',
-            'locale' => $locale
-        ];
-        return view('portfolio', $data);
-    }
-
-    /**
      * Portfolio page
      * @return string
      */
