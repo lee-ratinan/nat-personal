@@ -263,5 +263,6 @@ foreach ($bucket_list_data as $item) {
         box.addEventListener('close', () => links[index].focus()); // return to the photo last seen
     })();
 </script>
+<?php include "_aos.php"; ?>
 </body>
 </html>

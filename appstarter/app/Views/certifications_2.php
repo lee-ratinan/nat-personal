@@ -264,6 +264,7 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
         <?php include_once "_footer_menu.php"; ?>
     </footer>
 </div>
+<?php include "_aos.php"; ?>
 </body>
 <script>
     // After the tracks wrap: stop the line at each row's end, and pull hover cards back inside the page

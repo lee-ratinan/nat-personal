@@ -163,5 +163,6 @@ $studying = array_filter(certification_rows('home'), fn($cert) => empty($cert['c
         }
     })();
 </script>
+<?php include "_aos.php"; ?>
 </body>
 </html>

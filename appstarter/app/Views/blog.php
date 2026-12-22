@@ -369,5 +369,6 @@ if ('posts' != $mode && ('tags' != $mode || !in_array($id, array_column($tags, 2
         WPPosts.init({ baseUrl: 'https://blog.ratinan.com' });
     });
 </script>
+<?php include "_aos.php"; ?>
 </body>
 </html>

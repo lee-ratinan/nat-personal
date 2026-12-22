@@ -72,5 +72,6 @@
         <?php include_once "_footer_menu.php"; ?>
     </footer>
 </div>
+<?php include "_aos.php"; ?>
 </body>
 </html>

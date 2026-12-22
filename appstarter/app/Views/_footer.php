@@ -37,5 +37,6 @@
 <script src="<?= base_url('assets/vendor/imagesloaded/imagesloaded.pkgd.min.js') ?>"></script>
 <script src="<?= base_url('assets/vendor/isotope-layout/isotope.pkgd.min.js') ?>"></script>
 <script src="<?= base_url('assets/vendor/swiper/swiper-bundle.min.js') ?>"></script>
+<script src="<?= base_url('assets/js/aos-random.js') ?>?v=<?= filemtime(FCPATH . 'assets/js/aos-random.js') ?>"></script>
 <!-- Main JS File -->
 <script src="<?= base_url('assets/js/main.min.js') ?>"></script>

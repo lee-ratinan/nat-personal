@@ -52,12 +52,12 @@
 <main class="main">
     <!-- Writing Section -->
     <section id="about" class="about section mt-5">
-        <div class="container section-title" data-aos="fade-up">
+        <div class="container section-title">
             <h2><?= lang('Writing.title') ?></h2>
         </div><!-- End Section Title -->
-        <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="container">
             <div class="row gy-5">
-                <div class="col-12 col-md-6" data-aos="zoom-in" data-aos-delay="150">
+                <div class="col-12 col-md-6">
                     <div class="card bg-dark">
                         <div class="card-body">
                             <h3><i class="bi bi-medium"></i></h3>
@@ -66,7 +66,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-12 col-md-6" data-aos="zoom-in" data-aos-delay="160">
+                <div class="col-12 col-md-6">
                     <div class="card bg-dark">
                         <div class="card-body">
                             <h3><i class="bi bi-pencil-square"></i></h3>
@@ -107,7 +107,7 @@
                 ];
                 ?>
                 <?php foreach ($fictions as $key => $fiction) : ?>
-                    <div class="col-12 col-lg-6" data-aos="zoom-in" data-aos-delay="180">
+                    <div class="col-12 col-lg-6">
                         <div class="card bg-dark">
                             <div class="card-body text-white">
                                 <img class="me-3 mb-3 float-lg-end" src="<?= base_url('assets/img/fiction/' . $key . '.jpg') ?>" alt="<?= $key ?>" style="border-radius:5px;width:200px" />
