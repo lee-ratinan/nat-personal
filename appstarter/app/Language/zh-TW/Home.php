@@ -229,4 +229,6 @@ return [
     'game'           => '遊戲中心',
     'new'            => '新登場',
     'advanced'       => '進階',
+    'previous'       => '上一頁',
+    'next'           => '下一頁',
 ];

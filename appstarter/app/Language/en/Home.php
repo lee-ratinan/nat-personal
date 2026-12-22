@@ -229,4 +229,6 @@ return [
     'game'           => 'Game Center',
     'new'            => 'New',
     'advanced'       => 'Advanced',
+    'previous'       => 'Previous',
+    'next'           => 'Next',
 ];

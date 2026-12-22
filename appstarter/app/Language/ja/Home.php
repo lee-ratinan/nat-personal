@@ -228,5 +228,7 @@ return [
     'submit'         => '送信',
     'game'           => 'ゲームセンター',
     'new'            => '新着',
-    'advanced'       => '高尚',
+    'advanced'       => '上級',
+    'previous'       => '前へ',
+    'next'           => '次へ',
 ];
