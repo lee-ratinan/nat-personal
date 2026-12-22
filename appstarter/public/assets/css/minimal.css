@@ -61,7 +61,7 @@ section { padding: 3rem 0; }
 section + section { border-top: 1px solid var(--line); }
 
 /* ---------- Top bar ----------
-   Same device as .tabs: an ink segment on the hairline marks where you are.
+   Same device as .tabs: an ink segment on the hairline, lightly shaded, marks where you are.
    Here it sits on the line below; in the footer, on the line above. */
 .topbar {
     display: flex; flex-wrap: wrap; gap: 0 2rem;
@@ -72,13 +72,13 @@ section + section { border-top: 1px solid var(--line); }
 .crumbs { display: flex; flex-wrap: wrap; gap: 0 .875rem; align-items: baseline; }
 .crumbs a { padding: .75rem 0; font-size: 1.0625rem; font-weight: 500; color: var(--ink); text-decoration: none; }
 .crumbs a:hover { color: var(--seal); }
-.langs { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
+.langs { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
 .langs a {
-    display: block; padding: .75rem 0; margin-bottom: -1px;
+    display: block; padding: .75rem; margin-bottom: -1px;
     border-bottom: 2px solid transparent; color: var(--muted); text-decoration: none;
 }
 .langs a:hover { color: var(--ink); }
-.langs a[aria-current] { color: var(--ink); border-bottom-color: var(--ink); }
+.langs a[aria-current] { color: var(--ink); border-bottom-color: var(--ink); background: var(--tint); }
 
 /* ---------- Page header ---------- */
 .page-head { padding: 3.5rem 0 1rem; }
@@ -92,11 +92,11 @@ section + section { border-top: 1px solid var(--line); }
 .page-foot { padding: 1.5rem 0 4rem; font-size: .875rem; }
 .page-foot .footer-links p { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; }
 .page-foot .footer-links a {
-    position: relative; margin: 0; padding: .75rem .75rem 1.25rem 0;
+    position: relative; margin: 0; padding: .75rem .75rem 1.25rem;
     border-top: 1px solid var(--line); color: var(--muted);
 }
 .page-foot .footer-links a:hover { color: var(--ink); }
-.page-foot .footer-links a[aria-current] { color: var(--ink); }
+.page-foot .footer-links a[aria-current] { color: var(--ink); background: var(--tint); }
 .page-foot .footer-links a[aria-current]::before {
     content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: var(--ink);
 }
@@ -237,19 +237,24 @@ a.step-meta { color: var(--seal); }
 .profile { display: flex; gap: 1.75rem; align-items: flex-end; margin: -72px 0 0 2rem; }
 .avatar { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; flex: none; border: 5px solid var(--paper); background: var(--paper); }
 .profile h1 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 300; letter-spacing: -.02em; line-height: 1.1; margin: 0 0 .5rem; }
+/* a name with ruby is too tall to sit beside the photo: start it below the banner (72px = the overlap above) */
+@media (min-width: 721px) {
+    .profile:has(h1 ruby) { align-items: flex-start; }
+    .profile:has(h1 ruby) > div { padding-top: calc(72px + 1.75rem); }
+}
 .profile-links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .875rem; margin: 0; }
 .profile-links a { color: var(--muted); text-decoration: none; }
 .profile-links a:hover { color: var(--ink); }
 .profile-links i { margin-right: .35rem; }
 .lede { max-width: 40rem; color: var(--muted); font-size: 1.0625rem; margin: 2rem 0 0; }
 
-.tabs { display: flex; gap: 2rem; border-bottom: 1px solid var(--line); margin: 2.5rem 0 0; overflow-x: auto; }
+.tabs { display: flex; border-bottom: 1px solid var(--line); margin: 2.5rem 0 0; overflow-x: auto; }
 .tabs button {
     border: 0; background: none; font: inherit; color: var(--muted);
-    padding: .75rem 0; margin-bottom: -1px; border-bottom: 2px solid transparent; white-space: nowrap;
+    padding: .75rem 1rem; margin-bottom: -1px; border-bottom: 2px solid transparent; white-space: nowrap;
 }
 .tabs button:hover { color: var(--ink); }
-.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); background: var(--tint); }
 
 /* Tiles (case studies + blog posts) */
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 2rem 1.5rem; align-items: start; }
@@ -340,7 +345,7 @@ a.step-meta { color: var(--seal); }
 # Responsive & motion
 --------------------------------------------------------------*/
 @media (max-width: 720px) {
-    .langs { gap: 0 1.25rem; }
+    .langs a { padding-inline: .625rem; }
     .page-foot .footer-links p { grid-template-columns: 1fr 1fr; }
     section { padding: 2.25rem 0; }
     .page-head { padding: 2rem 0 1.75rem; }

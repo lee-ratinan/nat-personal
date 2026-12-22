@@ -40,7 +40,7 @@
     <link rel="canonical" href="<?= current_url() ?>">
     <link href="https://cdn.datatables.net/v/dt/dt-3.0.0/datatables.min.css" rel="stylesheet">
     <script src="https://cdn.datatables.net/v/dt/dt-3.0.0/datatables.min.js"></script>
-    <link href="<?= base_url('assets/css/minimal.css') ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/minimal.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/minimal.css') ?>" rel="stylesheet">
     <script>
         function applySystemTheme(e) {
             const isDark = e.matches;

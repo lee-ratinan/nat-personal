@@ -96,7 +96,7 @@ return [
     'titles' => [
         'primary'     => '小学校',
         'junior-high' => '中学校',
-        'senior-high' => '高等学校',
+        'senior-high' => '高学校',
         'bsc'         => 'コンピュータサイエンス理学学士（第一級優等学位）',
         'msc'         => '情報システム理学修士',
         'mba'         => '経営学修士',

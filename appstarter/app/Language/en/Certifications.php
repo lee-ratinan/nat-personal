@@ -108,6 +108,8 @@ return [
         'google-ai-content'       => 'Google AI for Content Creation',
         'google-ai-brainstorming' => 'Google AI for Brainstorming and Planning',
         'google-ai-writing'       => 'Google AI for Writing and Communicating',
+        'google-ai-research'      => 'Google AI for Research and Insights',
+        'google-ai-app-building'  => 'Google AI for App Building',
         'google-genai-leader'     => 'Google Generative AI Leader',
         'psm-iii'                 => 'PSM III (Professional Scrum Master)',
         'pspo-iii'                => 'PSPO III (Professional Scrum Product Owner)',
