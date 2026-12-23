@@ -243,6 +243,19 @@ if (!function_exists('get_name_for_header')) {
     }
 }
 
+if (!function_exists('get_season')) {
+    /**
+     * Northern Hemisphere season, used as the suffix of seasonal images
+     * @param int|null $month 1-12, default to the current month
+     * @return string winter (Dec-Feb), spring (Mar-May), summer (Jun-Aug) or fall (Sep-Nov)
+     */
+    function get_season(?int $month = null): string
+    {
+        $month ??= (int) date('n');
+        return ['winter', 'spring', 'summer', 'fall'][intdiv($month % 12, 3)];
+    }
+}
+
 if (!function_exists('get_emoji_of_the_month')) {
     /**
      * @return string

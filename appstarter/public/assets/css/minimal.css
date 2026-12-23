@@ -477,9 +477,10 @@ a.step-meta { color: var(--seal); }
 /*--------------------------------------------------------------
 # Personal life page
 --------------------------------------------------------------*/
+/* --photo-wide and --photo-tall change with the season, set in personal_life.php */
 /* the one bright photo (snow and pale sky), so no shade and dark text in both themes: navy, with the brown of the bare trees as the accent */
 .life .photo-hero {
-    --photo: url("../img/profile/personal-life-hero.webp"); --shade: 0;
+    --photo: var(--photo-wide); --shade: 0;
     --paper: #fff; --ink: #14263f; --muted: #263a57; --line: rgba(20, 38, 63, .35); --tint: rgba(20, 38, 63, .1); --seal: #4a2c17;
 }
 /* in the sky, left of the face */
@@ -559,7 +560,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
     .wish { flex-basis: 11rem; }
 }
 @media (max-width: 600px), (orientation: portrait) {
-    .life .photo-hero { --photo: url("../img/profile/personal-life-hero-mobile.webp"); }
+    .life .photo-hero { --photo: var(--photo-tall); }
     .life .photo-hero-text { padding-top: 5svh; text-align: center; } /* in the sky, above the face */
     .life .photo-hero-text > * { max-width: none; }
     .life .photo-hero-text .profile-links { justify-content: center; }
