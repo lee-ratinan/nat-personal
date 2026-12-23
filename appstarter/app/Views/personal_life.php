@@ -165,7 +165,7 @@ foreach ($bucket_list_data as $item) {
                                     <a class="shot" href="<?= $image ?>">
                                         <img src="<?= $image ?>" alt="" width="900" height="600" loading="lazy">
                                         <span class="trip-title"><?= esc($item['title']) ?></span>
-                                        <span class="trip-meta"><?= $notes[0] ?></span>
+                                        <span class="trip-meta"><?= end($notes) // first time; the popup lists them all ?></span>
                                     </a>
                                     <template>
                                         <strong class="shot-title"><?= esc($item['title']) ?></strong>

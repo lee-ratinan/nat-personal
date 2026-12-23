@@ -1412,6 +1412,10 @@ class Home extends BaseController
                 $bl_cat_chk_cnt[$bl_proc[$row['bucket_list_id']]['filter']]++;
                 unset($bl_proc[$row['bucket_list_id']]);
             }
+            // Logs run latest to first, so moving the item to the end each time leaves the list sorted by first time
+            $item = $bucket_lists[$row['bucket_list_id']];
+            unset($bucket_lists[$row['bucket_list_id']]);
+            $bucket_lists[$row['bucket_list_id']] = $item;
             $locations = explode(',', $row['location_code']);
             $log_arr   = [];
             foreach ($locations as $loc) {
