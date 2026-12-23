@@ -3,6 +3,7 @@
     (() => {
         const visited = <?= json_encode((object) $visited_regions) ?>; // {JP: ['JP-13', ...], SG: []}
         const names = <?= json_encode(array_combine(array_keys($visited_regions), array_map(fn($code) => lang('PersonalLife.country.' . $code), array_keys($visited_regions))) ?: new stdClass(), JSON_UNESCAPED_UNICODE) ?>;
+        const cityStates = ['SG', 'HK', 'MO', 'MC', 'VA']; // one visit covers the whole place, so they get the region color
         const library = 'https://cdn.amcharts.com/lib/version/5.25.4/';
         const geodata = 'https://cdn.jsdelivr.net/npm/@amcharts/amcharts5-geodata@5.2.0/';
         const section = document.getElementById('travel-map');
@@ -41,13 +42,14 @@
             const css = (name) => am5.color(getComputedStyle(section).getPropertyValue(name).trim());
             const white = am5.color('#ffffff');
             const allSeries = [];
+            const visitedColour = (id) => css(cityStates.includes(id) || visited[id.split('-')[0]].includes(id) ? '--visited-region' : '--visited');
             function paint(series) {
                 series.mapPolygons.each((polygon) => {
                     const id = polygon.dataItem.get('id');
                     const country = id.split('-')[0];
                     const isVisited = country in visited;
                     polygon.setAll({
-                        fill: css(!isVisited ? '--line' : visited[country].includes(id) ? '--visited-region' : '--visited'),
+                        fill: isVisited ? visitedColour(id) : css('--line'),
                         interactive: isVisited,
                         cursorOverStyle: isVisited ? 'pointer' : 'default',
                         tooltipText: !isVisited ? '' : id === country ? names[id] : `{name}, ${names[country]}`,
@@ -102,12 +104,14 @@
 
             // Countries too small to see on the world map get a dot
             const dots = chart.series.push(am5map.MapPointSeries.new(root, {}));
-            dots.bullets.push(() => am5.Bullet.new(root, {
-                sprite: am5.Circle.new(root, {radius: 3, fill: css('--visited'), tooltipText: '{name}'}),
+            dots.bullets.push((root, series, dataItem) => am5.Bullet.new(root, {
+                sprite: am5.Circle.new(root, {radius: 3, fill: visitedColour(dataItem.dataContext.code), stroke: white, tooltipText: '{name}'}),
             }));
             world.features.filter((shape) => shape.id in visited && am5map.getGeoArea(shape.geometry) < 1e-4).forEach((shape) => {
-                dots.data.push({geometry: {type: 'Point', coordinates: Object.values(am5map.getGeoCentroid(shape.geometry))}, name: names[shape.id]});
+                dots.data.push({geometry: {type: 'Point', coordinates: Object.values(am5map.getGeoCentroid(shape.geometry))}, name: names[shape.id], code: shape.id});
             });
+
+            chart.on('zoomLevel', (level) => dots.bulletsContainer.set('forceHidden', level > 8)); // by then the real shape is visible
 
             function show(code) {
                 regionList.textContent = [...new Set(regionNames[code] ?? [])].sort().join(', ');
@@ -128,7 +132,7 @@
             window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
                 allSeries.forEach(paint);
                 adjustDetail();
-                dots.bulletsContainer.children.each((dot) => dot.set('fill', css('--visited')));
+                dots.bulletsContainer.children.each((dot) => dot.set('fill', visitedColour(dot.dataItem.dataContext.code)));
             });
             const chosen = section.querySelector('[aria-pressed="true"]').dataset.country; // picked while loading
             if (chosen) show(chosen);
