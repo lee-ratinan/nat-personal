@@ -472,6 +472,8 @@ class Certifications extends BaseConfig
             'certification_type' => 'professional',
             'track'              => 'claude',
             'institution'        => 'claude',
+            'completed_date'     => '2026-12-23',
+            'certification_link' => 'https://drive.google.com/file/d/1dfR3sklabNLo-WNcLZj3rKolRJeHLBIs/view?usp=sharing',
             'track_extra'        => false,
         ]
     ];
