@@ -224,3 +224,28 @@ function menu_link(string $item, string $locale, string $slug): string
     }
     return '<a href="' . $url . '"' . $current . '>' . $label . '</a>';
 }
+
+if (!function_exists('get_emoji_of_the_month')) {
+    /**
+     * @return string
+     */
+    function get_emoji_of_the_month(): string
+    {
+        $array = [
+            '❄️', // Jan
+            '💖', // Feb
+            '🍀', // Mar
+            '🌸', // Apr
+            '☀️', // May
+            '🏖️', // Jun
+            '🪄', // Jul
+            '🌻️', // Aug
+            '🍂', // Sep
+            '🎃', // Oct
+            '🎂', // Nov
+            '🎄'  // Dec
+        ];
+        $month = date('n') - 1;
+        return $array[$month] ?? '👋🏻';
+    }
+}
