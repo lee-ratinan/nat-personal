@@ -504,6 +504,7 @@ a.step-meta { color: var(--seal); }
 .life-about p { max-width: 38rem; }
 .life-about p:first-child { font-size: 1.125rem; }
 .life-about p:last-child { margin: 0; color: var(--muted); }
+.life-cover { display: block; width: 100%; max-width: 17rem; height: auto; border-radius: 4px; }
 .tally { margin: 0; }
 .tally div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: center; padding: .75rem 0; border-top: 1px solid var(--line); }
 .tally div:first-child { border-top: 0; padding-top: 0; }

@@ -54,6 +54,12 @@ return [
             'heading' => 'Everywhere I’ve Been',
             'country' => 'Countries I’ve been to',
             'region'  => 'States, provinces, and prefectures I’ve visited',
+        ],
+        'beyond'      => [
+            'heading'     => 'Beyond stamps in a passport',
+            'paragraph-1' => 'I collect words and writing systems. Between studying Japanese (aiming to pass JLPT N5 in July 2027) and Taiwanese Mandarin (comparing Traditional Hanzi with Kanji on my way to TOCFL), I spend plenty of time geeking out over how languages are actually written—whether practicing the phonetic Shavian alphabet or building RTGS+, a clearer way to romanize Thai.',
+            'paragraph-2' => 'When I’m not deciphering scripts, I’m inventing my own worlds: writing BL fiction, and translating ballads into singable lyrics.',
+            'cover'       => 'Book cover of The Gravity Between Us: two young men clasp hands in a starry night sky',
         ]
     ],
     'locations' => [

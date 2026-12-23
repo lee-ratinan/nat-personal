@@ -199,6 +199,17 @@ foreach ($bucket_list_data as $item) {
             </ul>
             <p class="map-regions" lang="en" aria-live="polite"></p>
         </section>
+
+        <section class="life-about" id="beyond">
+            <h2><?= lang('PersonalLife.sections.beyond.heading') ?></h2>
+            <div>
+                <p><?= lang('PersonalLife.sections.beyond.paragraph-1') ?></p>
+                <p><?= lang('PersonalLife.sections.beyond.paragraph-2') ?></p>
+            </div>
+            <div>
+                <img class="life-cover" src="<?= base_url('assets/img/fiction/gravitas-nostra.webp') ?>" alt="<?= lang('PersonalLife.sections.beyond.cover') ?>" width="1190" height="1684" loading="lazy">
+            </div>
+        </section>
     </main>
 
     <dialog class="lightbox" aria-label="<?= lang('PersonalLife.gallery') ?>">
