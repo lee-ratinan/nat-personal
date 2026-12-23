@@ -48,6 +48,12 @@ return [
                 'pilgrimage'  => '聖地巡禮',
                 'others'      => '其他',
             ]
+        ],
+        'map'         => [
+            'title'   => '我的旅遊地圖',
+            'heading' => '我去過的所有地方',
+            'country' => '我去過的國家',
+            'region'  => '我去過的州、省、縣市',
         ]
     ],
     'locations' => [

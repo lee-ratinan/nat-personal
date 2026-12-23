@@ -48,6 +48,12 @@ return [
                 'pilgrimage'  => '聖地巡礼',
                 'others'      => 'その他',
             ]
+        ],
+        'map'         => [
+            'title'   => '旅の地図',
+            'heading' => 'これまでに訪れた場所',
+            'country' => '行ったことのある国',
+            'region'  => '行ったことのある州・都道府県',
         ]
     ],
     'locations' => [

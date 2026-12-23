@@ -1366,11 +1366,16 @@ class Home extends BaseController
             }
         }
         // Count countries
-        $countries   = $model2->select('country_code, COUNT(1) AS country_count')->where('date_entry <=', date(DATE_FORMAT_DB))->where('journey_status', 'as_planned')->groupBy('country_code')->findAll();
-        $country_cnt = [];
-        foreach ($countries as $country) {
-            $country_cnt[$country['country_code']] = $country['country_count'];
+        $journeys        = $model2->select('country_code, visited_states')->where('date_entry <=', date(DATE_FORMAT_DB))->where('journey_status', 'as_planned')->findAll();
+        $country_cnt     = [];
+        $visited_regions = []; // country code => ISO 3166-2 codes; empty for a country without subdivisions
+        foreach ($journeys as $journey) {
+            $code                   = $journey['country_code'];
+            $country_cnt[$code]     = ($country_cnt[$code] ?? 0) + 1;
+            $regions                = array_filter(array_map('trim', explode(',', $journey['visited_states'] ?? '')));
+            $visited_regions[$code] = array_values(array_unique(array_merge($visited_regions[$code] ?? [], $regions)));
         }
+        uasort($visited_regions, fn($a, $b) => count($b) <=> count($a));
         // Galleries
         $galleries = $model3->getGalleries($locale);
         // Bucket List
@@ -1434,6 +1439,7 @@ class Home extends BaseController
             'flight_cnt'              => $flight_cnt,
             'country_count'           => count($country_cnt),
             'country_breakdown'       => $country_cnt,
+            'visited_regions'         => $visited_regions,
             'journey_distance'        => [
                 'km'   => $distance,
                 'mile' => round($distance / 1.609344)

@@ -182,6 +182,22 @@ foreach ($bucket_list_data as $item) {
             <?php endforeach; ?>
             <?php include "_slider.php"; ?>
         </section>
+
+        <section id="travel-map">
+            <h2><?= lang('PersonalLife.sections.map.heading') ?></h2>
+            <div class="filters" role="group" aria-label="<?= lang('PersonalLife.sections.map.title') ?>">
+                <button type="button" data-country="" aria-pressed="true"><?= lang('PersonalLife.sections.gallery.filters.all') ?></button>
+                <?php foreach ($visited_regions as $code => $regions) : ?>
+                    <button type="button" data-country="<?= $code ?>" aria-pressed="false"><?= lang('PersonalLife.country.' . $code) ?><?= $regions ? ' <span>' . count($regions) . '</span>' : '' ?></button>
+                <?php endforeach; ?>
+            </div>
+            <div class="travel-map" id="map"></div>
+            <ul class="map-key">
+                <li><?= lang('PersonalLife.sections.map.country') ?></li>
+                <li class="map-key-region"><?= lang('PersonalLife.sections.map.region') ?></li>
+            </ul>
+            <p class="map-regions" lang="en" aria-live="polite"></p>
+        </section>
     </main>
 
     <dialog class="lightbox" aria-label="<?= lang('PersonalLife.gallery') ?>">
@@ -263,6 +279,7 @@ foreach ($bucket_list_data as $item) {
         box.addEventListener('close', () => links[index].focus()); // return to the photo last seen
     })();
 </script>
+<?php include "_travel_map.php"; ?>
 <?php include "_aos.php"; ?>
 <?php include "_seasonal.php"; ?>
 </body>

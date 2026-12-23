@@ -550,6 +550,18 @@ html:has(.lightbox[open]) { overflow: hidden; }
     .ja .life .photo-hero-text h1 { font-size: 1.75rem; } /* two lines, clear of the face */
 }
 
+/* Travel map: amCharts reads its colours from here */
+#travel-map { --visited: #ff2a1f; --visited-region: #8c1010; }
+[data-bs-theme="dark"] #travel-map { --visited: #f0524b; --visited-region: #9c1a1a; }
+.travel-map { width: 100%; aspect-ratio: 2; border-radius: 4px; overflow: hidden; background: #add8e6; } /* the ocean */
+.map-key { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 1rem 0 0; padding: 0; list-style: none; font-size: .875rem; color: var(--muted); }
+.map-key li::before { content: ""; display: inline-block; width: .75rem; height: .75rem; margin-right: .5rem; border-radius: 2px; background: var(--visited); }
+.map-key .map-key-region::before { background: var(--visited-region); }
+.map-regions { margin: .5rem 0 0; font-size: .875rem; }
+@media (max-width: 600px) {
+    .travel-map { aspect-ratio: 1.1; } /* keeps the zoom buttons off Australia */
+}
+
 /*--------------------------------------------------------------
 # Blog page
 --------------------------------------------------------------*/

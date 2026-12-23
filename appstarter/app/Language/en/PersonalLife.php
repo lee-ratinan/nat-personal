@@ -48,6 +48,12 @@ return [
                 'pilgrimage'  => 'Pilgrimage',
                 'others'      => 'Others',
             ]
+        ],
+        'map'         => [
+            'title'   => 'My Travel Map',
+            'heading' => 'Everywhere I’ve Been',
+            'country' => 'Countries I’ve been to',
+            'region'  => 'States, provinces, and prefectures I’ve visited',
         ]
     ],
     'locations' => [
