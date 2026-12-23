@@ -14,7 +14,7 @@
     <!-- Vendor CSS Files -->
     <link href="<?= base_url('assets/vendor/bootstrap/css/bootstrap.min.css') ?>" rel="stylesheet">
     <link rel="canonical" href="<?= current_url() ?>">
-    <link href="<?= base_url('assets/css/minimal.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/minimal.css') ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/minimal.min.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/minimal.min.css') ?>" rel="stylesheet">
     <script>
         function applySystemTheme(e) {
             const isDark = e.matches;

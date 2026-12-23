@@ -38,7 +38,7 @@
     <link rel="alternate" hreflang="en-Shaw" href="<?= base_url('en-Shaw/portfolio') ?>"/>
     <link rel="alternate" hreflang="x-default" href="<?= base_url('portfolio') ?>"/>
     <link rel="canonical" href="<?= current_url() ?>">
-    <link href="<?= base_url('assets/css/minimal.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/minimal.css') ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/minimal.min.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/minimal.min.css') ?>" rel="stylesheet">
     <script>
         function applySystemTheme(e) {
             const isDark = e.matches;
