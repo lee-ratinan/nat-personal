@@ -264,5 +264,6 @@ foreach ($bucket_list_data as $item) {
     })();
 </script>
 <?php include "_aos.php"; ?>
+<?php include "_seasonal.php"; ?>
 </body>
 </html>

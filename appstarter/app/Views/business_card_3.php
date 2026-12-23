@@ -131,5 +131,6 @@
     </footer>
 </div>
 <?php include "_aos.php"; ?>
+<?php include "_seasonal.php"; ?>
 </body>
 </html>
