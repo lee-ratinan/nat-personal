@@ -71,7 +71,7 @@ foreach ($bucket_list_data as $item) {
 ?>
 <body class="<?= $locale ?>">
 <div class="life">
-<?php $hero = base_url('assets/img/profile/personal-life-hero-' . get_season(9)); ?>
+<?php $hero = base_url('assets/img/profile/personal-life-hero-' . get_season()); ?>
 <header class="photo-hero" style="--photo-wide: url('<?= $hero ?>.webp'); --photo-tall: url('<?= $hero ?>-mobile.webp')">
     <div class="page">
         <?php include "_top_menu.php"; ?>
