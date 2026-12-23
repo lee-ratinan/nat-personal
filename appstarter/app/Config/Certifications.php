@@ -236,7 +236,12 @@ class Certifications extends BaseConfig
         'google-ai-analysis'       => [
             'certification_type' => 'professional',
             'track'              => 'google-ai',
+            'track_extra'        => false,
             'institution'        => 'google',
+            'completed_date'     => '2026-12-23',
+            'certification_link' => 'https://drive.google.com/file/d/1EPPYndqc9rzhHtX4F0peiBpVsumyMduC/view?usp=sharing',
+            'badge_image'        => 'google_ai_da.webp',
+            'badge_link'         => 'https://www.credly.com/badges/2f9b9ba9-227b-4e56-a681-87b96a36a384',
         ],
         'google-ai-deployment'     => [
             'certification_type' => 'professional',
