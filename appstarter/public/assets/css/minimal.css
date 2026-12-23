@@ -80,11 +80,14 @@ html { scroll-padding-top: 5rem; } /* jumps stop below the bar */
 .topbar::after { content: ""; position: absolute; z-index: -1; bottom: -1px; left: var(--side); right: var(--side); height: 1px; background: var(--line); }
 /* scrolled, or the mobile menu is open */
 .topbar:is(.is-scrolled, :has(.menu-toggle[aria-expanded="true"])) {
-    background: color-mix(in srgb, var(--paper) 90%, transparent);
+    background: color-mix(in srgb, var(--paper) 60%, transparent);
     -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 }
 .topbar:is(.is-scrolled, :has(.menu-toggle[aria-expanded="true"]))::after { left: 0; right: 0; }
 .topbar:is(.is-scrolled, :has(.menu-toggle[aria-expanded="true"])) :is(.site-links a, .menu-toggle, .lang-menu summary) { color: var(--ink); } /* grey is too faint over photos */
+/* Personal life: a light veil from the start, in the photo's own colours, because the photo changes with the season */
+.life .topbar { background: color-mix(in srgb, var(--paper) 30%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.life .topbar::after { left: 0; right: 0; }
 @media print { .topbar { position: absolute; } }
 .site-name { margin-right: auto; padding: .75rem 1rem .75rem 0; font-size: 1.0625rem; font-weight: 500; color: var(--ink); text-decoration: none; }
 .site-name:hover { color: var(--seal); }
@@ -484,12 +487,16 @@ a.step-meta { color: var(--seal); }
     --paper: #fff; --ink: #14263f; --muted: #263a57; --line: rgba(20, 38, 63, .35); --tint: rgba(20, 38, 63, .1); --seal: #4a2c17;
 }
 /* in the sky, left of the face */
-.life .photo-hero-text { margin-top: 0; padding-top: 6svh; text-align: left; }
+.life .photo-hero-text {
+    margin-top: 0; padding-top: 6svh; text-align: left;
+    text-shadow: 0 0 .25rem rgba(255, 255, 255, .7), 0 0 1rem rgba(255, 255, 255, .7), 0 0 2rem rgba(255, 255, 255, .5); /* white glow, keeps the text readable on any season's photo */
+}
 .life .photo-hero-text > * { max-width: 66%; }
 .life .photo-hero-text h1 { font-weight: 400; text-wrap: balance; word-break: auto-phrase; } /* thin strokes fade on a bright sky */
-.life .photo-hero-text p, .life .photo-hero .profile-links a { color: var(--seal); }
-.life .photo-hero-text p { font-weight: 500; }
-.life .photo-hero .profile-links a:hover { color: var(--ink); }
+/* small text needs navy and a denser glow to stand clear of trees */
+.life .photo-hero-text p, .life .photo-hero .profile-links a { color: var(--ink); }
+.life .photo-hero-text p { font-weight: 600; text-shadow: 0 0 .125rem rgba(255, 255, 255, .9), 0 0 .5rem rgba(255, 255, 255, .9), 0 0 1rem rgba(255, 255, 255, .8), 0 0 1.5rem rgba(255, 255, 255, .8); }
+.life .photo-hero .profile-links a:hover { color: var(--seal); }
 .life .photo-hero-text .profile-links { justify-content: flex-start; }
 
 .life-about { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2rem 4rem; }
