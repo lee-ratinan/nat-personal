@@ -1,5 +1,5 @@
 <div class="topbar">
-    <a class="site-name" href="<?= base_url($locale) ?>"><?= lang('Home.sections.about.ratinan-lee') ?> <?= get_emoji_of_the_month() ?></a>
+    <a class="site-name" href="<?= base_url($locale) ?>"><?= get_name_for_header($locale) ?> <?= get_emoji_of_the_month() ?></a>
     <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-links" onclick="this.setAttribute('aria-expanded', 'true' !== this.getAttribute('aria-expanded'))"><?= lang('Home.system.menu') ?></button>
     <nav id="site-links" class="site-links" aria-label="<?= lang('Home.system.menu') ?>">
         <ul>

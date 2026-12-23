@@ -225,6 +225,24 @@ function menu_link(string $item, string $locale, string $slug): string
     return '<a href="' . $url . '"' . $current . '>' . $label . '</a>';
 }
 
+if (!function_exists('get_name_for_header')) {
+    function get_name_for_header(string $locale): string
+    {
+        switch ($locale) {
+            case 'ja':
+                return '<span style="color:#cc4444">力川</span>栄欽';
+            case 'zh-TW':
+                return '<span style="color:#008800">李</span>榮欽';
+            case 'th':
+                return 'รตินันท์<span style="color:#ff8800">ลี</span>';
+            case 'en-Shaw':
+                return '·𐑮𐑳𐑑𐑦𐑯𐑳𐑯<span style="color:#4444ee">𐑤𐑰</span>';
+            default:
+                return 'RATINAN<span style="color:#00cc00">LEE</span>';
+        }
+    }
+}
+
 if (!function_exists('get_emoji_of_the_month')) {
     /**
      * @return string
