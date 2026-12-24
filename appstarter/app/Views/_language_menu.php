@@ -1,12 +1,6 @@
 <?php $site_languages = config('SiteMenu')->languages; ?>
 <?php
-$language_keys = [
-    'en'      => 'us',
-    'th'      => 'th',
-    'zh-TW'   => 'tw',
-    'ja'      => 'jp',
-    'en-Shaw' => 'gb'
-];
+$language_flags = ['en' => '🇺🇸', 'th' => '🇹🇭', 'zh-TW' => '🇹🇼', 'ja' => '🇯🇵', 'en-Shaw' => '🇺🇸'];
 ?>
 <details class="lang-menu">
     <summary><span class="visually-hidden"><?= lang('Home.system.change-language') ?>: </span><?= $site_languages[$locale][0] ?></summary>
@@ -14,7 +8,7 @@ $language_keys = [
         <?php foreach ($site_languages as $code => [$name, $note]) : ?>
             <li>
                 <a href="<?= base_url(rtrim($code . '/' . ('home' == $slug ? '' : $slug) . ($post_slug ?? ''), '/')) ?>" lang="<?= $code ?>" hreflang="<?= $code ?>"<?= $code == $locale ? ' aria-current="true"' : '' ?>>
-                    <img class="flag-icon" alt="<?= $language_keys[$code] ?>" src="<?= base_url('assets/img/flag/' . $language_keys[$code] . '.svg') ?>" />&nbsp;
+                    <?= $language_flags[$code] ?>
                     <?= $name ?><?= $note ? ' <sup>' . $note . '</sup>' : '' ?>
                 </a>
             </li>
