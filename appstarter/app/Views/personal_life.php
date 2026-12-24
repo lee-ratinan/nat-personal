@@ -96,10 +96,17 @@ foreach ($bucket_list_data as $item) {
             </div>
             <dl class="tally">
                 <?php foreach ($tally as $box => $number) : ?>
-                    <div>
-                        <dt><?= lang('PersonalLife.sections.about.' . $box) ?><?= 'box-2' == $box && 'en' == $locale ? '<br><small>(' . number_format($journey_distance['mile']) . ' miles)</small>' : '' ?></dt>
-                        <dd class="purecounter" data-purecounter-end="<?= round($number) ?>"><?= number_format($number) ?></dd>
-                    </div>
+                    <?php if ('box-2' == $box && 'en' == $locale) : ?>
+                        <div>
+                            <dt>Miles<br/><small>(<?= number_format($number) ?> kilometers)</small></dt>
+                            <dd class="purecounter" data-purecounter-end="<?= round($journey_distance['mile']) ?>"><?= number_format($journey_distance['mile']) ?></dd>
+                        </div>
+                    <?php else: ?>
+                        <div>
+                            <dt><?= lang('PersonalLife.sections.about.' . $box) ?></dt>
+                            <dd class="purecounter" data-purecounter-end="<?= round($number) ?>"><?= number_format($number) ?></dd>
+                        </div>
+                    <?php endif; ?>
                 <?php endforeach; ?>
             </dl>
         </section>
@@ -110,7 +117,10 @@ foreach ($bucket_list_data as $item) {
                 <button type="button" data-filter="latest" aria-pressed="true"><?= lang('PersonalLife.sections.gallery.filters.latest') ?> <span><?= min($latest, count($galleries)) ?></span></button>
                 <button type="button" data-filter="" aria-pressed="false"><?= lang('PersonalLife.sections.gallery.filters.all') ?> <span><?= count($galleries) ?></span></button>
                 <?php foreach ($trip_countries as $code => $count) : ?>
-                    <button type="button" data-filter="<?= $code ?>" aria-pressed="false"><?= lang('PersonalLife.country.' . $code) ?> <span><?= $count ?></span></button>
+                    <button type="button" data-filter="<?= $code ?>" aria-pressed="false">
+                        <img class="flag-icon" alt="<?= $code ?>" src="<?= base_url('assets/img/flag/' . strtolower($code) . '.svg') ?>" />&nbsp;
+                        <?= lang('PersonalLife.country.' . $code) ?> <span><?= $count ?></span>
+                    </button>
                 <?php endforeach; ?>
             </div>
             <ul class="trips">
@@ -127,7 +137,12 @@ foreach ($bucket_list_data as $item) {
                         <span class="trip-year"><?= trim(format_date([$year . '-00-00'], $locale)) ?></span>
                         <a class="shot" href="<?= $image ?>">
                             <img src="<?= $image ?>" alt="" width="900" height="600" loading="lazy">
-                            <span class="trip-title"><?= $title ?></span>
+                            <span class="trip-title">
+                                <?php foreach($trip['countries'] as $trip_country_code) : ?>
+                                    <img class="flag-icon float-end" alt="<?= $trip_country_code ?>" src="<?= base_url('assets/img/flag/' . strtolower($trip_country_code) . '.svg') ?>" />
+                                <?php endforeach; ?>
+                                <?= $title ?>
+                            </span>
                             <span class="trip-meta"><?= $month ?><br><?= $places ?></span>
                         </a>
                         <template>
@@ -189,7 +204,10 @@ foreach ($bucket_list_data as $item) {
             <div class="filters" role="group" aria-label="<?= lang('PersonalLife.sections.map.title') ?>">
                 <button type="button" data-country="" aria-pressed="true"><?= lang('PersonalLife.sections.gallery.filters.all') ?></button>
                 <?php foreach ($visited_regions as $code => $regions) : ?>
-                    <button type="button" data-country="<?= $code ?>" aria-pressed="false"><?= lang('PersonalLife.country.' . $code) ?><?= $regions ? ' <span>' . count($regions) . '</span>' : '' ?></button>
+                    <button type="button" data-country="<?= $code ?>" aria-pressed="false">
+                        <img class="flag-icon" alt="<?= $code ?>" src="<?= base_url('assets/img/flag/' . strtolower($code) . '.svg') ?>" />&nbsp;
+                        <?= lang('PersonalLife.country.' . $code) ?><?= $regions ? ' <span>' . count($regions) . '</span>' : '' ?>
+                    </button>
                 <?php endforeach; ?>
             </div>
             <div class="travel-map" id="map"></div>
