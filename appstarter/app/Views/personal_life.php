@@ -136,7 +136,7 @@ foreach ($bucket_list_data as $item) {
                             <img src="<?= $image ?>" alt="" width="900" height="600" loading="lazy">
                             <span class="trip-title">
                                 <?php foreach($trip['countries'] as $trip_country_code) : ?>
-                                    <img class="flag-icon float-end me-1" alt="<?= $trip_country_code ?>" src="<?= base_url('assets/img/flag/' . strtolower($trip_country_code) . '.svg') ?>" />
+                                    <img class="flag-icon float-end ms-1" alt="<?= $trip_country_code ?>" src="<?= base_url('assets/img/flag/' . strtolower($trip_country_code) . '.svg') ?>" />
                                 <?php endforeach; ?>
                                 <?= $title ?>
                             </span>
