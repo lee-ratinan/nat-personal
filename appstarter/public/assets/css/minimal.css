@@ -551,7 +551,12 @@ a.step-meta { color: var(--seal); }
 
 .shot-title { display: block; font-weight: 500; line-height: 1.4; }
 .shot-notes { margin: .5rem 0 0; padding: 0; list-style: none; font-size: .875rem; color: var(--muted); }
-.shot-more { display: inline-block; margin-top: .5rem; font-size: .875rem; }
+/* Links under a trip, and in its popup: the gallery, then the Junrei posts */
+.trip-links { display: grid; margin: .5rem 0 0; padding: 0; list-style: none; font-size: .8125rem; line-height: 1.4; }
+.trip-links a { display: inline-flex; gap: .5rem; padding: .25rem 0; color: var(--ink); text-decoration: none; }
+.trip-links i { flex: none; width: 1rem; line-height: inherit; text-align: center; color: var(--seal); }
+.trip-links a:hover { color: var(--seal); text-decoration: underline; text-underline-offset: .2em; }
+.lightbox .trip-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; font-size: .875rem; }
 
 /* Photo viewer, shared by trips and bucket list */
 .lightbox { width: min(56rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 8px; background: var(--paper); color: var(--ink); }

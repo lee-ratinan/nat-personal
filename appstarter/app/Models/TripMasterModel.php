@@ -40,7 +40,7 @@ class TripMasterModel extends Model
                 $galleries[$link['trip_id']]['link'] = "/{$locale}" . $link['page_url'];
             } else {
                 $galleries[$link['trip_id']]['junrei'][] = [
-                    'link'  => "/{$locale}/" . $link['page_url'],
+                    'link'  => "/{$locale}" . $link['page_url'],
                     'title' => $link['page_title']
                 ];
             }

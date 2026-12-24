@@ -102,7 +102,7 @@ foreach ($bucket_list_data as $item) {
             <h2><?= lang('PersonalLife.sections.gallery.heading') ?></h2>
             <div class="filters" role="group" aria-label="<?= lang('PersonalLife.sections.gallery.title') ?>">
                 <button type="button" data-filter="latest" aria-pressed="true"><?= lang('PersonalLife.sections.gallery.filters.latest') ?> <span><?= min($latest, count($galleries)) ?></span></button>
-                <button type="button" data-filter="" aria-pressed="false"><?= lang('PersonalLife.sections.gallery.filters.all') ?> <span><?= count($galleries) ?></span></button>
+                <button class="d-none" type="button" data-filter="" aria-pressed="false"><?= lang('PersonalLife.sections.gallery.filters.all') ?> <span><?= count($galleries) ?></span></button>
                 <?php foreach ($trip_countries as $code => $count) : ?>
                     <button type="button" data-filter="<?= $code ?>" aria-pressed="false">
                         <img class="flag-icon" alt="<?= $code ?>" src="<?= base_url('assets/img/flag/' . strtolower($code) . '.svg') ?>" />&nbsp;
@@ -117,8 +117,18 @@ foreach ($bucket_list_data as $item) {
                     $year   = substr($trip['dates'][0], 0, 4);
                     $month  = format_date([substr($trip['dates'][0], 0, 7) . '-00'], $locale); // month only: exact dates stay private
                     $places = esc(implode($comma, array_map(fn($place) => lang('PersonalLife.locations.' . $place), $trip['locations'])));
-                    $title  = '<span' . (isset($title_lang[$trip['country']]) ? ' lang="' . $title_lang[$trip['country']] . '"' : '') . '>' . esc($trip['title']) . '</span>';
+                    $lang   = isset($title_lang[$trip['country']]) ? ' lang="' . $title_lang[$trip['country']] . '"' : '';
+                    $title  = '<span' . $lang . '>' . esc($trip['title']) . '</span>';
                     $image  = base_url('assets/img/gallery/' . $trip['code'] . '.webp');
+                    // Gallery first, then the Junrei posts; shown under the photo and again in the popup
+                    $links = '';
+                    if (!empty($trip['link'])) {
+                        $links .= '<li><a href="' . esc($trip['link'], 'attr') . '" target="_blank" rel="noopener"><i class="fa-solid fa-images" aria-hidden="true"></i><span>' . lang('PersonalLife.gallery') . '</span></a></li>';
+                    }
+                    foreach ($trip['junrei'] ?? [] as $junrei) {
+                        $links .= '<li><a href="' . esc($junrei['link'], 'attr') . '" target="_blank" rel="noopener"><i class="fa-solid fa-heart" aria-hidden="true"></i><span><span class="visually-hidden">' . lang('PersonalLife.sections.bucket-list.filters.pilgrimage') . ': </span><span' . $lang . '>' . esc($junrei['title']) . '</span></span></a></li>';
+                    }
+                    $links = $links ? '<ul class="trip-links">' . $links . '</ul>' : '';
                     ?>
                     <li class="trip<?= $year != $last_year ? ' year-start' : '' ?>" data-year="<?= $year ?>" data-tags="<?= implode(' ', $trip['countries']) ?><?= $i < $latest ? ' latest' : '' ?>"<?= $i < $latest ? '' : ' hidden' ?>>
                         <span class="trip-year"><?= trim(format_date([$year . '-00-00'], $locale)) ?></span>
@@ -132,12 +142,11 @@ foreach ($bucket_list_data as $item) {
                             </span>
                             <span class="trip-meta"><?= $month ?><br><?= $places ?></span>
                         </a>
+                        <?= $links ?>
                         <template>
                             <strong class="shot-title"><?= $title ?></strong>
                             <ul class="shot-notes"><li><?= $month ?></li><li><?= $places ?></li></ul>
-                            <?php if (!empty($trip['link'])) : ?>
-                                <a class="shot-more" href="<?= str_replace('[[LOCALE]]', $locale, $trip['link']) ?>" target="_blank" rel="noopener"><?= lang('PersonalLife.trip.title') ?></a>
-                            <?php endif; ?>
+                            <?= $links ?>
                         </template>
                     </li>
                     <?php $last_year = $year; ?>
