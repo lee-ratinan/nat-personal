@@ -237,6 +237,7 @@ foreach ($bucket_list_data as $item) {
 </div>
 </div>
 <script src="<?= base_url('assets/vendor/typed.js/typed.umd.js') ?>"></script>
+<script src="<?= base_url('assets/js/typed-whole-chars.js') ?>?v=<?= filemtime(FCPATH . 'assets/js/typed-whole-chars.js') ?>"></script>
 <script src="https://cdn.jsdelivr.net/npm/@srexi/purecounterjs@1.5.0/dist/purecounter_vanilla.js" integrity="sha384-v4ucdM+yXOiQCffr1eJAjJPUVaeCw/Zz4vIGVaqWKBQ+KKkG+QujWt9vHnLa7N3Y" crossorigin="anonymous"></script>
 <script>
     (() => {

@@ -139,6 +139,7 @@ $studying = array_filter(certification_rows('home'), fn($cert) => empty($cert['c
 </div>
 <?php include "_latest_posts.php"; ?>
 <script src="<?= base_url('assets/vendor/typed.js/typed.umd.js') ?>"></script>
+<script src="<?= base_url('assets/js/typed-whole-chars.js') ?>?v=<?= filemtime(FCPATH . 'assets/js/typed-whole-chars.js') ?>"></script>
 <script>
     (() => {
         // Without motion, the typed line shows its full text
