@@ -100,21 +100,21 @@ $studying = array_filter(certification_rows('home'), fn($cert) => empty($cert['c
             <h2><?= lang('Home.sections.now.title') ?></h2>
             <dl class="now">
                 <div>
-                    <dt><?= lang('Home.sections.now.work') ?></dt>
+                    <dt>💼 <?= lang('Home.sections.now.work') ?></dt>
                     <dd><?= lang('Home.sections.resume.experience.records.1.title') ?></dd>
                     <dd class="muted"><?= lang('Home.sections.now.career', [$experience_years]) ?></dd>
                     <dd><a href="<?= base_url($locale . '/portfolio') ?>"><?= lang('Home.sections.portfolio.title') ?></a></dd>
                 </div>
                 <?php if ($studying) : ?>
                     <div>
-                        <dt><?= lang('Home.sections.now.study') ?></dt>
+                        <dt>📚 <?= lang('Home.sections.now.study') ?></dt>
                         <dd>&middot; <?= implode('<br>&middot; ', array_column($studying, 'certification_title')) ?></dd>
                         <dd><a href="<?= base_url($locale . '/certifications') ?>"><?= lang('Certifications.title') ?></a></dd>
                     </div>
                 <?php endif; ?>
                 <?php if ($wishes_left) : ?>
                     <div>
-                        <dt><?= lang('Home.sections.now.travel') ?></dt>
+                        <dt>🛫 <?= lang('Home.sections.now.travel') ?></dt>
                         <dd><?= lang('Home.sections.now.wishes', [$wishes_left]) ?></dd>
                         <dd><a href="<?= base_url($locale . '/personal-life#bucket-list') ?>"><?= lang('Home.system.pages.personal-life') ?></a></dd>
                     </div>
