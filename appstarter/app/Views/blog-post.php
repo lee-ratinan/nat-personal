@@ -298,18 +298,12 @@
 
         // ─── Renderer ────────────────────────────────────────────────────────────
 
+        /** Reading time and word count, or '' when the post has no words (only photos or a video, say). */
         function renderReadingTime(htmlString) {
-            if (!htmlString || typeof htmlString !== 'string') {
-                return { words: 0, minutes: 0 };
-            }
             // 1. Strip HTML tags using a fast regex (good enough for text extraction)
-            const cleanText = htmlString
-                .replace(/<[^>]*>/g, ' ')
-                .replace(/\s+/g, ' ')
-                .trim();
-            if (!cleanText) {
-                return { words: 0, minutes: 0 };
-            }
+            const strippedText = htmlString.replace(/<[^>]*>/g, ' ');
+            // Decode entities, or the "nbsp" in &nbsp; would count as a word
+            const cleanText = new DOMParser().parseFromString(strippedText, 'text/html').body.textContent;
             // 2. Count words using Intl.Segmenter (Handles English, Thai, Japanese, etc. simultaneously)
             const segmenter = new Intl.Segmenter(undefined, { granularity: 'word' });
             const segments = segmenter.segment(cleanText);
@@ -319,6 +313,7 @@
                     wordsRaw++;
                 }
             }
+            if (!wordsRaw) return '';
             // 3. Calculate Reading Time
             const WORDS_PER_MINUTE = 200;
             const minutesRaw = Math.ceil(wordsRaw / WORDS_PER_MINUTE);
@@ -374,7 +369,7 @@
             $('#post-title').html(title);
             $container.html(`
       <article id="main-post" data-id="${post.id}" data-slug="${_esc(post.slug)}">
-        <p class="post-meta"><time datetime="${post.date_gmt}">${date}</time><span>${_esc(authorName)}</span><span>${readingTimeString}</span></p>
+        <p class="post-meta"><time datetime="${post.date_gmt}">${date}</time><span>${_esc(authorName)}</span>${readingTimeString ? `<span>${readingTimeString}</span>` : ''}</p>
         ${imgHtml}
         <div class="post-content">${content}</div>
         ${tagsHtml ? `<div class="post-tags">${tagsHtml}</div>` : ''}

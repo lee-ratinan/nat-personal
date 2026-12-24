@@ -68,7 +68,7 @@ if ('posts' != $mode && ('tags' != $mode || !in_array($id, array_column($tags, 2
         </div>
         <nav class="pager" aria-label="<?= lang('Home.previous') ?> / <?= lang('Home.next') ?>">
             <button type="button" id="wp-prev" aria-disabled="true"><?= lang('Home.previous') ?></button>
-            <span id="wp-page-info"></span>
+            <span id="wp-pages" class="pager-pages"></span>
             <button type="button" id="wp-next" aria-disabled="true"><?= lang('Home.next') ?></button>
         </nav>
     </main>
@@ -94,6 +94,7 @@ if ('posts' != $mode && ('tags' != $mode || !in_array($id, array_column($tags, 2
             currentPage: 1,
             totalPages: 1,
         };
+        let latestLoad = 0; // only the newest request may draw, however slow an older one is
 
         // Default cover for posts without one; inline so it follows the light/dark theme colours
         const NO_IMAGE = `
@@ -111,21 +112,21 @@ if ('posts' != $mode && ('tags' != $mode || !in_array($id, array_column($tags, 2
         function init(options = {}) {
             CONFIG.baseUrl = (options.baseUrl || '').replace(/\/$/, '');
             CONFIG.perPage = options.perPage || 10;
-            CONFIG.currentPage = 1;
 
             _bindControls();
-            loadPage(1);
+            loadPage(_pageFromUrl());
         }
 
         // ─── Core: Load a page ───────────────────────────────────────────────────
 
         async function loadPage(page) {
+            const load = ++latestLoad;
             CONFIG.currentPage = page;
             _setLoading(true);
 
             try {
                 // ── Step 1: fetch posts ─────────────────────────────────────────────
-                const posts = await _fetchPosts(page);
+                const { posts, totalPages } = await _fetchPosts(page);
 
                 // ── Step 2: collect all unique IDs across every post ────────────────
                 const mediaIds  = _unique(posts.map((p) => p.featured_media).filter(Boolean));
@@ -147,12 +148,22 @@ if ('posts' != $mode && ('tags' != $mode || !in_array($id, array_column($tags, 2
                     tagObjs:   (post.tags || []).map((id) => tagMap[id]).filter(Boolean),
                 }));
 
+                if (load !== latestLoad) return;
+                CONFIG.totalPages = totalPages;
                 renderPosts(enriched);
                 _updatePagination();
             } catch (err) {
+                if (load !== latestLoad) return;
+                // an old link can point past the last page
+                if (page > 1 && 'rest_post_invalid_page_number' === err?.responseJSON?.code) {
+                    history.replaceState(null, '', _pageUrl(1));
+                    loadPage(1);
+                    return;
+                }
                 _renderError(err);
+                _updatePagination();
             } finally {
-                _setLoading(false);
+                if (load === latestLoad) _setLoading(false);
             }
         }
 
@@ -169,10 +180,10 @@ if ('posts' != $mode && ('tags' != $mode || !in_array($id, array_column($tags, 2
                         <?= 'posts' != $mode ? $mode .': ' . $id . ',' : '' ?>
                         page,
                     },
-                    complete(xhr) {
-                        CONFIG.totalPages = parseInt(xhr.getResponseHeader('X-WP-TotalPages'), 10) || 1;
-                    },
-                    success: resolve,
+                    success: (posts, status, xhr) => resolve({
+                        posts,
+                        totalPages: parseInt(xhr.getResponseHeader('X-WP-TotalPages'), 10) || 1,
+                    }),
                     error: reject,
                 });
             });
@@ -312,10 +323,47 @@ if ('posts' != $mode && ('tags' != $mode || !in_array($id, array_column($tags, 2
 
         // ─── Pagination ──────────────────────────────────────────────────────────
 
+        /** The page number in the address bar (?page=3), or 1. */
+        function _pageFromUrl() {
+            const page = parseInt(new URLSearchParams(location.search).get('page'), 10);
+            return page > 0 ? page : 1;
+        }
+
+        /** This address with another page number; the tag or category filter stays. */
+        function _pageUrl(page) {
+            const url = new URL(location.href);
+            if (page > 1) url.searchParams.set('page', page);
+            else url.searchParams.delete('page');
+            return url.href;
+        }
+
+        /** Load a page the visitor picked, and put it in the address bar. */
+        function _goToPage(page) {
+            if (page === CONFIG.currentPage) return;
+            history.pushState(null, '', _pageUrl(page));
+            loadPage(page);
+        }
+
+        /** First, last, and the pages around the current one: 1 … 4 5 6 … 12 */
+        function _renderPageLinks() {
+            const { currentPage, totalPages } = CONFIG;
+            const $pages = $('#wp-pages');
+            const hadFocus = $pages[0].contains(document.activeElement);
+            let html = '', last = 0;
+            for (let n = 1; n <= totalPages; n++) {
+                if (n > 1 && n < totalPages && Math.abs(n - currentPage) > 1) continue;
+                if (n - last > 1) html += '<span>…</span>';
+                html += `<a href="${_esc(_pageUrl(n))}" data-page="${n}"${n === currentPage ? ' aria-current="page"' : ''}>${n}</a>`;
+                last = n;
+            }
+            $pages.html(html);
+            if (hadFocus) $pages.find('[aria-current]').trigger('focus');
+        }
+
         function _updatePagination() {
             const { currentPage, totalPages } = CONFIG;
 
-            $('#wp-page-info').text(`Page ${currentPage} of ${totalPages}`);
+            _renderPageLinks();
 
             // aria-disabled, not disabled: the button keeps keyboard focus on the first and last page
             $('#wp-prev').attr('aria-disabled', currentPage <= 1);
@@ -324,11 +372,23 @@ if ('posts' != $mode && ('tags' != $mode || !in_array($id, array_column($tags, 2
 
         function _bindControls() {
             $(document).on('click', '#wp-prev', function () {
-                if ('true' !== $(this).attr('aria-disabled')) loadPage(CONFIG.currentPage - 1);
+                if ('true' !== $(this).attr('aria-disabled')) _goToPage(CONFIG.currentPage - 1);
             });
 
             $(document).on('click', '#wp-next', function () {
-                if ('true' !== $(this).attr('aria-disabled')) loadPage(CONFIG.currentPage + 1);
+                if ('true' !== $(this).attr('aria-disabled')) _goToPage(CONFIG.currentPage + 1);
+            });
+
+            $(document).on('click', '#wp-pages a', function (e) {
+                if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // new tab or window
+                e.preventDefault();
+                _goToPage(Number(this.dataset.page));
+            });
+
+            // Back and Forward
+            window.addEventListener('popstate', () => {
+                const page = _pageFromUrl();
+                if (page !== CONFIG.currentPage) loadPage(page);
             });
         }
 

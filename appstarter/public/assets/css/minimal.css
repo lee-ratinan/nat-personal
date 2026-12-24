@@ -628,9 +628,15 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .pager button { min-height: 2.75rem; padding: 0 .75rem; border: 0; border-radius: 4px; background: none; color: var(--ink); }
 .pager button:hover { background: var(--tint); }
 .pager button[aria-disabled="true"] { opacity: .3; cursor: default; background: none; }
+.pager-pages { display: flex; align-items: center; justify-content: center; gap: .25rem; font-variant-numeric: tabular-nums; }
+.pager-pages a { min-width: 2.75rem; line-height: 2.75rem; text-align: center; border-radius: 4px; color: var(--muted); text-decoration: none; }
+.pager-pages a:hover { color: var(--ink); background: var(--tint); }
+.pager-pages a[aria-current] { color: var(--ink); background: var(--tint); font-weight: 500; }
 @media (max-width: 600px) {
     .post { grid-template-columns: 1fr; gap: 1rem; }
     .post-body { grid-column: 1; }
+    .pager { flex-wrap: wrap; }
+    .pager-pages { order: 1; width: 100%; }
 }
 
 /*--------------------------------------------------------------
