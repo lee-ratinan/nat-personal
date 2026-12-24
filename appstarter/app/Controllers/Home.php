@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\JourneyMasterModel;
+use App\Models\JourneyPortModel;
 use App\Models\JourneyTransportModel;
 use App\Models\TripBucketListLogModel;
 use App\Models\TripBucketListModel;
@@ -1354,15 +1355,25 @@ class Home extends BaseController
         $model3     = new TripMasterModel();
         $model4     = new TripBucketListModel();
         $model5     = new TripBucketListLogModel();
+        $model6     = new JourneyPortModel();
         // Count everything that departs before end of today
         $end_today  = date(DATE_FORMAT_DB) . ' 23:59:59';
         $raw_data   = $model->where('journey_status', 'as_planned')->where('departure_date_time <=', $end_today)->findAll();
         $flight_cnt = 0;
         $distance   = 0.0;
+        $airports   = [];
+        $routes     = [];
         foreach ($raw_data as $row) {
             $distance += $row['distance_traveled'];
             if ('airplane' == $row['mode_of_transport']) {
                 $flight_cnt += 1;
+                // airports
+                $airports[$row['departure_port_id']] = 1;
+                $airports[$row['arrival_port_id']]   = 1;
+                // routes: once per a pair of airports, whichever way it was flown
+                $route = [$row['departure_port_id'], $row['arrival_port_id']];
+                sort($route);
+                $routes[implode('-', $route)] = $route;
             }
         }
         // Count countries
@@ -1430,6 +1441,19 @@ class Home extends BaseController
         foreach ($bl_proc as $bl_id => $row) {
             $bucket_lists[$bl_id] = $row;
         }
+        // Airports
+        $airportList   = $model6
+            ->select('id, port_code_1, port_name, location_latitude, location_longitude')
+            ->whereIn('id', array_keys($airports))->findAll();
+        $updatedAirportList = [];
+        foreach ($airportList as $value) {
+            $updatedAirportList[] = [
+                'id'        => $value['id'],
+                'title'     => $value['port_code_1'] . ': ' . $value['port_name'],
+                'latitude'  => (float) $value['location_latitude'],
+                'longitude' => (float) $value['location_longitude']
+            ];
+        }
         // Data
         $data      = [
             'slug'                    => 'personal-life',
@@ -1447,7 +1471,9 @@ class Home extends BaseController
             'journey_distance'        => [
                 'km'   => $distance,
                 'mile' => round($distance / 1.609344)
-            ]
+            ],
+            'mapListAirports'         => $updatedAirportList,
+            'airRoutes'               => array_values($routes)
         ];
         return view('personal_life', $data);
     }
