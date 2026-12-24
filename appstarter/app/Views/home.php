@@ -119,14 +119,14 @@ $studying = array_filter(certification_rows('home'), fn($cert) => empty($cert['c
         <section id="latest">
             <h2><?= lang('PersonalLife.sections.gallery.filters.latest') ?></h2>
             <div class="tiles">
-                <?php if ($trip) : ?>
-                    <a class="tile" href="<?= base_url($locale . '/personal-life#gallery') ?>">
-                        <img src="<?= base_url('assets/img/gallery/' . $trip['code'] . '.webp') ?>" alt="" loading="lazy">
-                        <span class="tile-title"><?= esc($trip['title']) ?></span>
-                        <?php // month only: exact dates stay private ?>
-                        <span class="tile-meta"><?= format_date([substr($trip['dates'][0], 0, 7) . '-00'], $locale) ?><br><?= esc(implode($comma, array_map(fn($place) => lang('PersonalLife.locations.' . $place), $trip['locations']))) ?></span>
-                    </a>
-                <?php endif; ?>
+<!--                --><?php //if ($trip) : ?>
+<!--                    <a class="tile" href="--><?php //= base_url($locale . '/personal-life#gallery') ?><!--">-->
+<!--                        <img src="--><?php //= base_url('assets/img/gallery/' . $trip['code'] . '.webp') ?><!--" alt="" loading="lazy">-->
+<!--                        <span class="tile-title">--><?php //= esc($trip['title']) ?><!--</span>-->
+<!--                        --><?php //// month only: exact dates stay private ?>
+<!--                        <span class="tile-meta">--><?php //= format_date([substr($trip['dates'][0], 0, 7) . '-00'], $locale) ?><!--<br>--><?php //= esc(implode($comma, array_map(fn($place) => lang('PersonalLife.locations.' . $place), $trip['locations']))) ?><!--</span>-->
+<!--                    </a>-->
+<!--                --><?php //endif; ?>
                 <div id="wordpress-posts"></div>
             </div>
             <p class="more"><a href="<?= base_url($locale . '/blog') ?>"><?= lang('Portfolio.blog.title') ?></a></p>

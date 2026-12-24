@@ -1327,11 +1327,11 @@ class Home extends BaseController
         $data   = [
             'slug'        => 'home',
             'locale'      => $locale,
-            'trip'        => null,
+//            'trip'        => null,
             'wishes_left' => 0,
         ];
         try {
-            $data['trip']        = array_values((new TripMasterModel())->getGalleries($locale))[0] ?? null;
+//            $data['trip']        = array_values((new TripMasterModel())->getGalleries($locale))[0] ?? null;
             $done                = (new TripBucketListLogModel())->distinct()->select('bucket_list_id')->findAll();
             $data['wishes_left'] = (new TripBucketListModel())->countAllResults() - count($done);
         } catch (DatabaseException $e) {
