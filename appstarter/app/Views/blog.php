@@ -95,6 +95,17 @@ if ('posts' != $mode && ('tags' != $mode || !in_array($id, array_column($tags, 2
             totalPages: 1,
         };
 
+        // Default cover for posts without one; inline so it follows the light/dark theme colours
+        const NO_IMAGE = `
+            <svg viewBox="0 0 300 200" style="display: block; width: 100%; border-radius: 4px; background: var(--tint); color: var(--muted)">
+              <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="115" y="55" width="70" height="54" rx="5"/>
+                <circle cx="134" cy="73" r="6"/>
+                <path d="M115 100l20-16 14 11 16-17 20 19"/>
+              </g>
+              <text x="150" y="142" text-anchor="middle" font-size="15" fill="currentColor">No image</text>
+            </svg>`;
+
         // ─── Public: Initialise ──────────────────────────────────────────────────
 
         function init(options = {}) {
@@ -273,9 +284,10 @@ if ('posts' != $mode && ('tags' != $mode || !in_array($id, array_column($tags, 2
                 const imgSrc  = post.mediaObj?.source_url || '';
                 const imgAlt  = post.mediaObj?.alt_text   || title;
                 const postLink = `<?= base_url($locale . '/blog-post') ?>/${_esc(post.id)}/${_esc(post.slug)}`;
-                const imgHtml = imgSrc
-                    ? `<a class="post-img" href="${postLink}" tabindex="-1" aria-hidden="true"><img src="${_esc(imgSrc)}" alt="${_esc(imgAlt)}" loading="lazy"></a>`
-                    : '';
+                const cover   = imgSrc
+                    ? `<img src="${_esc(imgSrc)}" alt="${_esc(imgAlt)}" loading="lazy">`
+                    : NO_IMAGE;
+                const imgHtml = `<a class="post-img" href="${postLink}" tabindex="-1" aria-hidden="true">${cover}</a>`;
 
                 const authorName = post.authorObj?.name || '';
                 const tagsHtml = (post.tagObjs || [])
