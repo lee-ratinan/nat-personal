@@ -205,6 +205,8 @@ foreach ($bucket_list_data as $item) {
             <p class="map-regions" lang="en" aria-live="polite"></p>
         </section>
 
+        <?php include "_trivia.php"; ?>
+
         <section class="life-about" id="beyond">
             <h2><?= lang('PersonalLife.sections.beyond.heading') ?></h2>
             <div>

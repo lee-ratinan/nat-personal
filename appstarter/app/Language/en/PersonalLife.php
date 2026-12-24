@@ -55,6 +55,54 @@ return [
             'country' => 'Countries I’ve been to',
             'region'  => 'States, provinces, and prefectures I’ve visited',
         ],
+        'trivia'      => [
+            'heading'       => 'Little Things &amp; Trivia',
+            'harry-potter'  => [
+                'name'     => 'Harry Potter',
+                'house'    => ['label' => 'House', 'value' => 'Ravenclaw'],
+                'patronus' => ['label' => 'Patronus', 'value' => 'Otter'],
+                'wand'     => ['label' => 'Wand', 'value' => 'Ash wood, 11¾″, unicorn hair, hard'],
+            ],
+            'percy-jackson' => [
+                'name'  => 'Percy Jackson',
+                'cabin' => ['label' => 'Cabin', 'value' => 'Athena'],
+            ],
+            'hunger-games'  => [
+                'name'     => 'The Hunger Games',
+                'district' => ['label' => 'District', 'value' => '3 (Technology)'],
+            ],
+            'case-closed'   => [
+                'name'         => 'Case Closed (Detective Conan)',
+                'organization' => ['label' => 'Organization', 'value' => 'CIA'],
+            ],
+            'shows'         => [
+                'name'  => 'Other favorite shows',
+                'items' => ['9-1-1', 'The Rookie', 'The Diplomat', 'Hawaii Five-0', '3 Body Problem'],
+            ],
+            'anime'         => [
+                'name'  => 'Manga/Anime',
+                'items' => ['Makoto Shinkai (Your Name, 5 Centimeters per Second)', 'Death Note'],
+            ],
+            'taiwanese'     => [
+                'name'  => 'Taiwanese artists I like',
+                'items' => ['Jay Chou', 'Vash Hsu', 'Alan Kuo'],
+            ],
+            'japanese'      => [
+                'name'  => 'Japanese artists I like',
+                'items' => ['Mai Kuraki', 'Utada Hikaru', 'ZARD'],
+            ],
+            'western'       => [
+                'name'  => 'Western artists',
+                'items' => ['Taylor Swift', 'Backstreet Boys', 'Mariah Carey', 'Whitney Houston', 'Bruno Mars'],
+            ],
+            'likes'         => [
+                'name'          => 'What I like',
+                'coffee'        => '<b>Coffee</b> over tea',
+                'sea'           => '<b>Sea</b> over mountain',
+                'japanese-food' => '<b>Japanese food</b> over Italian food',
+                'green-tea'     => '<b>Green tea</b> over boba',
+            ],
+        ],
         'beyond'      => [
             'heading'     => 'Beyond stamps in a passport',
             'paragraph-1' => 'I collect words and writing systems. Between studying Japanese (aiming to pass JLPT N5 in July 2027) and Taiwanese Mandarin (comparing Traditional Hanzi with Kanji on my way to TOCFL), I spend plenty of time geeking out over how languages are actually written—whether practicing the phonetic Shavian alphabet or building RTGS+, a clearer way to romanize Thai.',

@@ -10,7 +10,7 @@
         // shared
         '.photo-hero-text > :not(.visually-hidden)', '.page-head > *', 'main h2', '.tile', '.more', '.pull', '.filters', '.cert-slider', '.page-foot',
         // home, personal life
-        '.home-about > div', '.now > div', '.life-about > div', '.tally > div', '.trip',
+        '.home-about > div', '.now > div', '.life-about > div', '.tally > div', '.trip', '.trivia-names', '.trivia-item',
         // portfolio
         '.banner', '.profile', '.lede', '.story', '.intro', '.entry', '.photo', '.review',
         // certifications: not the .step items, fitTracks() measures them and a moving parent would throw it off

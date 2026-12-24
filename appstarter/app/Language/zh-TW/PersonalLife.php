@@ -55,6 +55,54 @@ return [
             'country' => '我去過的國家',
             'region'  => '我去過的州、省、縣市',
         ],
+        'trivia'      => [
+            'heading'       => '小事與冷知識',
+            'harry-potter'  => [
+                'name'     => '哈利波特',
+                'house'    => ['label' => '學院', 'value' => '雷文克勞'],
+                'patronus' => ['label' => '護法', 'value' => '水獺'],
+                'wand'     => ['label' => '魔杖', 'value' => '梣木，11¾ 吋，獨角獸毛，堅硬'],
+            ],
+            'percy-jackson' => [
+                'name'  => '波西傑克森',
+                'cabin' => ['label' => '小屋', 'value' => '雅典娜'],
+            ],
+            'hunger-games'  => [
+                'name'     => '飢餓遊戲',
+                'district' => ['label' => '行政區', 'value' => '第三區（科技）'],
+            ],
+            'case-closed'   => [
+                'name'         => '名偵探柯南',
+                'organization' => ['label' => '組織', 'value' => 'CIA'],
+            ],
+            'shows'         => [
+                'name'  => '其他喜歡的影集與電影',
+                'items' => ['9-1-1', 'The Rookie', 'The Diplomat', 'Hawaii Five-0', '三體'],
+            ],
+            'anime'         => [
+                'name'  => '漫畫／動畫',
+                'items' => ['新海誠（《你的名字》、《秒速5公分》）', '死亡筆記本'],
+            ],
+            'taiwanese'     => [
+                'name'  => '我喜歡的台灣歌手',
+                'items' => ['周杰倫', '許書豪', '柯有倫'],
+            ],
+            'japanese'      => [
+                'name'  => '我喜歡的日本歌手',
+                'items' => ['倉木麻衣', '宇多田光', 'ZARD'],
+            ],
+            'western'       => [
+                'name'  => '西洋歌手',
+                'items' => ['泰勒絲', '新好男孩', '瑪麗亞·凱莉', '惠妮·休斯頓', '火星人布魯諾'],
+            ],
+            'likes'         => [
+                'name'          => '我的喜好',
+                'coffee'        => '<b>咖啡</b>勝過茶',
+                'sea'           => '<b>海</b>勝過山',
+                'japanese-food' => '<b>日本料理</b>勝過義大利料理',
+                'green-tea'     => '<b>綠茶</b>勝過珍奶',
+            ],
+        ],
         'beyond'      => [
             'heading'     => '護照印章之外',
             'paragraph-1' => '我收集詞彙，也收集書寫系統。我一邊學日語（目標是 2027 年 7 月通過 JLPT N5），一邊學台灣華語（在準備 TOCFL 的路上，比較正體漢字與日本漢字），也花了很多時間鑽研語言究竟是怎麼寫下來的——無論是練習表音的蕭伯納字母（Shavian），還是打造 RTGS+，一套更清楚的泰語羅馬拼音方式。',

@@ -593,6 +593,17 @@ html:has(.lightbox[open]) { overflow: hidden; }
     .travel-map { aspect-ratio: 1.1; } /* keeps the zoom buttons off Australia */
 }
 
+/* Little Things & Trivia: rows of .track; the preferred half of each "this over that" is in ink */
+.track:has(> .trivia-items, > .trivia-names) { align-items: baseline; }
+.trivia-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1.25rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.trivia-item { position: relative; padding-left: 2.25rem; }
+.trivia-item svg { position: absolute; top: .1rem; left: 0; width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--seal); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.trivia dt { font-size: .875rem; font-weight: 400; color: var(--muted); }
+.trivia dd { margin: 0; }
+.trivia-likes { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); color: var(--muted); }
+.trivia-likes b { font-weight: 500; color: var(--ink); }
+.trivia-names { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 0; padding: 0; list-style: none; }
+
 /*--------------------------------------------------------------
 # Blog page
 --------------------------------------------------------------*/
