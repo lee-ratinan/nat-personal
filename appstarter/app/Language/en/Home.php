@@ -222,7 +222,7 @@ return [
     ],
     'calendar'       => 'Calendar',
     'calendar_title' => 'Ratinan’s Calendar',
-    'read-cnt'       => '${minutes} minute${minutes !== 1 ? "s" : ""} read (${words} words)',
+    'read-cnt'       => '${minutes} minute${minutes !== 1 ? "s" : ""} read (${words} word${wordsRaw !== 1 ? "s" : ""})',
     'password'       => 'Password',
     'password-error' => 'Password is incorrect',
     'password-prompt' => 'This post is protected. Enter the password to read it.',
@@ -233,4 +233,6 @@ return [
     'previous'       => 'Previous',
     'next'           => 'Next',
     'close'          => 'Close',
+    'search'         => 'Search',
+    'search-results' => 'Search results for {0}',
 ];

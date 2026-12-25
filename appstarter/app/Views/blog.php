@@ -54,8 +54,13 @@ if ('posts' != $mode && ('tags' != $mode || !in_array($id, array_column($tags, 2
     </header>
 
     <main>
+        <form class="blog-search" role="search">
+            <label for="blog-q" class="visually-hidden"><?= lang('Home.search') ?></label>
+            <input type="search" id="blog-q" name="q" value="<?= esc($q, 'attr') ?>">
+            <button type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <?= lang('Home.search') ?></button>
+        </form>
         <nav class="filters" aria-label="<?= lang('Home.system.pages.blog') ?>">
-            <a href="?"<?= 'posts' == $mode ? ' aria-current="true"' : '' ?>><?= lang('PersonalLife.sections.gallery.filters.all') ?></a>
+            <a href="?"<?= 'posts' == $mode && '' === $q ? ' aria-current="true"' : '' ?>><?= lang('PersonalLife.sections.gallery.filters.all') ?></a>
             <?php foreach ($tags as [$name, $tag, $tag_id]) : ?>
                 <a href="?m=tags&amp;ms=<?= $tag ?>&amp;id=<?= $tag_id ?>"<?= 'tags' == $mode && $id == $tag_id ? ' aria-current="true"' : '' ?>><?= $name ?></a>
             <?php endforeach; ?>
@@ -63,6 +68,9 @@ if ('posts' != $mode && ('tags' != $mode || !in_array($id, array_column($tags, 2
                 <a aria-current="true"><?= esc($picked) ?></a>
             <?php endif; ?>
         </nav>
+        <?php if ('' !== $q) : ?>
+            <h2 class="search-title"><?= lang('Home.search-results', [esc($q)]) ?></h2>
+        <?php endif; ?>
         <div id="wordpress-posts" aria-live="polite">
             <div class="text-center m-5"><span class="spinner-border"></span></div>
         </div>
@@ -94,6 +102,8 @@ if ('posts' != $mode && ('tags' != $mode || !in_array($id, array_column($tags, 2
             currentPage: 1,
             totalPages: 1,
         };
+        const SEARCH = <?= json_encode($q, JSON_HEX_TAG) ?>;
+        const POST_FIELDS = 'id,date_gmt,excerpt,title,featured_media,slug,tags,author,sticky';
         let latestLoad = 0; // only the newest request may draw, however slow an older one is
 
         // Default cover for posts without one; inline so it follows the light/dark theme colours
@@ -126,7 +136,7 @@ if ('posts' != $mode && ('tags' != $mode || !in_array($id, array_column($tags, 2
 
             try {
                 // ── Step 1: fetch posts ─────────────────────────────────────────────
-                const { posts, totalPages } = await _fetchPosts(page);
+                const { posts, totalPages } = await (SEARCH ? _searchPosts(page) : _fetchPosts(page));
 
                 // ── Step 2: collect all unique IDs across every post ────────────────
                 const mediaIds  = _unique(posts.map((p) => p.featured_media).filter(Boolean));
@@ -149,15 +159,18 @@ if ('posts' != $mode && ('tags' != $mode || !in_array($id, array_column($tags, 2
                 }));
 
                 if (load !== latestLoad) return;
+                // past the last page, a search answers with an empty list, not an error
+                if (page > 1 && !posts.length) {
+                    _backToFirstPage();
+                    return;
+                }
                 CONFIG.totalPages = totalPages;
                 renderPosts(enriched);
                 _updatePagination();
             } catch (err) {
                 if (load !== latestLoad) return;
-                // an old link can point past the last page
                 if (page > 1 && 'rest_post_invalid_page_number' === err?.responseJSON?.code) {
-                    history.replaceState(null, '', _pageUrl(1));
-                    loadPage(1);
+                    _backToFirstPage();
                     return;
                 }
                 _renderError(err);
@@ -165,6 +178,12 @@ if ('posts' != $mode && ('tags' != $mode || !in_array($id, array_column($tags, 2
             } finally {
                 if (load === latestLoad) _setLoading(false);
             }
+        }
+
+        /** An old link can point past the last page. */
+        function _backToFirstPage() {
+            history.replaceState(null, '', _pageUrl(1));
+            loadPage(1);
         }
 
         // ─── Step 1: fetch raw posts ─────────────────────────────────────────────
@@ -175,7 +194,7 @@ if ('posts' != $mode && ('tags' != $mode || !in_array($id, array_column($tags, 2
                     url: `${CONFIG.baseUrl}/wp-json/wp/v2/posts`,
                     method: 'GET',
                     data: {
-                        _fields: 'id,date_gmt,excerpt,title,featured_media,slug,tags,author,sticky',
+                        _fields: POST_FIELDS,
                         per_page: CONFIG.perPage,
                         <?= 'posts' != $mode ? $mode .': ' . $id . ',' : '' ?>
                         page,
@@ -187,6 +206,31 @@ if ('posts' != $mode && ('tags' != $mode || !in_array($id, array_column($tags, 2
                     error: reject,
                 });
             });
+        }
+
+        /**
+         * Step 1 for a search. Search results hold only an id, title and link, so the posts
+         * themselves are fetched next, to show the same cards as the normal list.
+         */
+        async function _searchPosts(page) {
+            let totalPages = 1;
+            const results = await $.ajax({
+                url: `${CONFIG.baseUrl}/wp-json/wp/v2/search`,
+                // type "post" also covers WordPress pages; subtype leaves those out
+                data: { search: SEARCH, type: 'post', subtype: 'post', page },
+                success: (data, status, xhr) => {
+                    totalPages = parseInt(xhr.getResponseHeader('X-WP-TotalPages'), 10) || 1;
+                },
+            });
+            if (!results.length) return { posts: [], totalPages };
+
+            const ids = results.map((r) => r.id);
+            const found = _toMap(await $.ajax({
+                url: `${CONFIG.baseUrl}/wp-json/wp/v2/posts`,
+                data: { include: ids.join(','), per_page: ids.length, _fields: POST_FIELDS },
+            }));
+            // WordPress adds pinned posts to any list: keep only the matches, in search order
+            return { posts: ids.map((id) => found[id]).filter(Boolean), totalPages };
         }
 
         // ─── Batch sub-fetchers (each returns an id → object lookup map) ─────────

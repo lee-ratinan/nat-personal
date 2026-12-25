@@ -1596,8 +1596,14 @@ class Home extends BaseController
         }
         $id   = $this->request->getGet('id') ?? 0;
         $ms   = $this->request->getGet('ms') ?? '';
+        $q    = $this->request->getGet('q');
+        $q    = is_string($q) ? trim(mb_scrub($q)) : '';
+        if ('' !== $q) {
+            $mode = 'posts'; // a search covers every post, whatever the tag
+        }
         $data = [
             'slug'   => 'blog',
+            'q'      => $q,
             'mode'   => $mode,
             'id'     => $id,
             'ms'     => $ms,

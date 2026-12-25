@@ -222,7 +222,7 @@ return [
     ],
     'calendar'       => '𐑒𐑨𐑤𐑦𐑯𐑛𐑼',
     'calendar_title' => '·𐑮𐑳𐑑𐑦𐑯𐑳𐑯𐑟 𐑒𐑨𐑤𐑦𐑯𐑛𐑼',
-    'read-cnt'       => '${minutes} 𐑥𐑦𐑯𐑦𐑑${minutes !== 1 ? "𐑕" : ""} 𐑮𐑰𐑛 (${words} 𐑢𐑻𐑛𐑟)',
+    'read-cnt'       => '${minutes} 𐑥𐑦𐑯𐑦𐑑${minutes !== 1 ? "𐑕" : ""} 𐑮𐑰𐑛 (${words} 𐑢𐑻𐑛${wordsRaw !== 1 ? "𐑟" : ""})',
     'password'       => '𐑐𐑭𐑕𐑢𐑻𐑛',
     'password-error' => '𐑐𐑭𐑕𐑢𐑻𐑛 𐑦𐑟 𐑦𐑯𐑒𐑼𐑧𐑒𐑑',
     'password-prompt' => '𐑞𐑦𐑕 𐑐𐑴𐑕𐑑 𐑦𐑟 𐑐𐑮𐑩𐑑𐑧𐑒𐑑𐑩𐑛. 𐑧𐑯𐑑𐑼 𐑞 𐑐𐑭𐑕𐑢𐑻𐑛 𐑑 𐑮𐑰𐑛 𐑦𐑑.',
@@ -233,4 +233,6 @@ return [
     'previous'       => '𐑐𐑮𐑰𐑝𐑾𐑕',
     'next'           => '𐑯𐑧𐑒𐑕𐑑',
     'close'          => '𐑒𐑤𐑴𐑟',
+    'search'         => '𐑕𐑻𐑗',
+    'search-results' => '𐑕𐑻𐑗 𐑮𐑦𐑟𐑳𐑤𐑑𐑕 𐑓 {0}',
 ];

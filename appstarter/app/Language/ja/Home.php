@@ -233,4 +233,6 @@ return [
     'previous'       => '前へ',
     'next'           => '次へ',
     'close'          => '閉じる',
+    'search'         => '検索',
+    'search-results' => '「{0}」の検索結果',
 ];

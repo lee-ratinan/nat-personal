@@ -316,9 +316,8 @@
             if (!wordsRaw) return '';
             // 3. Calculate Reading Time
             const WORDS_PER_MINUTE = 200;
-            const minutesRaw = Math.ceil(wordsRaw / WORDS_PER_MINUTE);
+            const minutes = Math.ceil(wordsRaw / WORDS_PER_MINUTE); // a number: the wording checks it for 1
             const words = wordsRaw.toLocaleString();
-            const minutes = minutesRaw.toLocaleString();
             return `<?= lang('Home.read-cnt') ?>`;
         }
         function renderDate(dateString) {

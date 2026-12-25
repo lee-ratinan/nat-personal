@@ -233,4 +233,6 @@ return [
     'previous'       => '上一頁',
     'next'           => '下一頁',
     'close'          => '關閉',
+    'search'         => '搜尋',
+    'search-results' => '「{0}」的搜尋結果',
 ];
