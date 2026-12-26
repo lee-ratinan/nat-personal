@@ -92,8 +92,12 @@ return [
                 'items' => ['Mai Kuraki', 'Utada Hikaru', 'ZARD'],
             ],
             'western'       => [
-                'name'  => 'Western artists',
+                'name'  => 'Western artists I like',
                 'items' => ['Taylor Swift', 'Backstreet Boys', 'Mariah Carey', 'Whitney Houston', 'Bruno Mars'],
+            ],
+            'authors'       => [
+                'name'  => 'Authors I like',
+                'items' => ['Dan Brown', 'J.K. Rowling', 'Sir Arthur Conan Doyle', 'J.R.R. Tolkien', 'Agatha Christie', 'Rick Riodan', 'Suzanne Collins']
             ],
             'likes'         => [
                 'name'          => 'What I like',
