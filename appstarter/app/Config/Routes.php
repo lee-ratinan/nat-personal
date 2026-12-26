@@ -7,6 +7,7 @@ use CodeIgniter\Router\RouteCollection;
  */
 $routes->get('whatsapp', 'Home::whatsapp');
 $routes->get('personal-life', 'Home::personal_life');
+$routes->get('bucket-list', 'Home::bucket_list');
 $routes->get('portfolio', 'Home::portfolio');
 $routes->get('certifications', 'Home::certifications');
 $routes->get('writing', 'Home::writing');
@@ -27,6 +28,7 @@ $routes->get('game/japanese/(:any)/(:any)/(:any)', 'Game::nihongoHome'); // redi
 $routes->get('game/shavian', 'Game::shavianGame');
 // locale
 $routes->get('{locale}/personal-life', 'Home::personal_life');
+$routes->get('{locale}/bucket-list', 'Home::bucket_list');
 $routes->get('{locale}/portfolio', 'Home::portfolio');
 $routes->get('{locale}/certifications', 'Home::certifications');
 $routes->get('{locale}/writing', 'Home::writing');

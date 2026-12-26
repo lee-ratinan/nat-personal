@@ -14,6 +14,7 @@ return [
         'pages'           => [
             'home'          => 'About Ratinan',
             'personal-life' => 'Personal Life',
+            'bucket-list'   => 'Bucket List',
             'blog'          => 'Blog',
         ],
         'seo'             => [

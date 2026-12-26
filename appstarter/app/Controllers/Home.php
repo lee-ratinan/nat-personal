@@ -1341,6 +1341,93 @@ class Home extends BaseController
     }
 
     /**
+     * Bucket list: the items, how many there are and how many are done in each category, and the latest log records
+     * @param string $locale
+     * @param int $latest number of log records in bucket_list_latest; an item done twice can be there twice
+     * @return array
+     */
+    private function getBucketList(string $locale, int $latest = 8): array
+    {
+        $bl_cat_cnt     = [
+            'observatory' => 0,
+            'adventure'   => 0,
+            'pilgrimage'  => 0,
+            'cultural'    => 0,
+            'others'      => 0
+        ];
+        $bl_cat_chk_cnt = [
+            'observatory' => 0,
+            'adventure'   => 0,
+            'pilgrimage'  => 0,
+            'cultural'    => 0,
+            'others'      => 0
+        ];
+        $bl_raw         = (new TripBucketListModel())->orderBy('checked_since', 'DESC')->findAll();
+        $bl_proc        = [];
+        foreach ($bl_raw as $row) {
+            $bl_proc[$row['id']] = [
+                'code'   => $row['activity_code'],
+                'title'  => $row['activity_name'],
+                'filter' => $row['activity_type'],
+                'info'   => [],
+            ];
+            $bl_cat_cnt[$row['activity_type']]++;
+        }
+        $bl_log_raw   = (new TripBucketListLogModel())->orderBy('checked_date', 'DESC')->findAll();
+        $bucket_lists = [];
+        $log_details  = []; // log record => how it reads, latest first
+        foreach ($bl_log_raw as $row) {
+            if (!isset($bucket_lists[$row['bucket_list_id']])) {
+                $bucket_lists[$row['bucket_list_id']] = $bl_proc[$row['bucket_list_id']];
+                $bl_cat_chk_cnt[$bl_proc[$row['bucket_list_id']]['filter']]++;
+                unset($bl_proc[$row['bucket_list_id']]);
+            }
+            // Logs run latest to first, so moving the item to the end each time leaves the list sorted by first time
+            $item = $bucket_lists[$row['bucket_list_id']];
+            unset($bucket_lists[$row['bucket_list_id']]);
+            $bucket_lists[$row['bucket_list_id']] = $item;
+            $locations = explode(',', $row['location_code']);
+            $log_arr   = [];
+            foreach ($locations as $loc) {
+                $log_arr[] = lang('PersonalLife.locations.' . $loc);
+            }
+            $dt     = substr($row['checked_date'], 0, 4) . '-00-00';
+            $detail = format_date([$dt], $locale) . '@' . implode(', ', $log_arr);
+            $bucket_lists[$row['bucket_list_id']]['info'][] = [
+                'trip_id' => $row['trip_id'],
+                'detail'  => $detail
+            ];
+            $log_details[] = [$row['bucket_list_id'], $detail];
+        }
+        foreach ($bl_proc as $bl_id => $row) {
+            $bucket_lists[$bl_id] = $row;
+        }
+        return [
+            'bucket_list_data'        => array_values($bucket_lists),
+            'bucket_list_cat_cnt'     => $bl_cat_cnt,
+            'bucket_list_cat_chk_cnt' => $bl_cat_chk_cnt,
+            // each is the item, plus the one time this record is about
+            'bucket_list_latest'      => array_map(
+                fn($log) => $bucket_lists[$log[0]] + ['shown' => $log[1]],
+                array_slice($log_details, 0, $latest)
+            ),
+        ];
+    }
+
+    /**
+     * Bucket List page
+     * @return string
+     */
+    public function bucket_list(): string
+    {
+        $locale = $this->request->getLocale();
+        return view('bucket_list', [
+            'slug'   => 'bucket-list',
+            'locale' => $locale,
+        ] + $this->getBucketList($locale));
+    }
+
+    /**
      * Personal Life page
      * @return string
      */
@@ -1353,8 +1440,6 @@ class Home extends BaseController
         $model      = new JourneyTransportModel();
         $model2     = new JourneyMasterModel();
         $model3     = new TripMasterModel();
-        $model4     = new TripBucketListModel();
-        $model5     = new TripBucketListLogModel();
         $model6     = new JourneyPortModel();
         // Count everything that departs before end of today
         $end_today  = date(DATE_FORMAT_DB) . ' 23:59:59';
@@ -1389,58 +1474,6 @@ class Home extends BaseController
         uasort($visited_regions, fn($a, $b) => count($b) <=> count($a));
         // Galleries
         $galleries = $model3->getGalleries($locale);
-        // Bucket List
-        $bl_cat_cnt     = [
-            'observatory' => 0,
-            'adventure'   => 0,
-            'pilgrimage'  => 0,
-            'cultural'    => 0,
-            'others'      => 0
-        ];
-        $bl_cat_chk_cnt = [
-            'observatory' => 0,
-            'adventure'   => 0,
-            'pilgrimage'  => 0,
-            'cultural'    => 0,
-            'others'      => 0
-        ];
-        $bl_raw         = $model4->orderBy('checked_since', 'DESC')->findAll();
-        $bl_proc        = [];
-        foreach ($bl_raw as $row) {
-            $bl_proc[$row['id']] = [
-                'code'   => $row['activity_code'],
-                'title'  => $row['activity_name'],
-                'filter' => $row['activity_type'],
-                'info'   => [],
-            ];
-            $bl_cat_cnt[$row['activity_type']]++;
-        }
-        $bl_log_raw   = $model5->orderBy('checked_date', 'DESC')->findAll();
-        $bucket_lists = [];
-        foreach ($bl_log_raw as $row) {
-            if (!isset($bucket_lists[$row['bucket_list_id']])) {
-                $bucket_lists[$row['bucket_list_id']] = $bl_proc[$row['bucket_list_id']];
-                $bl_cat_chk_cnt[$bl_proc[$row['bucket_list_id']]['filter']]++;
-                unset($bl_proc[$row['bucket_list_id']]);
-            }
-            // Logs run latest to first, so moving the item to the end each time leaves the list sorted by first time
-            $item = $bucket_lists[$row['bucket_list_id']];
-            unset($bucket_lists[$row['bucket_list_id']]);
-            $bucket_lists[$row['bucket_list_id']] = $item;
-            $locations = explode(',', $row['location_code']);
-            $log_arr   = [];
-            foreach ($locations as $loc) {
-                $log_arr[] = lang('PersonalLife.locations.' . $loc);
-            }
-            $dt = substr($row['checked_date'], 0, 4) . '-00-00';
-            $bucket_lists[$row['bucket_list_id']]['info'][] = [
-                'trip_id' => $row['trip_id'],
-                'detail'  => format_date([$dt], $locale) . '@' . implode(', ', $log_arr)
-            ];
-        }
-        foreach ($bl_proc as $bl_id => $row) {
-            $bucket_lists[$bl_id] = $row;
-        }
         // Airports
         $airportList   = $model6
             ->select('id, port_code_1, port_name, location_latitude, location_longitude')
@@ -1459,9 +1492,6 @@ class Home extends BaseController
             'slug'                    => 'personal-life',
             'locale'                  => $locale,
             'galleries'               => array_values($galleries),
-            'bucket_list_data'        => array_values($bucket_lists),
-            'bucket_list_cat_cnt'     => $bl_cat_cnt,
-            'bucket_list_cat_chk_cnt' => $bl_cat_chk_cnt,
             'bucket_lists'            => $this->bucket_lists,
             'bucket_lists_to_fill'    => $this->bucket_lists_to_fill,
             'flight_cnt'              => $flight_cnt,
@@ -1474,7 +1504,7 @@ class Home extends BaseController
             ],
             'mapListAirports'         => $updatedAirportList,
             'airRoutes'               => array_values($routes)
-        ];
+        ] + $this->getBucketList($locale);
         return view('personal_life', $data);
     }
 

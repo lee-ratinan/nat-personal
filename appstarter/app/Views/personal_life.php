@@ -50,11 +50,6 @@ $trip_countries = array_count_values(array_merge(...array_column($galleries, 'co
 arsort($trip_countries);
 // Trip titles are in the language of the place, so mark them up for the right glyphs
 $title_lang = ['TW' => 'zh-TW', 'JP' => 'ja', 'TH' => 'th'];
-// Bucket list by category; done ones come first in the data
-$wishes = array_fill_keys(array_keys($bucket_list_cat_cnt), []);
-foreach ($bucket_list_data as $item) {
-    $wishes[$item['filter']][] = $item;
-}
 ?>
 <body class="<?= $locale ?>">
 <div class="life">
@@ -156,43 +151,23 @@ foreach ($bucket_list_data as $item) {
 
         <section id="bucket-list">
             <h2><?= lang('PersonalLife.sections.bucket-list.heading') ?> <span class="wish-count"><?= array_sum($bucket_list_cat_chk_cnt) ?>/<?= array_sum($bucket_list_cat_cnt) ?></span></h2>
-            <?php foreach ($wishes as $category => $items) : ?>
-                <div class="cert-slider">
-                    <div class="wish-head">
-                        <h3 id="wish-<?= $category ?>"><?= lang('PersonalLife.sections.bucket-list.filters.' . $category) ?> <span class="wish-count"><?= $bucket_list_cat_chk_cnt[$category] ?>/<?= $bucket_list_cat_cnt[$category] ?></span></h3>
-                        <div class="cert-nav" hidden>
-                            <div class="cert-track" aria-hidden="true"><span></span></div>
-                            <button type="button" data-step="-1" aria-label="<?= lang('Home.previous') ?>"></button>
-                            <button type="button" data-step="1" aria-label="<?= lang('Home.next') ?>"></button>
-                        </div>
+            <div class="cert-slider">
+                <div class="wish-head">
+                    <h3 id="wish-latest"><?= lang('PersonalLife.sections.gallery.filters.latest') ?> <span class="wish-count"><?= count($bucket_list_latest) ?></span></h3>
+                    <div class="cert-nav" hidden>
+                        <div class="cert-track" aria-hidden="true"><span></span></div>
+                        <button type="button" data-step="-1" aria-label="<?= lang('Home.previous') ?>"></button>
+                        <button type="button" data-step="1" aria-label="<?= lang('Home.next') ?>"></button>
                     </div>
-                    <ul class="cert-badges" aria-labelledby="wish-<?= $category ?>">
-                        <?php foreach ($items as $item) : ?>
-                            <li class="wish">
-                                <?php if (!empty($item['info'])) : ?>
-                                    <?php
-                                    $image = base_url('assets/img/bucket-lists/' . $item['code'] . '.webp');
-                                    $notes = array_map(fn($info) => esc(str_replace('@', ' ', $info['detail'])), $item['info']);
-                                    ?>
-                                    <a class="shot" href="<?= $image ?>">
-                                        <img src="<?= $image ?>" alt="" width="900" height="600" loading="lazy">
-                                        <span class="trip-title"><?= esc($item['title']) ?></span>
-                                        <span class="trip-meta"><?= end($notes) // first time; the popup lists them all ?></span>
-                                    </a>
-                                    <template>
-                                        <strong class="shot-title"><?= esc($item['title']) ?></strong>
-                                        <ul class="shot-notes"><li><?= implode('</li><li>', $notes) ?></li></ul>
-                                    </template>
-                                <?php else : ?>
-                                    <span class="wish-frame"><?= esc($item['title']) ?></span>
-                                    <span class="trip-meta"><?= lang('Certifications.states.future') ?></span>
-                                <?php endif; ?>
-                            </li>
-                        <?php endforeach; ?>
-                    </ul>
                 </div>
-            <?php endforeach; ?>
+                <ul class="cert-badges" aria-labelledby="wish-latest">
+                    <?php foreach ($bucket_list_latest as $item) : ?>
+                        <?php include "_wish.php"; ?>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
             <?php include "_slider.php"; ?>
+            <p class="more"><a href="<?= base_url($locale . '/bucket-list') ?>"><?= lang('Home.system.pages.bucket-list') ?></a></p>
         </section>
 
         <section id="travel-map">
@@ -228,17 +203,7 @@ foreach ($bucket_list_data as $item) {
         </section>
     </main>
 
-    <dialog class="lightbox" aria-label="<?= lang('PersonalLife.gallery') ?>">
-        <img src="data:," alt="">
-        <div class="lightbox-foot">
-            <div class="lightbox-caption" aria-live="polite"></div>
-            <div class="lightbox-nav">
-                <button type="button" data-step="-1"><?= lang('Home.previous') ?></button>
-                <button type="button" data-step="1"><?= lang('Home.next') ?></button>
-                <button type="button" data-close><?= lang('Home.close') ?></button>
-            </div>
-        </div>
-    </dialog>
+    <?php include "_lightbox.php"; ?>
 
     <footer class="page-foot">
         <?php include_once "_footer_menu.php"; ?>
@@ -259,8 +224,6 @@ foreach ($bucket_list_data as $item) {
             if (window.PureCounter) new PureCounter({duration: 2, separator: ',', formater: 'en-US'}); // from a CDN, so it may be missing
         }
 
-        const caption = (link) => link.parentElement.querySelector('template').content.cloneNode(true);
-
         // Filters: hide what doesn't match, then put each year back on the first trip still showing
         document.querySelectorAll('.filters').forEach((bar) => {
             const section = bar.closest('section');
@@ -277,35 +240,6 @@ foreach ($bucket_list_data as $item) {
                 });
             });
         });
-
-        // Lightbox: steps through whatever is showing in the same list
-        const box = document.querySelector('.lightbox');
-        const photo = box.querySelector('img');
-        let links = [], index = 0;
-        function open(i) {
-            index = (i + links.length) % links.length;
-            photo.src = links[index].href;
-            box.querySelector('.lightbox-caption').replaceChildren(caption(links[index]));
-            photo.alt = box.querySelector('.shot-title').textContent;
-        }
-        document.querySelector('main').addEventListener('click', (e) => {
-            const link = e.target.closest('.shot');
-            if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
-            e.preventDefault();
-            links = [...link.closest('ul').querySelectorAll('li:not([hidden]) > .shot')];
-            open(links.indexOf(link));
-            box.showModal();
-        });
-        box.addEventListener('click', (e) => {
-            if (e.target === box || e.target.closest('[data-close]')) box.close();
-            const step = e.target.closest('[data-step]');
-            if (step) open(index + Number(step.dataset.step));
-        });
-        box.addEventListener('keydown', (e) => {
-            if ('ArrowLeft' === e.key) open(index - 1);
-            if ('ArrowRight' === e.key) open(index + 1);
-        });
-        box.addEventListener('close', () => links[index].focus()); // return to the photo last seen
     })();
 </script>
 <?php include "_travel_map.php"; ?>

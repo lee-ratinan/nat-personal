@@ -14,6 +14,7 @@ return [
         'pages'           => [
             'home'          => '𐑩𐑚𐑬𐑑 ·𐑮𐑳𐑑𐑦𐑯𐑳𐑯',
             'personal-life' => '𐑐𐑻𐑕𐑩𐑯𐑩𐑤 𐑤𐑲𐑓',
+            'bucket-list'   => '𐑚𐑳𐑒𐑩𐑑 𐑤𐑦𐑕𐑑',
             'blog'          => '𐑚𐑤𐑪𐑜',
         ],
         'seo'             => [

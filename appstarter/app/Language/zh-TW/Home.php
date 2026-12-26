@@ -14,6 +14,7 @@ return [
         'pages'           => [
             'home'          => '關於榮欽',
             'personal-life' => '個人生活',
+            'bucket-list'   => '願望清單',
             'blog'          => '部落格',
         ],
         'seo'             => [

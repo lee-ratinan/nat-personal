@@ -17,6 +17,7 @@ class SiteMenu extends BaseConfig
         'business-card'  => 'BusinessCard.title',
         'calendar'       => 'Home.calendar',
         'personal-life'  => 'Home.system.pages.personal-life',
+        'bucket-list'    => 'Home.system.pages.bucket-list',
         'blog'           => 'Home.system.pages.blog',
         'game'           => 'Home.game',
     ];
@@ -25,7 +26,7 @@ class SiteMenu extends BaseConfig
     public array $groups = [
         'work'    => ['portfolio', 'certifications'],
         'contact' => ['business-card', 'calendar'],
-        'life'    => ['personal-life', 'blog', 'game'],
+        'life'    => ['personal-life', 'bucket-list', 'blog', 'game'],
     ];
 
     /** Top bar, in order. A group name links to the first page of that group. */

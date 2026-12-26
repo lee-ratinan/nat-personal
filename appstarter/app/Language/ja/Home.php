@@ -14,6 +14,7 @@ return [
         'pages'           => [
             'home'          => '栄欽について',
             'personal-life' => 'プライベート',
+            'bucket-list'   => 'バケットリスト',
             'blog'          => 'ブログ',
         ],
         'seo'             => [

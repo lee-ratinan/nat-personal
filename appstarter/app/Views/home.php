@@ -103,7 +103,7 @@ $studying = array_filter(certification_rows('home'), fn($cert) => empty($cert['c
                     <div>
                         <dt>🛫 <?= lang('Home.sections.now.travel') ?></dt>
                         <dd><?= lang('Home.sections.now.wishes', [$wishes_left]) ?></dd>
-                        <dd><a href="<?= base_url($locale . '/personal-life#bucket-list') ?>"><?= lang('Home.system.pages.personal-life') ?></a></dd>
+                        <dd><a href="<?= base_url($locale . '/bucket-list') ?>"><?= lang('Home.system.pages.bucket-list') ?></a></dd>
                     </div>
                 <?php endif; ?>
             </dl>

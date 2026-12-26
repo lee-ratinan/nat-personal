@@ -14,6 +14,7 @@ return [
         'pages'           => [
             'home'          => 'เกี่ยวกับนัท',
             'personal-life' => 'ชีวิตส่วนตัว',
+            'bucket-list'   => 'บักเก็ตลิสต์',
             'blog'          => 'บล็อก',
         ],
         'seo'             => [
