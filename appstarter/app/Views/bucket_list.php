@@ -49,6 +49,8 @@ foreach ($bucket_list_data as $item) {
     </header>
 
     <main>
+        <?php include "_bucket_map.php"; ?>
+
         <section id="bucket-list">
             <h2><?= lang('PersonalLife.sections.bucket-list.heading') ?> <span class="wish-count"><?= array_sum($bucket_list_cat_chk_cnt) ?>/<?= array_sum($bucket_list_cat_cnt) ?></span></h2>
             <?php foreach ($wishes as $category => $items) : ?>

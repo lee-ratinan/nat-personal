@@ -1,4 +1,5 @@
-<?php // The visited-places map on the personal life page. amCharts is free as long as its logo stays on the map. ?>
+<?php // The visited-places map on the personal life page ?>
+<?php include "_globe.php"; ?>
 <script>
     (() => {
         const visited = <?= json_encode((object) $visited_regions) ?>; // {JP: ['JP-13', ...], SG: []}
@@ -6,41 +7,14 @@
         const airports = <?= json_encode($mapListAirports, JSON_UNESCAPED_UNICODE) ?>; // [{id, title, latitude, longitude}, ...]
         const routes = <?= json_encode($airRoutes) ?>; // [[airport id, airport id], ...]
         const cityStates = ['SG', 'HK', 'MO', 'MC', 'VA']; // one visit covers the whole place, so they get the region color
-        const library = 'https://cdn.amcharts.com/lib/version/5.25.4/';
-        const geodata = 'https://cdn.jsdelivr.net/npm/@amcharts/amcharts5-geodata@5.2.0/';
         const section = document.getElementById('travel-map');
         const regionList = section.querySelector('.map-regions');
 
-        const loadScript = (file, integrity) => new Promise((resolve, reject) => {
-            document.head.append(Object.assign(document.createElement('script'), {
-                src: library + file, integrity, crossOrigin: 'anonymous', onload: resolve, onerror: reject,
-            }));
-        });
-        const loadShapes = async (file) => {
-            const response = await fetch(`${geodata}json/${file}.json`);
-            if (!response.ok) throw new Error(`${file}: ${response.status}`);
-            return response.json();
-        };
-
         async function draw() {
-            const [world, {default: countries}] = await Promise.all([
-                loadShapes('worldLow'),
-                import(`${geodata}data/countries2.js`), // which region file belongs to which country
-                loadScript('index.js', 'sha384-wXLmDYwSrFkP2/qLJaAH38g/cMQESeLTlgZsLoBUB7o+ugsuxwjbbG8K5U1XzzNl')
-                    .then(() => loadScript('map.js', 'sha384-4/cR8pg5+hBWHslRWa08Ks80cODOX6RcXJqu+8bYbzllBRBpswEUDRouaFMjeawx')),
+            const [{root, chart, world}, {default: countries}] = await Promise.all([
+                Globe.create('map', 'worldLow'),
+                import(`${Globe.geodata}data/countries2.js`), // which region file belongs to which country
             ]);
-
-            const root = am5.Root.new('map', {tapToActivate: true}); // a swipe over the map still scrolls the page
-            const grey = am5.color('#6b7380'); // zoom buttons, readable in both themes
-            ['', 'Hover', 'Down', 'Active'].forEach((state) => root.interfaceColors.set('primaryButton' + state, grey));
-            const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            const chart = root.container.children.push(am5map.MapChart.new(root, {
-                projection: am5map.geoOrthographic(), // a globe: drag to turn it
-                rotationX: -115, rotationY: -15, homeRotationX: -115, homeRotationY: -15, // opens on East and Southeast Asia
-                panX: 'rotateX', panY: 'rotateY', wheelX: 'none', wheelY: 'none',
-                maxZoomLevel: 64, animationDuration: still ? 0 : 1000,
-            }));
-            chart.set('zoomControl', am5map.ZoomControl.new(root, {}));
 
             const css = (name) => am5.color(getComputedStyle(section).getPropertyValue(name).trim());
             const white = am5.color('#ffffff');
@@ -69,9 +43,6 @@
                 allSeries.push(series);
                 return series;
             }
-            const ocean = chart.series.push(am5map.MapPolygonSeries.new(root, {}));
-            ocean.mapPolygons.template.setAll({fill: am5.color('#add8e6'), strokeOpacity: 0, interactive: false});
-            ocean.data.push({geometry: am5map.getGeoRectangle(90, 180, -90, -180)});
             const worldSeries = addSeries(world, {exclude: ['AQ']});
 
             // Regions replace the plain shape of their country; if a file is missing the country just stays red
@@ -92,7 +63,7 @@
             const regionNames = {};
             await Promise.all(Object.keys(visited).filter((code) => visited[code].length).map(async (code) => {
                 try {
-                    const shapes = await loadShapes(countries[code].maps[0]);
+                    const shapes = await Globe.loadShapes(countries[code].maps[0]);
                     regionNames[code] = shapes.features.filter((shape) => visited[code].includes(shape.id)).map((shape) => shape.properties.name);
                     // The country border: a wide white line under the regions, so only its outer half shows
                     const border = chart.series.push(am5map.MapPolygonSeries.new(root, {geoJSON: shapes}));
@@ -166,14 +137,6 @@
             if (chosen) show(chosen);
         }
 
-        // About 500 KB compressed, so wait until the visitor is close to it
-        new IntersectionObserver((entries, observer) => {
-            if (!entries.some((entry) => entry.isIntersecting)) return;
-            observer.disconnect();
-            draw().catch((error) => {
-                console.error('Travel map failed to load', error);
-                section.hidden = true;
-            });
-        }, {rootMargin: '600px'}).observe(section);
+        Globe.whenNear(section, draw);
     })();
 </script>

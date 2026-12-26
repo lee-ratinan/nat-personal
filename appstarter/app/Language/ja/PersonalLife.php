@@ -40,6 +40,7 @@ return [
         'bucket-list' => [
             'title'   => 'オレのバケットリスト',
             'heading' => '地球でしか味わえない忘れられない体験をしよう',
+            'map'     => '体験した場所',
             'filters' => [
                 'all'         => 'すべて',
                 'observatory' => '展望台',

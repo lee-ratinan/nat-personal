@@ -40,6 +40,7 @@ return [
         'bucket-list' => [
             'title'   => 'My Bucket List',
             'heading' => 'Experience the Unforgettable Things on Earth',
+            'map'     => 'Where It Happened',
             'filters' => [
                 'all'         => 'All',
                 'observatory' => 'Observatory',

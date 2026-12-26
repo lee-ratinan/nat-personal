@@ -615,6 +615,20 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .trivia-likes b { font-weight: 500; color: var(--ink); }
 .trivia-names { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 0; padding: 0; list-style: none; }
 
+/* Bucket list globe: --dot is the category's colour, behind a white icon on the map and in the list under it */
+#bucket-map { --adventure: #c2410c; --pilgrimage: #8250df; --cultural: #0f766e; --rest: #6b7380; }
+#bucket-map [data-category="adventure"] { --dot: var(--adventure); }
+#bucket-map [data-category="pilgrimage"] { --dot: var(--pilgrimage); }
+#bucket-map [data-category="cultural"] { --dot: var(--cultural); }
+#bucket-map .filters i { display: inline-block; width: .625rem; height: .625rem; margin-right: .375rem; border-radius: 50%; background: var(--dot); }
+.bucket-key { margin-top: 1.5rem; }
+.bucket-key svg { width: 1.625rem; height: 1.625rem; padding: .25rem; border-radius: 50%; background: var(--dot); stroke: #fff; stroke-width: 2; }
+/* a click keeps the colour of one activity, here and on the map */
+.bucket-key button { width: 100%; padding: 0; border: 0; background: none; font: inherit; text-align: left; color: inherit; }
+.bucket-key button:hover { color: var(--seal); }
+.bucket-key:has([aria-pressed="true"]) [aria-pressed="false"] { color: var(--muted); }
+.bucket-key:has([aria-pressed="true"]) [aria-pressed="false"] svg { background: var(--rest); }
+
 /*--------------------------------------------------------------
 # Blog page
 --------------------------------------------------------------*/

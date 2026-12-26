@@ -1394,8 +1394,10 @@ class Home extends BaseController
             $dt     = substr($row['checked_date'], 0, 4) . '-00-00';
             $detail = format_date([$dt], $locale) . '@' . implode(', ', $log_arr);
             $bucket_lists[$row['bucket_list_id']]['info'][] = [
-                'trip_id' => $row['trip_id'],
-                'detail'  => $detail
+                'trip_id'   => $row['trip_id'],
+                'year'      => substr($row['checked_date'], 0, 4),
+                'locations' => array_map('trim', $locations),
+                'detail'    => $detail
             ];
             $log_details[] = [$row['bucket_list_id'], $detail];
         }
@@ -1421,10 +1423,60 @@ class Home extends BaseController
     public function bucket_list(): string
     {
         $locale = $this->request->getLocale();
+        $data   = $this->getBucketList($locale);
         return view('bucket_list', [
-            'slug'   => 'bucket-list',
-            'locale' => $locale,
-        ] + $this->getBucketList($locale));
+            'slug'       => 'bucket-list',
+            'locale'     => $locale,
+            'bucket_map' => $this->getBucketMap($data['bucket_list_data'], $locale),
+        ] + $data);
+    }
+
+    /**
+     * The activities on the globe, each with the cities it was done in; see Config\Places
+     * @param array $items bucket_list_data
+     * @param string $locale
+     * @return array
+     */
+    private function getBucketMap(array $items, string $locale): array
+    {
+        $places = config('Places');
+        $items  = array_column($items, null, 'code');
+        $result = [];
+        foreach ($places->bucketMap as $category => $icons) {
+            foreach ($icons as $icon => $codes) {
+                foreach ($codes as $code) {
+                    $years = []; // city => years, first to latest
+                    foreach (array_reverse($items[$code]['info'] ?? []) as $log) {
+                        foreach ($log['locations'] as $city) {
+                            if (!array_key_exists($city, $places->coordinates)) {
+                                log_message('warning', 'Not on the bucket list map, add it to Config\Places: ' . $city);
+                            } elseif ($places->coordinates[$city]) {
+                                $years[$city][$log['year']] = $log['year'] . '-00-00';
+                            }
+                        }
+                    }
+                    if (!$years) {
+                        continue;
+                    }
+                    $cities = [];
+                    foreach ($years as $city => $dates) {
+                        $cities[] = [
+                            'city'      => lang('PersonalLife.locations.' . $city),
+                            'years'     => trim(format_date(array_values($dates), $locale)),
+                            'latitude'  => $places->coordinates[$city][0],
+                            'longitude' => $places->coordinates[$city][1],
+                        ];
+                    }
+                    $result[] = [
+                        'category' => $category,
+                        'icon'     => $icon,
+                        'title'    => $items[$code]['title'],
+                        'cities'   => $cities,
+                    ];
+                }
+            }
+        }
+        return $result;
     }
 
     /**
