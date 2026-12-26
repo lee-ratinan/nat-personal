@@ -365,6 +365,10 @@
             // Reading time
             let readingTimeString = renderReadingTime(content);
 
+<?php if ('th' !== $locale) : // the Thai pages have Sarabun already ?>
+            if ((post.tagObjs || []).some((t) => 'lang-th' === t.slug)) _addThaiFont();
+<?php endif; ?>
+
             $('#post-title').html(title);
             $container.html(`
       <article id="main-post" data-id="${post.id}" data-slug="${_esc(post.slug)}">
@@ -380,6 +384,16 @@
 
         // ─── Utility helpers ─────────────────────────────────────────────────────
 
+<?php if ('th' !== $locale) : ?>
+        /** Show Thai characters in Sarabun; the matching .has-thai rules are in minimal.css. */
+        function _addThaiFont() {
+            if ($('.post-full').hasClass('has-thai')) return;
+            $('.post-full').addClass('has-thai');
+            $('<link rel="stylesheet">')
+                .attr('href', 'https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,700;1,400&display=swap')
+                .appendTo('head');
+        }
+<?php endif; ?>
         function _countImg() {
             // Look for the required elements
             const imageContainer = document.querySelector('.count-img');

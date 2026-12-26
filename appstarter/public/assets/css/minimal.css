@@ -52,6 +52,12 @@ body.zh-TW { font-family: "Noto Sans TC", sans-serif; }
 body.ja { font-family: "Noto Sans JP", sans-serif; }
 body.en-Shaw { font-family: "Noto Sans Shavian", serif; }
 body.ko { font-family: "Noto Serif KR", serif; }
+/* Blog posts tagged lang-th, on pages in other languages: Thai characters fall back to Sarabun, loaded in blog-post.php */
+.en .has-thai { font-family: "Noto Serif", "Sarabun", serif; }
+.en .has-thai :is(h1, h2, h3) { font-family: "Oswald", "Sarabun", sans-serif; }
+.zh-TW .has-thai { font-family: "Noto Sans TC", "Sarabun", sans-serif; }
+.ja .has-thai { font-family: "Noto Sans JP", "Sarabun", sans-serif; }
+.en-Shaw .has-thai { font-family: "Noto Sans Shavian", "Sarabun", serif; }
 
 a { color: var(--seal); text-underline-offset: 3px; }
 a:hover { color: var(--ink); }
