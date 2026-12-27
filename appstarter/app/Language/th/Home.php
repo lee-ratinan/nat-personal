@@ -7,10 +7,12 @@ return [
         'change-language' => 'เปลี่ยนภาษา',
         'menu'            => 'เมนู',
         'groups'          => [
-            'work'    => 'งาน',
-            'contact' => 'ติดต่อ',
-            'life'    => 'ไลฟ์สไตล์',
+            'work'     => 'งาน',
+            'contact'  => 'ติดต่อ',
+            'life'     => 'ไลฟ์สไตล์',
+            'language' => 'ภาษา',
         ],
+        'copyright'       => '© {0} รตินันท์ ลี สงวนลิขสิทธิ์',
         'pages'           => [
             'home'          => 'เกี่ยวกับนัท',
             'personal-life' => 'ชีวิตส่วนตัว',

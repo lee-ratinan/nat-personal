@@ -22,15 +22,12 @@ class SiteMenu extends BaseConfig
         'game'           => 'Home.game',
     ];
 
-    /** Footer columns */
+    /** Header dropdowns and footer columns */
     public array $groups = [
         'work'    => ['portfolio', 'certifications'],
         'contact' => ['business-card', 'calendar'],
         'life'    => ['personal-life', 'bucket-list', 'blog', 'game'],
     ];
-
-    /** Top bar, in order. A group name links to the first page of that group. */
-    public array $topBar = ['portfolio', 'certifications', 'personal-life', 'blog', 'contact'];
 
     /** Locale => [name, note] */
     public array $languages = [

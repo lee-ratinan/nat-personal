@@ -7,10 +7,12 @@ return [
         'change-language' => 'Change Language',
         'menu'            => 'Menu',
         'groups'          => [
-            'work'    => 'Work',
-            'contact' => 'Contact',
-            'life'    => 'Life',
+            'work'     => 'Work',
+            'contact'  => 'Contact',
+            'life'     => 'Life',
+            'language' => 'Language',
         ],
+        'copyright'       => '© {0} Ratinan Lee. All rights reserved.',
         'pages'           => [
             'home'          => 'About Ratinan',
             'personal-life' => 'Personal Life',

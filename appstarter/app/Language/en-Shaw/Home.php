@@ -7,10 +7,12 @@ return [
         'change-language' => '𐑗𐑱𐑯𐑡 𐑤𐑨𐑙𐑜𐑢𐑦𐑡',
         'menu'            => '𐑥𐑧𐑯𐑿',
         'groups'          => [
-            'work'    => '𐑢𐑻𐑒',
-            'contact' => '𐑒𐑪𐑯𐑑𐑨𐑒𐑑',
-            'life'    => '𐑤𐑲𐑓',
+            'work'     => '𐑢𐑻𐑒',
+            'contact'  => '𐑒𐑪𐑯𐑑𐑨𐑒𐑑',
+            'life'     => '𐑤𐑲𐑓',
+            'language' => '𐑤𐑨𐑙𐑜𐑢𐑦𐑡',
         ],
+        'copyright'       => '© {0} ·𐑮𐑳𐑑𐑦𐑯𐑳𐑯 𐑤𐑰. 𐑷𐑤 𐑮𐑲𐑑𐑕 𐑮𐑦𐑟𐑻𐑝𐑛.',
         'pages'           => [
             'home'          => '𐑩𐑚𐑬𐑑 ·𐑮𐑳𐑑𐑦𐑯𐑳𐑯',
             'personal-life' => '𐑐𐑻𐑕𐑩𐑯𐑩𐑤 𐑤𐑲𐑓',

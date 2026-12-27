@@ -203,23 +203,20 @@ function certification_rows(?string $page = null): array
 }
 
 /**
- * A link to one page or group in Config/SiteMenu.php
- * @param string $item page, or a group name (links to its first page)
+ * A link to one page in Config/SiteMenu.php
+ * @param string $page
  * @param string $locale
  * @param string $slug the page being viewed
  * @return string the <a> tag
  */
-function menu_link(string $item, string $locale, string $slug): string
+function menu_link(string $page, string $locale, string $slug): string
 {
-    $menu    = config('SiteMenu');
-    $group   = $menu->groups[$item] ?? null;
-    $page    = $group[0] ?? $item;
-    $label   = lang($group ? 'Home.system.groups.' . $item : $menu->pages[$item]);
+    $label   = lang(config('SiteMenu')->pages[$page]);
     $url     = base_url('game' === $page ? 'game' : $locale . '/' . $page); // the game has no locale
     $current = '';
     if ($slug === $page) {
         $current = ' aria-current="page"';
-    } elseif (in_array($slug, $group ?? []) || 'blog-post' === $slug && 'blog' === $page) {
+    } elseif ('blog-post' === $slug && 'blog' === $page) {
         $current = ' aria-current="true"'; // inside this section, but not this page
     }
     return '<a href="' . $url . '"' . $current . '>' . $label . '</a>';

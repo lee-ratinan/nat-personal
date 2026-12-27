@@ -17,4 +17,13 @@
             </ul>
         </div>
     <?php endforeach; ?>
+    <?php if ('game' !== $slug) : // the games are in English only ?>
+        <div class="group">
+            <p class="group-name" id="menu-language"><?= lang('Home.system.groups.language') ?></p>
+            <ul aria-labelledby="menu-language">
+                <?php include "_language_links.php"; ?>
+            </ul>
+        </div>
+    <?php endif; ?>
 </nav>
+<p class="copyright"><?= lang('Home.system.copyright', ['2025-' . date('Y')]) ?></p>

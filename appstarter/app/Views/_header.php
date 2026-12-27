@@ -6,14 +6,11 @@
             <h1 class="sitename fw-bold"><?= lang('Home.system.site-name-head') ?></h1>
         </a>
         <nav id="navmenu" class="navmenu" aria-label="<?= lang('Home.system.menu') ?>">
-            <ul>
-                <?php foreach (config('SiteMenu')->topBar as $item) : ?>
-                    <li><?= menu_link($item, $locale, $slug) ?></li>
-                <?php endforeach; ?>
-            </ul>
+            <?php include "_site_menu.php"; ?>
             <!-- main.js opens the menu and swaps the icon; this runs first, so it reads the state before the change -->
             <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="<?= lang('Home.system.menu') ?>" aria-expanded="false" onclick="this.setAttribute('aria-expanded', !document.body.classList.contains('mobile-nav-active'))"></button>
         </nav>
         <?php include "_language_menu.php"; ?>
     </div>
 </header>
+<?php include "_menu_script.php"; ?>

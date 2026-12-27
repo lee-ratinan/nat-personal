@@ -1,30 +1,6 @@
-<?php $site_languages = config('SiteMenu')->languages; ?>
-<?php
-$language_flags = ['en' => '🇺🇸', 'th' => '🇹🇭', 'zh-TW' => '🇹🇼', 'ja' => '🇯🇵', 'en-Shaw' => '🇺🇸'];
-?>
 <details class="lang-menu">
-    <summary><span class="visually-hidden"><?= lang('Home.system.change-language') ?>: </span><?= $site_languages[$locale][0] ?></summary>
+    <summary><span class="visually-hidden"><?= lang('Home.system.change-language') ?>: </span><?= config('SiteMenu')->languages[$locale][0] ?></summary>
     <ul>
-        <?php foreach ($site_languages as $code => [$name, $note]) : ?>
-            <li>
-                <a href="<?= base_url(rtrim($code . '/' . ('home' == $slug ? '' : $slug) . ($post_slug ?? ''), '/')) ?>" lang="<?= $code ?>" hreflang="<?= $code ?>"<?= $code == $locale ? ' aria-current="true"' : '' ?>>
-                    <?= $language_flags[$code] ?>
-                    <?= $name ?><?= $note ? ' <sup>' . $note . '</sup>' : '' ?>
-                </a>
-            </li>
-        <?php endforeach; ?>
+        <?php include "_language_links.php"; ?>
     </ul>
 </details>
-<script>
-    (() => {
-        const menu = document.currentScript.previousElementSibling;
-        document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
-        menu.addEventListener('focusout', (e) => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false; });
-        menu.addEventListener('keydown', (e) => {
-            if ('Escape' === e.key && menu.open) {
-                menu.open = false;
-                menu.querySelector('summary').focus();
-            }
-        });
-    })();
-</script>

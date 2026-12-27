@@ -17,10 +17,16 @@
                     </ul>
                 </nav>
             <?php endforeach; ?>
+            <nav class="col-lg col-md-4 col-6 footer-links" aria-labelledby="menu-language">
+                <h4 id="menu-language"><?= lang('Home.system.groups.language') ?></h4>
+                <ul>
+                    <?php include "_language_links.php"; ?>
+                </ul>
+            </nav>
         </div>
     </div>
     <div class="container copyright text-center mt-4">
-        <p>© <span>Copyright</span> <strong class="px-1 sitename">RatinanLee</strong> <span>All Rights Reserved</span></p>
+        <p><?= lang('Home.system.copyright', [date('Y')]) ?></p>
     </div>
 </footer>
 <!-- Scroll Top -->

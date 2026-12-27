@@ -1725,7 +1725,7 @@ class Home extends BaseController
     public function sitemap(): ResponseInterface
     {
         // Only pages with menu links
-        $pages   = ['', 'portfolio', 'certifications', 'writing', 'business-card', 'calendar', 'personal-life', 'bucket-list', 'blog'];
+        $pages   = ['', 'portfolio', 'certifications', 'business-card', 'calendar', 'personal-life', 'bucket-list', 'blog'];
         $locales = config('App')->supportedLocales;
         $xml     = new \XMLWriter();
         $xml->openMemory();

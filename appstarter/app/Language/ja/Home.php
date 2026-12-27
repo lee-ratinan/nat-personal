@@ -7,10 +7,12 @@ return [
         'change-language' => '言語を変更',
         'menu'            => 'メニュー',
         'groups'          => [
-            'work'    => '仕事',
-            'contact' => '連絡先',
-            'life'    => 'ライフ',
+            'work'     => '仕事',
+            'contact'  => '連絡先',
+            'life'     => 'ライフ',
+            'language' => '言語',
         ],
+        'copyright'       => '© {0} 力川栄欽 無断転載を禁じます。',
         'pages'           => [
             'home'          => '栄欽について',
             'personal-life' => 'プライベート',

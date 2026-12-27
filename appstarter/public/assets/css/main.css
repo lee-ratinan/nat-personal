@@ -4380,12 +4380,15 @@ rt {
   padding: 14px 8px;
 }
 
-.lang-menu {
+:is(.lang-menu, .nav-menu) {
   position: relative;
+}
+
+.lang-menu {
   margin-left: 15px;
 }
 
-.lang-menu summary {
+:is(.lang-menu, .nav-menu) summary {
   padding: 10px 0;
   color: var(--nav-color);
   font-size: 15px;
@@ -4394,11 +4397,11 @@ rt {
   list-style: none;
 }
 
-.lang-menu summary::-webkit-details-marker {
+:is(.lang-menu, .nav-menu) summary::-webkit-details-marker {
   display: none;
 }
 
-.lang-menu summary::after {
+:is(.lang-menu, .nav-menu) summary::after {
   content: "";
   display: inline-block;
   width: 6px;
@@ -4410,7 +4413,7 @@ rt {
   transform: rotate(45deg);
 }
 
-.lang-menu ul {
+:is(.lang-menu, .nav-menu) ul {
   position: absolute;
   top: calc(100% + 5px);
   right: 0;
@@ -4424,7 +4427,7 @@ rt {
   box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
 }
 
-.lang-menu a {
+:is(.lang-menu, .nav-menu) a {
   display: block;
   padding: 8px 12px;
   border-radius: 4px;
@@ -4433,19 +4436,39 @@ rt {
   white-space: nowrap;
 }
 
-.lang-menu summary:hover,
-.lang-menu a:hover {
+:is(.lang-menu, .nav-menu) summary:hover,
+:is(.lang-menu, .nav-menu) a:hover {
   color: var(--contrast-color);
 }
 
-.lang-menu a[aria-current] {
+:is(.lang-menu, .nav-menu) a[aria-current] {
   color: var(--contrast-color);
   background: var(--accent-color);
 }
 
-.lang-menu small {
+:is(.lang-menu, .nav-menu) small {
   margin-left: 5px;
   opacity: 0.8;
+}
+
+.navmenu .nav-menu summary {
+  padding: 18px 15px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.nav-menu .is-current {
+  color: var(--contrast-color);
+}
+
+.navmenu .nav-menu ul {
+  display: block;
+  right: auto;
+  left: 0;
+}
+
+.navmenu .nav-menu a[aria-current] {
+  box-shadow: none;
 }
 
 .footer .footer-links ul a[aria-current] {
@@ -4457,18 +4480,20 @@ rt {
 }
 
 @media (min-width: 1200px) {
-  .navmenu a[aria-current] {
+  .nav-menu .is-current {
     box-shadow: inset 0 -2px var(--accent-color);
-  }
-
-  .navmenu li:last-child a {
-    padding-right: 15px;
   }
 }
 
 @media (max-width: 1199px) {
-  .navmenu a[aria-current] {
+  .nav-menu .is-current {
     box-shadow: inset 3px 0 var(--accent-color);
+  }
+
+  .navmenu .nav-menu ul {
+    position: static;
+    padding: 0 15px 10px;
+    box-shadow: none;
   }
 
   .header .lang-menu {

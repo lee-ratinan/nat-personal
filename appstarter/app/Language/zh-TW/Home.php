@@ -7,10 +7,12 @@ return [
         'change-language' => '切換語言',
         'menu'            => '選單',
         'groups'          => [
-            'work'    => '工作',
-            'contact' => '聯絡',
-            'life'    => '生活',
+            'work'     => '工作',
+            'contact'  => '聯絡',
+            'life'     => '生活',
+            'language' => '語言',
         ],
+        'copyright'       => '© {0} 李榮欽 版權所有',
         'pages'           => [
             'home'          => '關於榮欽',
             'personal-life' => '個人生活',
