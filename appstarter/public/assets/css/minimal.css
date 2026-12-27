@@ -623,7 +623,8 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .trivia-names { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 0; padding: 0; list-style: none; }
 
 /* Bucket list globe: --dot is the category's colour, behind a white icon on the map and in the list under it */
-#bucket-map { --adventure: #c2410c; --pilgrimage: #8250df; --cultural: #0f766e; --rest: #6b7380; }
+#bucket-map { --observatory: #1e40af; --adventure: #c2410c; --pilgrimage: #8250df; --cultural: #0f766e; --rest: #6b7380; }
+#bucket-map [data-category="observatory"] { --dot: var(--observatory); }
 #bucket-map [data-category="adventure"] { --dot: var(--adventure); }
 #bucket-map [data-category="pilgrimage"] { --dot: var(--pilgrimage); }
 #bucket-map [data-category="cultural"] { --dot: var(--cultural); }

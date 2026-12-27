@@ -4,6 +4,7 @@
  */
 // 24 x 24 line icons, drawn in white on the category's colour. The leaf is from Lucide (ISC licence)
 $icons = [
+    'observatory'  => 'M12 2v4M7 10.5a5 4.5 0 0 1 10 0zM5.5 10.5h13M10 10.5 8.5 21.5M14 10.5l1.5 11M6 21.5h12',
     'bungee'       => 'M5 2.5h14M12 2.5c-3 1.6 3 3 0 4.6s3 3 0 4.6V16M8 20.5l4-4.5 4 4.5M13.7 20.3a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 1 1 3.4 0',
     'skydiving'    => 'M14 4.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M3.5 6.5 7 9.5h10l3.5-3M9.5 9.5v4L6 17M14.5 9.5v4L18 17M9 21.5V19M12 21.5V17M15 21.5V19',
     'archery'      => 'M16.5 14.5a7 7 0 1 1-7-7M12.5 14.5a3 3 0 1 1-3-3M9.5 14.5 18 6M18 6V3l3-1v2.5h1.5L21 8z',
@@ -22,8 +23,21 @@ $icons = [
     'onsen'        => 'M5.5 12C3.3 13 2 14.3 2 15.8 2 19 6.5 21.5 12 21.5s10-2.5 10-5.7c0-1.5-1.3-2.8-3.5-3.8M8 5c-1.5 2 1.5 4 0 6.5M12 2.5c-1.8 3 1.8 6 0 9.5M16 5c-1.5 2 1.5 4 0 6.5',
     'train'        => 'M12 2c-4 0-6.5 5-6.5 10v3.5a3 3 0 0 0 3 3h7a3 3 0 0 0 3-3V12c0-5-2.5-10-6.5-10zM8.5 9.5h7M9 14.5h.01M15 14.5h.01M8.5 18.5l-2 3.5M15.5 18.5l2 3.5',
 ];
-$points = [];
-foreach ($bucket_map as $i => $activity) {
+// These icons get one entry in the list under the map for all their activities; on the map each dot keeps its own title
+$merged = [
+    'bl'    => lang('PersonalLife.sections.bucket-list.bl'),
+    'conan' => lang('PersonalLife.sections.trivia.case-closed.name'),
+    'train' => lang('PersonalLife.sections.bucket-list.train'),
+];
+$entries = []; // the list under the map
+$points  = [];
+foreach ($bucket_map as $activity) {
+    $title = $merged[$activity['icon']] ?? $activity['title'];
+    $i     = array_search($title, array_column($entries, 'title'), true);
+    if (false === $i) {
+        $i         = count($entries);
+        $entries[] = ['title' => $title] + $activity;
+    }
     foreach ($activity['cities'] as $city) {
         $points[] = $city + ['activity' => $i, 'category' => $activity['category'], 'icon' => $activity['icon'], 'title' => $activity['title']];
     }
@@ -33,14 +47,14 @@ $all = lang('PersonalLife.sections.bucket-list.filters.all');
 <section id="bucket-map">
     <h2><?= lang('PersonalLife.sections.bucket-list.map') ?></h2>
     <div class="filters" role="group" aria-label="<?= lang('PersonalLife.sections.bucket-list.map') ?>">
-        <button type="button" data-category="" aria-pressed="true"><?= $all ?> <span><?= count($bucket_map) ?></span></button>
-        <?php foreach (array_count_values(array_column($bucket_map, 'category')) as $category => $count) : ?>
+        <button type="button" data-category="" aria-pressed="true"><?= $all ?> <span><?= count($entries) ?></span></button>
+        <?php foreach (array_count_values(array_column($entries, 'category')) as $category => $count) : ?>
             <button type="button" data-category="<?= $category ?>" aria-pressed="false"><i aria-hidden="true"></i><?= lang('PersonalLife.sections.bucket-list.filters.' . $category) ?> <span><?= $count ?></span></button>
         <?php endforeach; ?>
     </div>
     <div class="travel-map" id="bucket-globe"></div>
     <ul class="trivia-items bucket-key">
-        <?php foreach ($bucket_map as $i => $activity) : ?>
+        <?php foreach ($entries as $i => $activity) : ?>
             <li class="trivia-item" data-category="<?= $activity['category'] ?>">
                 <button type="button" data-activity="<?= $i ?>" aria-pressed="false">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="<?= $icons[$activity['icon']] ?>"/></svg>
@@ -53,15 +67,15 @@ $all = lang('PersonalLife.sections.bucket-list.filters.all');
 <?php include "_globe.php"; ?>
 <script>
     (() => {
-        const points = <?= json_encode($points, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>; // [{activity, title, category, icon, city, years, latitude, longitude}, ...]
+        const points = <?= json_encode($points, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>; // [{activity (its entry in the list), title, category, icon, city, years, latitude, longitude}, ...]
         const icons = <?= json_encode($icons) ?>;
         const section = document.getElementById('bucket-map');
         const map = document.getElementById('bucket-globe');
         const SIZE = 12; // radius of a dot, in pixels
         // Zoomed out, a city's categories sit side by side around it, so that none hides another
-        const CORNERS = {adventure: [-12, -7], pilgrimage: [12, -7], cultural: [0, 14], picked: [0, 0]};
+        const CORNERS = {observatory: [-12, -12], adventure: [12, -12], pilgrimage: [-12, 12], cultural: [12, 12], picked: [0, 0]};
         let chosen = ''; // category
-        let picked = null; // the activity clicked in the list: it keeps its colour, the others turn grey
+        let picked = null; // the entry clicked in the list: it keeps its colour, the others turn grey
         let show = () => {}, focus = () => {}; // until the map is there
 
         const list = section.querySelector('.bucket-key');

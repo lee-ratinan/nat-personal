@@ -41,6 +41,8 @@ return [
             'title'   => '我的願望清單',
             'heading' => '體驗地球上那些難忘的事物',
             'map'     => '在哪裡完成的',
+            'bl'      => 'BL 聖地巡禮',
+            'train'   => '高速鐵路',
             'filters' => [
                 'all'         => '全部',
                 'observatory' => '觀景台',

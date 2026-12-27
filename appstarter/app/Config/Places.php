@@ -137,10 +137,12 @@ class Places extends BaseConfig
     /**
      * What is on the bucket list globe: category => icon => activity codes in trip_bucket_list.
      * The categories here are only for the globe, and may differ from the item's own (the trains are in "others").
+     * With '*' it is every item of that category in one, called what the category is called: a city has one dot, however many it has.
      * The icons are in Views/_bucket_map.php. Something not done yet appears once it has a log record.
      */
     public array $bucketMap = [
-        'adventure'  => [
+        'observatory' => ['observatory' => '*'],
+        'adventure'   => [
             'bungee'      => ['bungee-jumping'],
             'skydiving'   => ['indoor-skydiving'],
             'archery'     => ['archery'],
@@ -150,13 +152,13 @@ class Places extends BaseConfig
             'snorkeling'  => ['snorkeling'],
             'climbing'    => ['indoor-rock-climbing'],
         ],
-        'pilgrimage' => [
+        'pilgrimage'  => [
             'bl'           => ['wishing-upon-the-shooting-stars', 'first-note-of-love', 'the-only-one'],
             'conan'        => ['conan-town', 'lost-ship-in-the-sky', 'crossroad-in-the-ancient-capital', 'one-eyed-flashback', 'the-million-dollar-pentagram'],
             'shinkai'      => ['your-name'],
             'harry-potter' => ['harry-potter'],
         ],
-        'cultural'   => [
+        'cultural'    => [
             'pride'  => ['pride-parade'],
             'resort' => ['naturist-resort'],
             'beach'  => ['nude-beach'],

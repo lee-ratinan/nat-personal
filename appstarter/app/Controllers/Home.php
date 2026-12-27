@@ -1446,9 +1446,18 @@ class Home extends BaseController
         $result = [];
         foreach ($places->bucketMap as $category => $icons) {
             foreach ($icons as $icon => $codes) {
-                foreach ($codes as $code) {
-                    $years = []; // city => years, first to latest
-                    foreach (array_reverse($items[$code]['info'] ?? []) as $log) {
+                if ('*' === $codes) {
+                    $all    = array_filter($items, fn($item) => $category === $item['filter']);
+                    $groups = [[
+                        'title' => lang('PersonalLife.sections.bucket-list.filters.' . $category),
+                        'info'  => array_merge(...array_values(array_column($all, 'info'))),
+                    ]];
+                } else {
+                    $groups = array_filter(array_map(fn($code) => $items[$code] ?? null, $codes));
+                }
+                foreach ($groups as $item) {
+                    $years = []; // city => years
+                    foreach ($item['info'] as $log) {
                         foreach ($log['locations'] as $city) {
                             if (!array_key_exists($city, $places->coordinates)) {
                                 log_message('warning', 'Not on the bucket list map, add it to Config\Places: ' . $city);
@@ -1462,6 +1471,7 @@ class Home extends BaseController
                     }
                     $cities = [];
                     foreach ($years as $city => $dates) {
+                        ksort($dates); // first to latest
                         $cities[] = [
                             'city'      => lang('PersonalLife.locations.' . $city),
                             'years'     => trim(format_date(array_values($dates), $locale)),
@@ -1472,7 +1482,7 @@ class Home extends BaseController
                     $result[] = [
                         'category' => $category,
                         'icon'     => $icon,
-                        'title'    => $items[$code]['title'],
+                        'title'    => $item['title'],
                         'cities'   => $cities,
                     ];
                 }

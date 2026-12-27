@@ -41,6 +41,8 @@ return [
             'title'   => 'My Bucket List',
             'heading' => 'Experience the Unforgettable Things on Earth',
             'map'     => 'Where It Happened',
+            'bl'      => 'BL Pilgrimage',
+            'train'   => 'High-Speed Rail',
             'filters' => [
                 'all'         => 'All',
                 'observatory' => 'Observatory',
