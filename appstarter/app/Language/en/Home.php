@@ -238,4 +238,15 @@ return [
     'close'          => 'Close',
     'search'         => 'Search',
     'search-results' => 'Search results for {0}',
+    'not-found'      => [
+        'title'  => 'This page doesn’t exist',
+        'stop'   => 'No page here (404)',
+        'help'   => 'Check the address for a typo, search the blog, or pick a page from the menu below.',
+        'search' => 'Search the blog',
+    ],
+    'bad-request'    => [
+        'title' => 'This address doesn’t work',
+        'stop'  => 'Can’t read this address (400)',
+        'help'  => 'It has characters this site doesn’t accept. Remove any unusual symbols, search the blog, or pick a page from the menu below.',
+    ],
 ];

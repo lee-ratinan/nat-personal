@@ -1678,8 +1678,10 @@ class Home extends BaseController
         if (!in_array($mode, ['tags', 'categories'])) {
             $mode = 'posts';
         }
-        $id   = $this->request->getGet('id') ?? 0;
-        $ms   = $this->request->getGet('ms') ?? '';
+        $id   = $this->request->getGet('id');
+        $id   = is_string($id) ? $id : 0; // ?id[]=… arrives as an array
+        $ms   = $this->request->getGet('ms');
+        $ms   = is_string($ms) ? mb_scrub($ms) : '';
         $q    = $this->request->getGet('q');
         $q    = is_string($q) ? trim(mb_scrub($q)) : '';
         if ('' !== $q) {

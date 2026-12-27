@@ -5,6 +5,7 @@ use CodeIgniter\Router\RouteCollection;
 /**
  * @var RouteCollection $routes
  */
+$routes->useSupportedLocalesOnly(true); // or {locale} matches any word, and /anything shows the home page instead of a 404
 $routes->get('sitemap.xml', 'Home::sitemap');
 $routes->get('whatsapp', 'Home::whatsapp');
 $routes->get('personal-life', 'Home::personal_life');

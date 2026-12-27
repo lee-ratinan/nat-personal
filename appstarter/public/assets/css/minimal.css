@@ -711,6 +711,38 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .post-password button:disabled { opacity: .5; }
 #post-title:focus { outline: 0; } /* focused by script after unlocking, not a control */
 
+/* ---------- Error pages: errors/html/error_404.php and production.php (500) ----------
+   The certification path again: a line from Home to the page asked for. 404: it runs out before an empty stop. 500: it is cut. */
+.error-page { padding: 3.5rem 0 5rem; }
+.error-page h1 { margin: 0 0 3rem; font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 300; letter-spacing: -.02em; line-height: 1.15; text-wrap: balance; }
+.error-page p { max-width: 36rem; }
+.error-line { display: flex; margin: 0 0 3rem; padding: 0; list-style: none; line-height: 1.4; }
+.error-line li { position: relative; padding-top: 2rem; overflow-wrap: anywhere; }
+.error-line li:first-child { flex: 1 0 45%; }
+.error-line li:last-child { flex: 0 1 auto; min-width: 9rem; }
+.error-line a { color: var(--ink); text-decoration-color: var(--line); }
+.error-line a:hover { color: var(--seal); text-decoration-color: currentColor; }
+.error-line small { display: block; margin-top: .15rem; color: var(--muted); }
+.error-line li::before { content: ""; position: absolute; top: 0; left: 0; width: 16px; height: 16px; border: 2px solid var(--seal); border-radius: 50%; }
+.error-line li:first-child::before { background: var(--seal); }
+.error-line li:first-child::after {
+    --to: right; --on: var(--seal); --off: var(--muted);
+    content: ""; position: absolute; top: 7px; left: 22px; right: 6px; height: 2px;
+}
+.is-lost li:last-child::before { border: 2px dashed var(--muted); }
+.is-lost li:first-child::after {
+    background: linear-gradient(to var(--to), var(--on) 55%, transparent 55%), repeating-linear-gradient(to var(--to), var(--off) 0 5px, transparent 5px 12px);
+    -webkit-mask: linear-gradient(to var(--to), #000 55%, transparent 55% 58%, #000 58%); mask: linear-gradient(to var(--to), #000 55%, transparent 55% 58%, #000 58%);
+}
+.is-down li:last-child::before { border-color: var(--flag); }
+.is-down li:first-child::after { background: linear-gradient(to var(--to), var(--on) 44%, transparent 44% 56%, var(--flag) 56%); }
+.error-retry { display: inline-block; margin-top: .5rem; padding: .5rem 1rem; border-radius: 4px; background: var(--ink); color: var(--paper); text-decoration: none; }
+.error-retry:hover { background: var(--seal); color: var(--paper); }
+@media (prefers-reduced-motion: no-preference) {
+    .error-line li:first-child::after { animation: error-line .9s ease-out; }
+    @keyframes error-line { from { clip-path: inset(0 100% 100% 0); } }
+}
+
 /*--------------------------------------------------------------
 # Responsive & motion
 --------------------------------------------------------------*/
@@ -727,6 +759,13 @@ html:has(.lightbox[open]) { overflow: hidden; }
     .site-links > ul > li + li { border-top: 1px solid var(--line); }
     .nav-menu ul { position: static; padding: 0 0 .75rem .75rem; border: 0; box-shadow: none; }
     .page-foot .footer-links { grid-auto-flow: row; }
+    .error-page { padding: 2rem 0 3rem; }
+    .error-page h1 { margin-bottom: 2rem; }
+    .error-line { flex-direction: column; }
+    .error-line li { padding: 0 0 0 2rem; }
+    .error-line li:first-child { flex: none; min-height: 8rem; }
+    .error-line li::before { top: 3px; }
+    .error-line li:first-child::after { --to: bottom; top: 25px; bottom: 3px; left: 7px; right: auto; width: 2px; height: auto; }
     .page-foot .group { display: grid; grid-template-columns: 7rem 1fr; border-top: 1px solid var(--line); }
     .page-foot .group li:first-child a { border-top-color: transparent; }
     section { padding: 2.25rem 0; }
