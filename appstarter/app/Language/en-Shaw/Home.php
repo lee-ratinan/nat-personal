@@ -7,7 +7,7 @@ return [
         'change-language' => '𐑗𐑱𐑯𐑡 𐑤𐑨𐑙𐑜𐑢𐑦𐑡',
         'menu'            => '𐑥𐑧𐑯𐑿',
         'groups'          => [
-            'work'     => '𐑢𐑻𐑒',
+            'work'     => '𐑢𐑻𐑒 𐑯 𐑧𐑡𐑩𐑒𐑱𐑖𐑩𐑯',
             'contact'  => '𐑒𐑪𐑯𐑑𐑨𐑒𐑑',
             'life'     => '𐑤𐑲𐑓',
             'language' => '𐑤𐑨𐑙𐑜𐑢𐑦𐑡',

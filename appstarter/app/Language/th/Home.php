@@ -7,7 +7,7 @@ return [
         'change-language' => 'เปลี่ยนภาษา',
         'menu'            => 'เมนู',
         'groups'          => [
-            'work'     => 'งาน',
+            'work'     => 'การงานกับการศึกษา',
             'contact'  => 'ติดต่อ',
             'life'     => 'ไลฟ์สไตล์',
             'language' => 'ภาษา',

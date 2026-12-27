@@ -7,7 +7,7 @@ return [
         'change-language' => '言語を変更',
         'menu'            => 'メニュー',
         'groups'          => [
-            'work'     => '仕事',
+            'work'     => '仕事と教育',
             'contact'  => '連絡先',
             'life'     => 'ライフ',
             'language' => '言語',

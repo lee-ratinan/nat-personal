@@ -7,7 +7,7 @@ return [
         'change-language' => '切換語言',
         'menu'            => '選單',
         'groups'          => [
-            'work'     => '工作',
+            'work'     => '工作與教育',
             'contact'  => '聯絡',
             'life'     => '生活',
             'language' => '語言',
