@@ -34,7 +34,7 @@ class Certifications extends BaseConfig
     ];
 
     /**
-     * No completed_date = future plan. Badges and the featured lists are shown in this order.
+     * No completed_date, or an empty one = not completed yet. Badges and the featured lists are shown in this order.
      * Optional: track_extra (shown below the main line), badge_image + badge_link, badge_tag ('advanced'),
      * on (pages that also feature it: 'card', 'portfolio', or 'home' for "Studying next", which hides it once it has a completed_date).
      */

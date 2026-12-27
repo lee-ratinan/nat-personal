@@ -188,6 +188,9 @@ function certification_rows(?string $page = null): array
         if (null !== $page && !in_array($page, $item['on'] ?? [])) {
             continue;
         }
+        if (empty($item['completed_date'])) {
+            unset($item['completed_date']); // not completed yet: the pages count and sort by whether there is a date
+        }
         $institution = $config->institutions[$item['institution']];
         $name        = lang('Certifications.institutions.' . $item['institution']);
         if (($institution['institution_native_name'] ?? '') === $name) {
