@@ -51,10 +51,12 @@ return [
             ]
         ],
         'map'         => [
-            'title'   => '我的旅遊地圖',
-            'heading' => '我去過的所有地方',
-            'country' => '我去過的國家',
-            'region'  => '我去過的州、省、縣市',
+            'title'        => '我的旅遊地圖',
+            'heading'      => '我去過的所有地方',
+            'country'      => '我去過的國家',
+            'region'       => '我去過的州、省、縣市',
+            'wish-country' => '我想去的國家',
+            'wish-city'    => '我想去的城市',
         ],
         'trivia'      => [
             'heading'       => '小事與冷知識',
@@ -154,6 +156,7 @@ return [
         // JAPAN
         'japan'            => '日本',
         'arimaonsen'       => '有馬溫泉',
+        'beppu'            => '別府',
         'fujisan'          => '富士山',
         'fujisawa'         => '藤澤',
         'hakodate'         => '函館',
@@ -165,6 +168,7 @@ return [
         'kyoto'            => '京都',
         'nagano'           => '長野',
         'nara'             => '奈良',
+        'okinawa'          => '沖繩',
         'osaka'            => '大阪',
         'sapporo'          => '札幌',
         'tokyo'            => '東京',
@@ -187,8 +191,14 @@ return [
         'cincinnati'       => '辛辛那提',
         'covington'        => '科溫頓',
         'newport'          => '紐波特',
+        'honolulu'         => '檀香山',
+        'las-vegas'        => '拉斯維加斯',
+        'los-angeles'      => '洛杉磯',
+        'miami'            => '邁阿密',
         'new-york-city'    => '紐約市',
+        'san-francisco'    => '舊金山',
         'seattle'          => '西雅圖',
+        'washington-dc'    => '華盛頓特區',
         // Canada
         'toronto'          => '多倫多',
         // SG
@@ -211,6 +221,7 @@ return [
         'auckland'         => '奧克蘭',
         // SK
         'south-korea'      => '韓國',
+        'busan'            => '釜山',
         'seoul'            => '首爾',
         // Other
         'high-sea'         => '公海',
@@ -223,12 +234,21 @@ return [
     ],
     'country'   => [
         'AU' => '澳洲',
+        'CA' => '加拿大',
+        'ES' => '西班牙',
+        'FR' => '法國',
+        'GB' => '英國',
         'ID' => '印尼',
+        'IT' => '義大利',
         'JP' => '日本',
+        'KR' => '韓國',
         'MY' => '馬來西亞',
+        'NO' => '挪威',
+        'NZ' => '紐西蘭',
         'PH' => '菲律賓',
         'SG' => '新加坡',
         'TH' => '泰國',
+        'TR' => '土耳其',
         'TW' => '台灣',
         'US' => '美國',
         'VN' => '越南',

@@ -51,10 +51,12 @@ return [
             ]
         ],
         'map'         => [
-            'title'   => 'My Travel Map',
-            'heading' => 'Everywhere I’ve Been',
-            'country' => 'Countries I’ve been to',
-            'region'  => 'States, provinces, and prefectures I’ve visited',
+            'title'        => 'My Travel Map',
+            'heading'      => 'Everywhere I’ve Been',
+            'country'      => 'Countries I’ve been to',
+            'region'       => 'States, provinces, and prefectures I’ve visited',
+            'wish-country' => 'Countries I want to visit',
+            'wish-city'    => 'Cities I want to visit',
         ],
         'trivia'      => [
             'heading'       => 'Little Things &amp; Trivia',
@@ -155,6 +157,7 @@ return [
         // JAPAN
         'japan'            => 'Japan',
         'arimaonsen'       => 'Arimaonsen',
+        'beppu'            => 'Beppu',
         'fujisan'          => 'Fujisan',
         'fujisawa'         => 'Fujisawa',
         'hakodate'         => 'Hakodate',
@@ -166,6 +169,7 @@ return [
         'kyoto'            => 'Kyoto',
         'nagano'           => 'Nagano',
         'nara'             => 'Nara',
+        'okinawa'          => 'Okinawa',
         'osaka'            => 'Osaka',
         'sapporo'          => 'Sapporo',
         'tokyo'            => 'Tokyo',
@@ -188,8 +192,14 @@ return [
         'cincinnati'       => 'Cincinnati, OH',
         'covington'        => 'Covington, KY',
         'newport'          => 'Newport, KY',
+        'honolulu'         => 'Honolulu, HI',
+        'las-vegas'        => 'Las Vegas, NV',
+        'los-angeles'      => 'Los Angeles, CA',
+        'miami'            => 'Miami, FL',
         'new-york-city'    => 'New York City, NY',
+        'san-francisco'    => 'San Francisco, CA',
         'seattle'          => 'Seattle, WA',
+        'washington-dc'    => 'Washington, DC',
         // Canada
         'toronto'          => 'Toronto, ON',
         // SG
@@ -212,6 +222,7 @@ return [
         'auckland'         => 'Auckland',
         // SK
         'south-korea'      => 'South Korea',
+        'busan'            => 'Busan',
         'seoul'            => 'Seoul',
         // Other
         'high-sea'         => 'High Sea',
@@ -224,12 +235,21 @@ return [
     ],
     'country'   => [
         'AU' => 'Australia',
+        'CA' => 'Canada',
+        'ES' => 'Spain',
+        'FR' => 'France',
+        'GB' => 'United Kingdom',
         'ID' => 'Indonesia',
+        'IT' => 'Italy',
         'JP' => 'Japan',
+        'KR' => 'South Korea',
         'MY' => 'Malaysia',
+        'NO' => 'Norway',
+        'NZ' => 'New Zealand',
         'PH' => 'Philippines',
         'SG' => 'Singapore',
         'TH' => 'Thailand',
+        'TR' => 'Türkiye',
         'TW' => 'Taiwan',
         'US' => 'United States',
         'VN' => 'Vietnam',

@@ -1541,6 +1541,13 @@ class Home extends BaseController
                 'longitude' => (float) $value['location_longitude']
             ];
         }
+        // Wishlist cities on the travel map
+        $places     = config('Places');
+        $wishCities = array_map(fn($city) => [
+            'title'     => lang('PersonalLife.locations.' . $city),
+            'latitude'  => $places->coordinates[$city][0],
+            'longitude' => $places->coordinates[$city][1],
+        ], $places->wishCities);
         // Data
         $data      = [
             'slug'                    => 'personal-life',
@@ -1552,6 +1559,8 @@ class Home extends BaseController
             'country_count'           => count($country_cnt),
             'country_breakdown'       => $country_cnt,
             'visited_regions'         => $visited_regions,
+            'wish_countries'          => $places->wishCountries,
+            'wish_cities'             => $wishCities,
             'journey_distance'        => [
                 'km'   => $distance,
                 'mile' => round($distance / 1.609344)

@@ -1,9 +1,14 @@
-<?php // The visited-places map on the personal life page ?>
+<?php
+// The map of visited and wishlist places on the personal life page; the wishlist is in Config/Places.php
+$map_countries = array_unique(array_merge(array_keys($visited_regions), $wish_countries));
+?>
 <?php include "_globe.php"; ?>
 <script>
     (() => {
         const visited = <?= json_encode((object) $visited_regions) ?>; // {JP: ['JP-13', ...], SG: []}
-        const names = <?= json_encode(array_combine(array_keys($visited_regions), array_map(fn($code) => lang('PersonalLife.country.' . $code), array_keys($visited_regions))) ?: new stdClass(), JSON_UNESCAPED_UNICODE) ?>;
+        const names = <?= json_encode((object) array_combine($map_countries, array_map(fn($code) => lang('PersonalLife.country.' . $code), $map_countries)), JSON_UNESCAPED_UNICODE) ?>;
+        const wishCountries = <?= json_encode($wish_countries) ?>; // ['CA', ...]
+        const wishCities = <?= json_encode($wish_cities, JSON_UNESCAPED_UNICODE) ?>; // [{title, latitude, longitude}, ...]
         const airports = <?= json_encode($mapListAirports, JSON_UNESCAPED_UNICODE) ?>; // [{id, title, latitude, longitude}, ...]
         const routes = <?= json_encode($airRoutes) ?>; // [[airport id, airport id], ...]
         const cityStates = ['SG', 'HK', 'MO', 'MC', 'VA']; // one visit covers the whole place, so they get the region color
@@ -25,11 +30,12 @@
                     const id = polygon.dataItem.get('id');
                     const country = id.split('-')[0];
                     const isVisited = country in visited;
+                    const isWished = !isVisited && wishCountries.includes(country);
                     polygon.setAll({
-                        fill: isVisited ? visitedColour(id) : css('--line'),
-                        interactive: isVisited,
+                        fill: isVisited ? visitedColour(id) : css(isWished ? '--wish' : '--line'),
+                        interactive: isVisited || isWished,
                         cursorOverStyle: isVisited ? 'pointer' : 'default',
-                        tooltipText: !isVisited ? '' : id === country ? names[id] : `{name}, ${names[country]}`,
+                        tooltipText: !isVisited && !isWished ? '' : id === country ? names[id] : `{name}, ${names[country]}`,
                     });
                 });
             }
@@ -45,7 +51,7 @@
             }
             const worldSeries = addSeries(world, {exclude: ['AQ']});
 
-            // Regions replace the plain shape of their country; if a file is missing the country just stays red
+            // Regions replace the plain shape of their country; if a file is missing the country just stays light green
             // Zoomed out, region borders would swallow the small regions, so they take the region's own colour
             const regionSeries = {};
             function adjustDetail() {
@@ -108,6 +114,13 @@
                 return {pointIds, settings: {altitude: Math.min(1e6, angle * 6371000 * .15)}}; // meters
             }));
 
+            // Wishlist cities, on top so that an airport doesn't hide them
+            const wishDots = chart.series.push(am5map.MapPointSeries.new(root, {latitudeField: 'latitude', longitudeField: 'longitude'}));
+            wishDots.bullets.push(() => am5.Bullet.new(root, {
+                sprite: am5.Circle.new(root, {radius: 4, fill: css('--wish-city'), stroke: white, tooltipText: '{title}'}),
+            }));
+            wishDots.data.setAll(wishCities);
+
             function show(code) {
                 regionList.textContent = [...new Set(regionNames[code] ?? [])].sort().join(', ');
                 const shape = world.features.find((feature) => feature.id === code)?.geometry;
@@ -131,6 +144,7 @@
                 adjustDetail();
                 arcs.mapLines.each((line) => line.set('stroke', css('--route')));
                 airportDots.bulletsContainer.children.each((dot) => dot.set('fill', css('--route')));
+                wishDots.bulletsContainer.children.each((dot) => dot.set('fill', css('--wish-city')));
                 dots.bulletsContainer.children.each((dot) => dot.set('fill', visitedColour(dot.dataItem.dataContext.code)));
             });
             const chosen = section.querySelector('[aria-pressed="true"]').dataset.country; // picked while loading

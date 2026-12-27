@@ -51,10 +51,12 @@ return [
             ]
         ],
         'map'         => [
-            'title'   => '𐑥𐑲 𐑑𐑮𐑨𐑝𐑩𐑤 𐑥𐑨𐑐',
-            'heading' => '𐑧𐑝𐑮𐑦𐑢𐑺 𐑲𐑝 𐑚𐑰𐑯',
-            'country' => '𐑒𐑳𐑯𐑑𐑮𐑦𐑟 𐑲𐑝 𐑚𐑰𐑯 𐑑',
-            'region'  => '𐑕𐑑𐑱𐑑𐑕 𐑯 𐑐𐑮𐑪𐑝𐑦𐑯𐑕𐑩𐑟 𐑲𐑝 𐑝𐑦𐑟𐑦𐑑𐑩𐑛',
+            'title'        => '𐑥𐑲 𐑑𐑮𐑨𐑝𐑩𐑤 𐑥𐑨𐑐',
+            'heading'      => '𐑧𐑝𐑮𐑦𐑢𐑺 𐑲𐑝 𐑚𐑰𐑯',
+            'country'      => '𐑒𐑳𐑯𐑑𐑮𐑦𐑟 𐑲𐑝 𐑚𐑰𐑯 𐑑',
+            'region'       => '𐑕𐑑𐑱𐑑𐑕 𐑯 𐑐𐑮𐑪𐑝𐑦𐑯𐑕𐑩𐑟 𐑲𐑝 𐑝𐑦𐑟𐑦𐑑𐑩𐑛',
+            'wish-country' => '𐑒𐑳𐑯𐑑𐑮𐑦𐑟 𐑲 𐑢𐑪𐑯𐑑 𐑑 𐑝𐑦𐑟𐑦𐑑',
+            'wish-city'    => '𐑕𐑦𐑑𐑦𐑟 𐑲 𐑢𐑪𐑯𐑑 𐑑 𐑝𐑦𐑟𐑦𐑑',
         ],
         'trivia'      => [
             'heading'       => '𐑤𐑦𐑑𐑩𐑤 𐑔𐑦𐑙𐑟 𐑯 𐑑𐑮𐑦𐑝𐑾',
@@ -149,6 +151,7 @@ return [
         // JAPAN
         'japan'            => 'Japan',
         'arimaonsen'       => 'Arimaonsen',
+        'beppu'            => 'Beppu',
         'fujisan'          => 'Fujisan',
         'fujisawa'         => 'Fujisawa',
         'hakodate'         => 'Hakodate',
@@ -160,6 +163,7 @@ return [
         'kyoto'            => 'Kyoto',
         'nagano'           => 'Nagano',
         'nara'             => 'Nara',
+        'okinawa'          => 'Okinawa',
         'osaka'            => 'Osaka',
         'sapporo'          => 'Sapporo',
         'tokyo'            => 'Tokyo',
@@ -182,8 +186,14 @@ return [
         'cincinnati'       => 'Cincinnati, OH',
         'covington'        => 'Covington, KY',
         'newport'          => 'Newport, KY',
+        'honolulu'         => 'Honolulu, HI',
+        'las-vegas'        => 'Las Vegas, NV',
+        'los-angeles'      => 'Los Angeles, CA',
+        'miami'            => 'Miami, FL',
         'new-york-city'    => 'New York City, NY',
+        'san-francisco'    => 'San Francisco, CA',
         'seattle'          => 'Seattle, WA',
+        'washington-dc'    => 'Washington, DC',
         // Canada
         'toronto'          => 'Toronto, ON',
         // SG
@@ -206,6 +216,7 @@ return [
         'auckland'         => 'Auckland',
         // SK
         'south-korea'      => 'South Korea',
+        'busan'            => 'Busan',
         'seoul'            => 'Seoul',
         // Other
         'high-sea'         => 'High Sea',
@@ -218,12 +229,21 @@ return [
     ],
     'country'   => [
         'AU' => '𐑪𐑕𐑑𐑮𐑱𐑤𐑾',
+        'CA' => '𐑒𐑨𐑯𐑩𐑛𐑩',
+        'ES' => '𐑕𐑐𐑱𐑯',
+        'FR' => '𐑓𐑮𐑭𐑯𐑕',
+        'GB' => '𐑿𐑯𐑲𐑑𐑩𐑛 𐑒𐑦𐑙𐑛𐑩𐑥',
         'ID' => '𐑦𐑯𐑛𐑩𐑯𐑰𐑠𐑩',
+        'IT' => '𐑦𐑑𐑩𐑤𐑦',
         'JP' => '𐑡𐑩𐑐𐑨𐑯',
+        'KR' => '𐑕𐑬𐑔 𐑒𐑩𐑮𐑰𐑩',
         'MY' => '𐑥𐑩𐑤𐑱𐑠𐑩',
+        'NO' => '𐑯𐑹𐑢𐑱',
+        'NZ' => '𐑯𐑿 𐑟𐑰𐑤𐑩𐑯𐑛',
         'PH' => '𐑓𐑦𐑤𐑦𐑐𐑰𐑯𐑟',
         'SG' => '𐑕𐑦𐑙𐑩𐑐𐑹',
         'TH' => '𐑑𐑲𐑤𐑨𐑯𐑛',
+        'TR' => '𐑑𐑻𐑒𐑦𐑘𐑱',
         'TW' => '𐑑𐑲𐑢𐑭𐑯',
         'US' => '𐑿𐑯𐑲𐑑𐑩𐑛 𐑕𐑑𐑱𐑑𐑕',
         'VN' => '𐑝𐑦𐑧𐑑𐑯𐑭𐑥',

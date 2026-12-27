@@ -5,7 +5,7 @@ namespace Config;
 use CodeIgniter\Config\BaseConfig;
 
 /**
- * Where the places are, for the globe on the bucket list page.
+ * Where the places are, for the globes on the bucket list and personal life pages.
  * The keys are the ones under 'locations' in Language/{locale}/PersonalLife.php; add a new place to both.
  */
 class Places extends BaseConfig
@@ -51,6 +51,7 @@ class Places extends BaseConfig
         // JAPAN
         'japan'            => null,
         'arimaonsen'       => [34.7975, 135.2477],
+        'beppu'            => [33.2846, 131.4914],
         'fujisan'          => [35.3606, 138.7274],
         'fujisawa'         => [35.3388, 139.4900],
         'hakodate'         => [41.7687, 140.7288],
@@ -62,6 +63,7 @@ class Places extends BaseConfig
         'kyoto'            => [35.0116, 135.7681],
         'nagano'           => [36.6486, 138.1948],
         'nara'             => [34.6851, 135.8048],
+        'okinawa'          => [26.2124, 127.6809],
         'osaka'            => [34.6937, 135.5023],
         'sapporo'          => [43.0618, 141.3545],
         'tokyo'            => [35.6762, 139.6503],
@@ -84,8 +86,14 @@ class Places extends BaseConfig
         'cincinnati'       => [39.1031, -84.5120],
         'covington'        => [39.0837, -84.5086],
         'newport'          => [39.0914, -84.4958],
+        'honolulu'         => [21.3069, -157.8583],
+        'las-vegas'        => [36.1716, -115.1391],
+        'los-angeles'      => [34.0522, -118.2437],
+        'miami'            => [25.7617, -80.1918],
         'new-york-city'    => [40.7128, -74.0060],
+        'san-francisco'    => [37.7749, -122.4194],
         'seattle'          => [47.6062, -122.3321],
+        'washington-dc'    => [38.9072, -77.0369],
         // Canada
         'toronto'          => [43.6532, -79.3832],
         // SG
@@ -108,14 +116,26 @@ class Places extends BaseConfig
         'auckland'         => [-36.8509, 174.7645],
         // SK
         'south-korea'      => null,
+        'busan'            => [35.1796, 129.0756],
         'seoul'            => [37.5665, 126.9780],
         // Other
         'high-sea'         => null,
         'unknown'          => null,
     ];
 
+    /** The wishlist on the travel map: codes under 'country' in the language files. Once visited, a country turns green by itself */
+    public array $wishCountries = ['CA', 'KR', 'NZ', 'FR', 'GB', 'IT', 'ES', 'TR', 'NO'];
+
+    /** The wishlist on the travel map: keys of $coordinates */
+    public array $wishCities = [
+        'toronto', 'seoul', 'busan',
+        'seattle', 'los-angeles', 'san-francisco', 'las-vegas', 'miami', 'washington-dc', 'honolulu',
+        'hakodate', 'sapporo', 'nagano', 'beppu', 'okinawa',
+        'london', 'paris', 'rome', 'vatican-city', 'venice', 'florence', 'madrid', 'barcelona', 'istanbul',
+    ];
+
     /**
-     * What is on the globe: category => icon => activity codes in trip_bucket_list.
+     * What is on the bucket list globe: category => icon => activity codes in trip_bucket_list.
      * The categories here are only for the globe, and may differ from the item's own (the trains are in "others").
      * The icons are in Views/_bucket_map.php. Something not done yet appears once it has a log record.
      */

@@ -51,10 +51,12 @@ return [
             ]
         ],
         'map'         => [
-            'title'   => '旅の地図',
-            'heading' => 'これまでに訪れた場所',
-            'country' => '行ったことのある国',
-            'region'  => '行ったことのある州・都道府県',
+            'title'        => '旅の地図',
+            'heading'      => 'これまでに訪れた場所',
+            'country'      => '行ったことのある国',
+            'region'       => '行ったことのある州・都道府県',
+            'wish-country' => '行ってみたい国',
+            'wish-city'    => '行ってみたい都市',
         ],
         'trivia'      => [
             'heading'       => 'ちょっとしたこと＆トリビア',
@@ -154,6 +156,7 @@ return [
         // JAPAN
         'japan'            => '日本',
         'arimaonsen'       => '有馬温泉',
+        'beppu'            => '別府',
         'fujisan'          => '富士山',
         'fujisawa'         => '藤沢',
         'hakodate'         => '函館',
@@ -165,6 +168,7 @@ return [
         'kyoto'            => '京都',
         'nagano'           => '長野',
         'nara'             => '奈良',
+        'okinawa'          => '沖縄',
         'osaka'            => '大阪',
         'sapporo'          => '札幌',
         'tokyo'            => '東京',
@@ -187,8 +191,14 @@ return [
         'cincinnati'       => 'シンシナティ',
         'covington'        => 'コビントン',
         'newport'          => 'ニューポート',
+        'honolulu'         => 'ホノルル',
+        'las-vegas'        => 'ラスベガス',
+        'los-angeles'      => 'ロサンゼルス',
+        'miami'            => 'マイアミ',
         'new-york-city'    => 'ニューヨーク市',
+        'san-francisco'    => 'サンフランシスコ',
         'seattle'          => 'シアトル',
+        'washington-dc'    => 'ワシントンD.C.',
         // Canada
         'toronto'          => 'トロント',
         // SG
@@ -211,6 +221,7 @@ return [
         'auckland'         => 'オークランド',
         // SK
         'south-korea'      => '韓国',
+        'busan'            => '釜山',
         'seoul'            => 'ソウル',
         // Other
         'high-sea'         => '公海',
@@ -223,12 +234,21 @@ return [
     ],
     'country'   => [
         'AU' => 'オーストラリア',
+        'CA' => 'カナダ',
+        'ES' => 'スペイン',
+        'FR' => 'フランス',
+        'GB' => 'イギリス',
         'ID' => 'インドネシア',
+        'IT' => 'イタリア',
         'JP' => '日本',
+        'KR' => '韓国',
         'MY' => 'マレーシア',
+        'NO' => 'ノルウェー',
+        'NZ' => 'ニュージーランド',
         'PH' => 'フィリピン',
         'SG' => 'シンガポール',
         'TH' => 'タイ',
+        'TR' => 'トルコ',
         'TW' => '台湾',
         'US' => 'アメリカ',
         'VN' => 'ベトナム',
