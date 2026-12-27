@@ -80,7 +80,7 @@ $title_lang = ['TW' => 'zh-TW', 'JP' => 'ja', 'TH' => 'th'];
                 <?php foreach ($tally as $box => $number) : ?>
                     <?php if ('box-2' == $box && 'en' == $locale) : ?>
                         <div>
-                            <dt>Miles<br/><small>(<?= number_format($number) ?> kilometers)</small></dt>
+                            <dt>Miles<br/><small>(<span class="purecounter" data-purecounter-end="<?= round($number) ?>"><?= number_format($number) ?></span> kilometers)</small></dt>
                             <dd class="purecounter" data-purecounter-end="<?= round($journey_distance['mile']) ?>"><?= number_format($journey_distance['mile']) ?></dd>
                         </div>
                     <?php else: ?>
