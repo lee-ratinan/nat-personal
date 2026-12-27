@@ -20,7 +20,7 @@
     <link rel="alternate" hreflang="ja" href="<?= base_url('ja/certifications') ?>"/>
     <link rel="alternate" hreflang="zh-TW" href="<?= base_url('zh-TW/certifications') ?>"/>
     <link rel="alternate" hreflang="en-Shaw" href="<?= base_url('en-Shaw/certifications') ?>"/>
-    <link rel="alternate" hreflang="x-default" href="<?= base_url('business-card') ?>"/>
+    <link rel="alternate" hreflang="x-default" href="<?= base_url('certifications') ?>"/>
     <link rel="canonical" href="<?= current_url() ?>">
     <link href="https://cdn.datatables.net/v/dt/dt-3.0.0/datatables.min.css" rel="stylesheet">
     <script src="https://cdn.datatables.net/v/dt/dt-3.0.0/datatables.min.js"></script>

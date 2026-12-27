@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\BlogPosts;
 use App\Models\JourneyMasterModel;
 use App\Models\JourneyPortModel;
 use App\Models\JourneyTransportModel;
@@ -12,6 +13,7 @@ use App\Models\TripMasterModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\Database\Exceptions\DatabaseException;
 use CodeIgniter\HTTP\RedirectResponse;
+use CodeIgniter\HTTP\ResponseInterface;
 
 class Home extends BaseController
 {
@@ -1702,13 +1704,66 @@ class Home extends BaseController
      */
     public function blog_post(int $id, string $slug): string
     {
+        $post = (new BlogPosts())->find($id);
+        if (false === $post) {
+            throw PageNotFoundException::forPageNotFound();
+        }
         $data = [
             'slug'      => 'blog-post',
+            'post'      => $post, // null when WordPress is down: the browser still tries to load it
             'post_id'   => $id,
-            'post_slug' => '/' . $id . '/' . $slug,
+            'post_slug' => '/' . $id . '/' . ($post['slug'] ?? $slug),
             'locale'    => $this->request->getLocale()
         ];
         return view('blog-post', $data);
+    }
+
+    /**
+     * Sitemap: the pages in every language, then the games and the blog posts, which have one address each
+     * @return ResponseInterface
+     */
+    public function sitemap(): ResponseInterface
+    {
+        // Only pages with menu links
+        $pages   = ['', 'portfolio', 'certifications', 'writing', 'business-card', 'calendar', 'personal-life', 'bucket-list', 'blog'];
+        $locales = config('App')->supportedLocales;
+        $xml     = new \XMLWriter();
+        $xml->openMemory();
+        $xml->setIndent(true);
+        $xml->startDocument('1.0', 'UTF-8');
+        $xml->startElement('urlset');
+        $xml->writeAttribute('xmlns', 'http://www.sitemaps.org/schemas/sitemap/0.9');
+        $xml->writeAttribute('xmlns:xhtml', 'http://www.w3.org/1999/xhtml');
+        foreach ($pages as $page) {
+            $alternates = [];
+            foreach ($locales as $locale) {
+                $alternates[$locale] = base_url(rtrim($locale . '/' . $page, '/'));
+            }
+            $xml->startElement('url');
+            $xml->writeElement('loc', $alternates['en']);
+            foreach ($alternates + ['x-default' => base_url($page)] as $language => $href) {
+                $xml->startElement('xhtml:link');
+                $xml->writeAttribute('rel', 'alternate');
+                $xml->writeAttribute('hreflang', $language);
+                $xml->writeAttribute('href', $href);
+                $xml->endElement();
+            }
+            $xml->endElement();
+        }
+        foreach (['game', 'game/scrum', 'game/nihongo', 'game/shavian'] as $page) {
+            $xml->startElement('url');
+            $xml->writeElement('loc', base_url($page));
+            $xml->endElement();
+        }
+        foreach ((new BlogPosts())->all() as $post) {
+            $xml->startElement('url');
+            $xml->writeElement('loc', base_url('en/blog-post/' . $post['id'] . '/' . $post['slug'])); // same as the canonical in blog-post.php
+            $xml->writeElement('lastmod', $post['modified']);
+            $xml->endElement();
+        }
+        $xml->endElement();
+        $xml->endDocument();
+        return $this->response->setContentType('application/xml')->setBody($xml->outputMemory());
     }
 
     /**

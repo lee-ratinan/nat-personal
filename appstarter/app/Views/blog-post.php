@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title><?= lang('Home.system.pages.blog') ?> - <?= lang('Home.system.website-name') ?></title>
-    <meta name="description" content="Ratinan Lee's <?= lang('Home.system.pages.blog') ?>">
+    <title><?= esc($post['title'] ?? lang('Home.system.pages.blog')) ?> - <?= lang('Home.system.website-name') ?></title>
+    <meta name="description" content="<?= esc(($post['description'] ?? '') ?: "Ratinan Lee's " . lang('Home.system.pages.blog')) ?>">
     <meta name="keywords" content="<?= lang('Home.system.pages.blog') ?>">
     <meta name="author" content="<?= lang('Home.system.seo.author') ?>">
     <!-- Favicons -->
@@ -14,14 +14,8 @@
     <!-- Vendor CSS Files -->
     <link href="<?= base_url('assets/vendor/bootstrap/css/bootstrap.min.css') ?>" rel="stylesheet">
     <link href="<?= base_url('assets/vendor/fontawesome-free-7.1.0-web/css/all.min.css') ?>" rel="stylesheet">
-    <!-- hreflang -->
-    <link rel="alternate" hreflang="en" href="<?= base_url('en/blog-post' . @$post_slug) ?>"/>
-    <link rel="alternate" hreflang="th" href="<?= base_url('th/blog-post' . @$post_slug) ?>"/>
-    <link rel="alternate" hreflang="ja" href="<?= base_url('ja/blog-post' . @$post_slug) ?>"/>
-    <link rel="alternate" hreflang="zh-TW" href="<?= base_url('zh-TW/blog-post' . @$post_slug) ?>"/>
-    <link rel="alternate" hreflang="en-Shaw" href="<?= base_url('en-Shaw/blog-post' . @$post_slug) ?>"/>
-    <link rel="alternate" hreflang="x-default" href="<?= base_url('blog-post' . @$post_slug) ?>"/>
-    <link rel="canonical" href="<?= current_url() ?>">
+    <!-- Posts are not translated, so every language version points to one address -->
+    <link rel="canonical" href="<?= esc(base_url('en/blog-post' . $post_slug)) ?>">
     <link href="<?= base_url('assets/css/minimal.min.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/minimal.min.css') ?>" rel="stylesheet">
     <script>
         function applySystemTheme(e) {
@@ -40,7 +34,7 @@
     <main class="post-full">
         <header class="page-head">
             <p><a href="<?= base_url($locale . '/blog') ?>"><?= lang('Home.system.pages.blog') ?></a></p>
-            <h1 id="post-title" tabindex="-1"></h1>
+            <h1 id="post-title" tabindex="-1"><?= esc($post['title'] ?? '') ?></h1>
         </header>
         <div id="wordpress-post">
             <div class="text-center m-5"><span class="spinner-border"></span></div>

@@ -33,11 +33,11 @@
     <!-- Main CSS File -->
     <link href="<?= base_url('assets/css/main.min.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/main.min.css') ?>" rel="stylesheet">
     <!-- hreflang -->
-    <link rel="alternate" hreflang="en" href="<?= base_url('en/trip') ?>"/>
-    <link rel="alternate" hreflang="th" href="<?= base_url('th/trip') ?>"/>
-    <link rel="alternate" hreflang="ja" href="<?= base_url('ja/trip') ?>"/>
-    <link rel="alternate" hreflang="zh-TW" href="<?= base_url('zh-TW/trip') ?>"/>
-    <link rel="alternate" hreflang="x-default" href="<?= base_url('trip') ?>"/>
+    <link rel="alternate" hreflang="en" href="<?= base_url('en/' . $slug) ?>"/>
+    <link rel="alternate" hreflang="th" href="<?= base_url('th/' . $slug) ?>"/>
+    <link rel="alternate" hreflang="ja" href="<?= base_url('ja/' . $slug) ?>"/>
+    <link rel="alternate" hreflang="zh-TW" href="<?= base_url('zh-TW/' . $slug) ?>"/>
+    <link rel="alternate" hreflang="x-default" href="<?= base_url($slug) ?>"/>
     <link rel="canonical" href="<?= current_url() ?>">
     <!-- =======================================================
     * Template Name: Craftivo
