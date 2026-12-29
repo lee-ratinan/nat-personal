@@ -173,6 +173,16 @@ class Certifications extends BaseConfig
             'badge_link'         => 'https://www.credly.com/badges/1ceac238-28ac-40d4-a92e-d4a52c4bd1e7',
             'on'                 => ['portfolio'],
         ],
+        'google-people-management' => [
+            'certification_type' => 'professional',
+            'track'              => 'google',
+            'institution'        => 'google',
+            'completed_date'     => '2026-12-29',
+            'certification_link' => 'https://drive.google.com/file/d/12yq9lgSBueVpnLLOXqTxQqEL_H4pGT2a/view?usp=sharing',
+            'badge_image'        => 'google_ppm.webp',
+            'badge_link'         => 'https://www.credly.com/badges/81c49678-7aa3-4a69-bd9a-7e6fa096ca00',
+            'on'                 => ['card', 'portfolio'],
+        ],
         'google-ai-fundamentals'   => [
             'certification_type' => 'professional',
             'track'              => 'google-ai',
@@ -256,7 +266,6 @@ class Certifications extends BaseConfig
         'google-ai-certificate'    => [
             'certification_type' => 'professional',
             'track'              => 'google-ai',
-            'track_extra'        => true,
             'institution'        => 'google',
             'completed_date'     => '2026-12-23',
             'certification_link' => 'https://drive.google.com/file/d/1jvTijNCbuFdnS24PcbKyytRnFGwF-UrN/view?usp=sharing',
@@ -269,12 +278,6 @@ class Certifications extends BaseConfig
             'certification_link' => 'https://drive.google.com/file/d/19PBwg7geolO0SFSmcrna4Y8MXs8fVbdt/view?usp=sharing',
             'track_extra'        => true,
             'on'                 => ['portfolio'],
-        ],
-        'google-people-management' => [
-            'certification_type' => 'professional',
-            'track'              => 'google',
-            'institution'        => 'google',
-            'on'                 => ['home'],
         ],
         'psm-iii'                  => [
             'certification_type' => 'professional',
