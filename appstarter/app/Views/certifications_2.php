@@ -94,6 +94,9 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
             <?php $done = !empty($row['completed_date']); ?>
             <li class="step <?= $done ? 'done' : 'goal' ?>">
                 <span class="step-title">
+                    <?php if (isset($row['trophy']) && $row['trophy']) : ?>
+                        <i class="fa-solid fa-trophy"></i><br/>
+                    <?php endif; ?>
                     <?php if (!empty($row['certification_link'])) : ?>
                         <a href="<?= $row['certification_link'] ?>" target="_blank" rel="noopener"><?= $short_title($row) ?></a>
                     <?php else : ?>

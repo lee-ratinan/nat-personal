@@ -345,6 +345,7 @@ class Certifications extends BaseConfig
             'track'                => 'university',
             'institution'          => 'tu',
             'completed_date'       => '2012-03-31',
+            'trophy'               => true,
             'result_value'         => 'CGPA: 3.59/4.00',
             'certification_link'   => 'https://drive.google.com/file/d/1roWRsOGKt-LQhI26jbHAhe037hIqBP0X/view?usp=sharing',
             'academic_result_link' => 'https://drive.google.com/file/d/1dvTLm62H5Wd4SAIbUFIxdLfmUiEMRfLq/view?usp=sharing',
