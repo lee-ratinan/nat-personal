@@ -171,6 +171,10 @@ html { scroll-padding-top: 5rem; } /* jumps stop below the bar */
 
 /* ---------- Badge wall: _professional_certifications.php ---------- */
 div.badge-wall { padding: 3rem 0; border-top: 1px solid var(--line); }
+.badge-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1.25rem; margin-bottom: 1.5rem; }
+.badge-head h2 { margin: 0; }
+.badge-head a { font-size: .9375rem; }
+.badge-head i { margin-left: .4rem; font-size: .75em; }
 /* padding keeps the hover lift and focus ring from being clipped */
 .cert-badges { --fade-l: 0px; --fade-r: 0px; list-style: none; margin: 0 -.25rem; padding: .375rem .25rem; display: flex; gap: 1.5rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding: 0 1.75rem; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent); }
 .cert-badges::-webkit-scrollbar { display: none; }

@@ -92,6 +92,7 @@ return [
     ],
     'all-records' => '所有紀錄',
     'badges'      => '數位徽章',
+    'credly-profile' => '查看 Credly 個人檔案',
     // keys match Config/Certifications.php
     'titles' => [
         'primary'     => '國小',

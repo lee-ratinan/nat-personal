@@ -92,6 +92,7 @@ return [
     ],
     'all-records' => 'すべての記録',
     'badges'      => 'デジタルバッジ',
+    'credly-profile' => 'Credlyのプロフィールを見る',
     // keys match Config/Certifications.php
     'titles' => [
         'primary'     => '小学校',

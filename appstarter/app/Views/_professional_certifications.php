@@ -1,10 +1,14 @@
 <?php
 $new_since = strtotime('-90 days midnight');
+$badges    = array_filter(certification_rows(), fn($cert) => !empty($cert['badge_image']));
 ?>
+<div class="badge-head">
+    <h2 id="badges-title"><?= lang('Certifications.badges') ?> <span class="wish-count"><?= count($badges) ?></span></h2>
+    <a href="https://www.credly.com/users/ratinanlee" target="_blank" rel="noopener"><?= lang('Certifications.credly-profile') ?><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+</div>
 <div class="cert-slider">
-<ul class="cert-badges" aria-label="<?= lang('Certifications.badges') ?>">
-    <?php foreach (certification_rows() as $cert) : ?>
-        <?php if (empty($cert['badge_image'])) continue; ?>
+<ul class="cert-badges" aria-labelledby="badges-title">
+    <?php foreach ($badges as $cert) : ?>
         <?php
         // "advanced" is set by hand; otherwise a badge earned in the last 90 days is "new"
         $tag = $cert['badge_tag'] ?? (strtotime($cert['completed_date']) >= $new_since ? 'new' : null);

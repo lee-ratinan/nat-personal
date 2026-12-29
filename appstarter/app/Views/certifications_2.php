@@ -242,7 +242,6 @@ $render_steps = function (array $rows, string $kind) use ($short_title, $locale)
         </section>
 
         <section class="badge-wall">
-            <h2><?= lang('Certifications.badges') ?> <sup><a href="https://www.credly.com/users/ratinanlee" target="_blank">credly.com</a></sup></h2>
             <?php include "_professional_certifications.php"; ?>
         </section>
     </main>

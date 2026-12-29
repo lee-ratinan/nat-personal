@@ -92,6 +92,7 @@ return [
     ],
     'all-records' => 'รายการทั้งหมด',
     'badges'      => 'เหรียญดิจิทัล',
+    'credly-profile' => 'ดูโปรไฟล์บน Credly',
     // keys match Config/Certifications.php
     'titles' => [
         'primary'     => 'ประถมศึกษา',

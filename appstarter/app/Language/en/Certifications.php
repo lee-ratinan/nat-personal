@@ -93,6 +93,7 @@ return [
     ],
     'all-records'       => 'All records',
     'badges'            => 'Digital Badges',
+    'credly-profile'    => 'View Credly profile',
     // keys match Config/Certifications.php
     'titles'            => [
         'psm-aie'                  => 'PSM AIE (Professional Scrum Master - AI Essentials)',

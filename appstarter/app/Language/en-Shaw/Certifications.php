@@ -93,6 +93,7 @@ return [
     ],
     'all-records'       => '𐑷𐑤 𐑮𐑧𐑒𐑼𐑛𐑟',
     'badges'            => '𐑛𐑦𐑡𐑦𐑑𐑩𐑤 𐑚𐑨𐑡𐑩𐑟',
+    'credly-profile'    => '𐑝𐑿 ·𐑒𐑮𐑧𐑛𐑤𐑦 𐑐𐑮𐑴𐑓𐑲𐑤',
     // keys match Config/Certifications.php
     'titles'            => [
         'psm-aie'                  => 'PSM AIE (𐑐𐑮𐑩𐑓𐑧𐑖𐑩𐑯𐑩𐑤 𐑕𐑒𐑮𐑳𐑥 𐑥𐑭𐑕𐑑𐑼 - AI 𐑦𐑕𐑧𐑯𐑖𐑩𐑤𐑟)',
