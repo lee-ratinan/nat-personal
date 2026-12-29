@@ -199,7 +199,7 @@ $title_lang = ['TW' => 'zh-TW', 'JP' => 'ja', 'TH' => 'th'];
                 <p><?= lang('PersonalLife.sections.beyond.paragraph-1') ?></p>
                 <p><?= lang('PersonalLife.sections.beyond.paragraph-2') ?></p>
             </div>
-            <div>
+            <div class="d-none">
                 <img class="life-cover" src="<?= base_url('assets/img/fiction/gravitas-nostra.webp') ?>" alt="<?= lang('PersonalLife.sections.beyond.cover') ?>" width="1190" height="1684" loading="lazy">
             </div>
         </section>
