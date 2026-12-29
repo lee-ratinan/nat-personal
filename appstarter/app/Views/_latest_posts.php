@@ -64,19 +64,25 @@
 
         function renderDate(dateString) {
             let locale = '<?= $locale ?>';
-            if ('th' === locale || 'zh-TW' === locale || 'ja' === locale) {
-                return new Date(dateString).toLocaleDateString(locale, {
-                    year: 'numeric', month: 'long', day: 'numeric',
-                });
-            } else if ('en-Shaw' === locale) {
-                let postDate = new Date(dateString);
-                let day = postDate.getDate(), month = postDate.getMonth(), year = postDate.getFullYear();
+            dateString += 'Z';
+            if ('en' === locale) {
+                return new Date(dateString).toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric',});
+            } else if ('th' === locale) {
+                return new Date(dateString).toLocaleDateString('th', {year: 'numeric', month: 'long', day: 'numeric',});
+            }
+            let postDate = new Date(dateString), day = postDate.getDate(), month = postDate.getMonth(), year = postDate.getFullYear();
+            if ('en-Shaw' === locale) {
                 let monthArray = ['𐑡𐑨𐑯𐑘𐑫𐑼𐑦', '𐑓𐑧𐑚𐑮𐑫𐑼𐑦', '𐑥𐑸𐑗', '𐑱𐑐𐑮𐑩𐑤', '𐑥𐑱', '𐑡𐑵𐑯', '𐑡𐑩𐑤𐑲', '𐑷𐑜𐑩𐑕𐑑', '𐑕𐑧𐑐𐑑𐑧𐑥𐑚𐑼', '𐑪𐑒𐑑𐑴𐑚𐑼', '𐑯𐑴𐑝𐑧𐑥𐑚𐑼', '𐑛𐑦𐑕𐑧𐑥𐑚𐑼'];
                 return `${monthArray[month]} ${day}, ${year}`;
+            } else if ('zh-TW' === locale || 'ja' === locale) {
+                month += 1;
+                if ('ja' === locale) {
+                    year = "令和"+(year-2018);
+                } else {
+                    year -= 1911;
+                }
+                return `${year}年${month}月${day}日`;
             }
-            return new Date(dateString).toLocaleDateString('en-US', {
-                year: 'numeric', month: 'long', day: 'numeric',
-            });
         }
 
         function renderPosts(posts) {
