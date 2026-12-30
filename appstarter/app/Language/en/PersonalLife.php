@@ -57,6 +57,7 @@ return [
             'heading'      => 'Everywhere I’ve Been',
             'country'      => 'Countries I’ve been to',
             'region'       => 'States, provinces, and prefectures I’ve visited',
+            'city'         => 'Cities I’ve visited',
             'wish-country' => 'Countries I want to visit',
             'wish-city'    => 'Cities I want to visit',
         ],

@@ -7,6 +7,7 @@ $map_countries = array_unique(array_merge(array_keys($visited_regions), $wish_co
     (() => {
         const visited = <?= json_encode((object) $visited_regions) ?>; // {JP: ['JP-13', ...], SG: []}
         const names = <?= json_encode((object) array_combine($map_countries, array_map(fn($code) => lang('PersonalLife.country.' . $code), $map_countries)), JSON_UNESCAPED_UNICODE) ?>;
+        const visitedCities = <?= json_encode($visited_cities, JSON_UNESCAPED_UNICODE) ?>; // [{title, latitude, longitude}, ...]
         const wishCountries = <?= json_encode($wish_countries) ?>; // ['CA', ...]
         const wishCities = <?= json_encode($wish_cities, JSON_UNESCAPED_UNICODE) ?>; // [{title, latitude, longitude}, ...]
         const airports = <?= json_encode($mapListAirports, JSON_UNESCAPED_UNICODE) ?>; // [{id, title, latitude, longitude}, ...]
@@ -114,12 +115,17 @@ $map_countries = array_unique(array_merge(array_keys($visited_regions), $wish_co
                 return {pointIds, settings: {altitude: Math.min(1e6, angle * 6371000 * .15)}}; // meters
             }));
 
-            // Wishlist cities, on top so that an airport doesn't hide them
-            const wishDots = chart.series.push(am5map.MapPointSeries.new(root, {latitudeField: 'latitude', longitudeField: 'longitude'}));
-            wishDots.bullets.push(() => am5.Bullet.new(root, {
-                sprite: am5.Circle.new(root, {radius: 4, fill: css('--wish-city'), stroke: white, tooltipText: '{title}'}),
-            }));
-            wishDots.data.setAll(wishCities);
+            // Cities, on top so that an airport doesn't hide them
+            function addCities(cities, colour) {
+                const series = chart.series.push(am5map.MapPointSeries.new(root, {latitudeField: 'latitude', longitudeField: 'longitude'}));
+                series.bullets.push(() => am5.Bullet.new(root, {
+                    sprite: am5.Circle.new(root, {radius: 4, fill: css(colour), stroke: white, tooltipText: '{title}'}),
+                }));
+                series.data.setAll(cities);
+                return series;
+            }
+            const visitedDots = addCities(visitedCities, '--visited-city');
+            const wishDots = addCities(wishCities, '--wish-city');
 
             function show(code) {
                 regionList.textContent = [...new Set(regionNames[code] ?? [])].sort().join(', ');
@@ -144,6 +150,7 @@ $map_countries = array_unique(array_merge(array_keys($visited_regions), $wish_co
                 adjustDetail();
                 arcs.mapLines.each((line) => line.set('stroke', css('--route')));
                 airportDots.bulletsContainer.children.each((dot) => dot.set('fill', css('--route')));
+                visitedDots.bulletsContainer.children.each((dot) => dot.set('fill', css('--visited-city')));
                 wishDots.bulletsContainer.children.each((dot) => dot.set('fill', css('--wish-city')));
                 dots.bulletsContainer.children.each((dot) => dot.set('fill', visitedColour(dot.dataItem.dataContext.code)));
             });

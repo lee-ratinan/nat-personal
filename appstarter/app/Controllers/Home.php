@@ -1551,13 +1551,27 @@ class Home extends BaseController
                 'longitude' => (float) $value['location_longitude']
             ];
         }
-        // Wishlist cities on the travel map
-        $places     = config('Places');
-        $wishCities = array_map(fn($city) => [
+        // Cities on the travel map: the visited ones are from the trips so far, the wishlist is in Config\Places
+        $places        = config('Places');
+        $toDot         = fn($city) => [
             'title'     => lang('PersonalLife.locations.' . $city),
             'latitude'  => $places->coordinates[$city][0],
             'longitude' => $places->coordinates[$city][1],
-        ], $places->wishCities);
+        ];
+        $wishCities    = array_map($toDot, $places->wishCities);
+        $visitedCities = [];
+        foreach ($galleries as $trip) {
+            if ($trip['dates'][0] > date(DATE_FORMAT_DB)) {
+                continue; // not there yet
+            }
+            foreach ($trip['locations'] as $city) {
+                if (!array_key_exists($city, $places->coordinates)) {
+                    log_message('warning', 'Not on the travel map, add it to Config\Places: ' . $city);
+                } elseif ($places->coordinates[$city]) {
+                    $visitedCities[$city] ??= $toDot($city);
+                }
+            }
+        }
         // Data
         $data      = [
             'slug'                    => 'personal-life',
@@ -1569,6 +1583,7 @@ class Home extends BaseController
             'country_count'           => count($country_cnt),
             'country_breakdown'       => $country_cnt,
             'visited_regions'         => $visited_regions,
+            'visited_cities'          => array_values($visitedCities),
             'wish_countries'          => $places->wishCountries,
             'wish_cities'             => $wishCities,
             'journey_distance'        => [

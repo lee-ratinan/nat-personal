@@ -57,6 +57,7 @@ return [
             'heading'      => '我去過的所有地方',
             'country'      => '我去過的國家',
             'region'       => '我去過的州、省、縣市',
+            'city'         => '我去過的城市',
             'wish-country' => '我想去的國家',
             'wish-city'    => '我想去的城市',
         ],
