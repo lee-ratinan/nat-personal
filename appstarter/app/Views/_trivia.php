@@ -22,7 +22,6 @@ $facts = [
     'harry-potter'  => ['house' => 'feather', 'patronus' => 'otter', 'wand' => 'wand'],
     'percy-jackson' => ['cabin' => 'owl'],
     'hunger-games'  => ['district' => 'chip'],
-    'case-closed'   => ['organization' => 'shield'],
 ];
 $lists = ['shows', 'anime', 'taiwanese', 'japanese', 'western', 'authors'];
 $likes = ['coffee' => 'coffee', 'sea' => 'waves', 'japanese-food' => 'onigiri', 'green-tea' => 'leaf'];

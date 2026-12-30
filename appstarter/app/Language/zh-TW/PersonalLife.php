@@ -76,17 +76,13 @@ return [
                 'name'     => '飢餓遊戲',
                 'district' => ['label' => '行政區', 'value' => '第三區（科技）'],
             ],
-            'case-closed'   => [
-                'name'         => '名偵探柯南',
-                'organization' => ['label' => '組織', 'value' => 'CIA'],
-            ],
             'shows'         => [
                 'name'  => '其他喜歡的影集與電影',
                 'items' => ['9-1-1', 'The Rookie', 'The Diplomat', 'Hawaii Five-0', '三體'],
             ],
             'anime'         => [
                 'name'  => '漫畫／動畫',
-                'items' => ['新海誠（《你的名字》、《秒速5公分》）', '死亡筆記本'],
+                'items' => ['名偵探柯南', '新海誠（《你的名字》、《秒速5公分》）', '死亡筆記本'],
             ],
             'taiwanese'     => [
                 'name'  => '我喜歡的台灣歌手',

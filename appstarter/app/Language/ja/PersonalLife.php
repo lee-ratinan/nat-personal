@@ -76,17 +76,13 @@ return [
                 'name'     => 'ハンガー・ゲーム',
                 'district' => ['label' => '地区', 'value' => '第3地区（テクノロジー）'],
             ],
-            'case-closed'   => [
-                'name'         => '名探偵コナン',
-                'organization' => ['label' => '組織', 'value' => 'CIA'],
-            ],
             'shows'         => [
                 'name'  => 'ほかに好きな作品',
                 'items' => ['9-1-1', 'The Rookie', 'The Diplomat', 'Hawaii Five-0', '三体'],
             ],
             'anime'         => [
                 'name'  => 'マンガ・アニメ',
-                'items' => ['新海誠（『君の名は。』『秒速5センチメートル』）', 'デスノート'],
+                'items' => ['名探偵コナン', '新海誠（『君の名は。』『秒速5センチメートル』）', 'デスノート'],
             ],
             'taiwanese'     => [
                 'name'  => '好きな台湾のアーティスト',

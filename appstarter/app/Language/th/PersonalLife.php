@@ -76,10 +76,6 @@ return [
                 'name'     => 'เกมล่าเกม',
                 'district' => ['label' => 'เขต', 'value' => '3 (เทคโนโลยี)'],
             ],
-            'case-closed'   => [
-                'name'         => 'ยอดนักสืบจิ๋วโคนัน',
-                'organization' => ['label' => 'องค์กร', 'value' => 'CIA'],
-            ],
             'shows'         => [
                 'name' => 'เรื่องอื่นๆ ที่กูชอบ',
             ],
@@ -91,6 +87,7 @@ return [
             ],
             'japanese'      => [
                 'name' => 'ศิลปินญี่ปุ่นที่กูชอบ',
+                'items' => ['Detective Conan', 'Makoto Shinkai (Your Name, 5 Centimeters per Second)', 'Death Note'],
             ],
             'western'       => [
                 'name' => 'ศิลปินตะวันตกที่กูชอบ',

@@ -63,28 +63,26 @@ return [
         'trivia'      => [
             'heading'       => '𐑤𐑦𐑑𐑩𐑤 𐑔𐑦𐑙𐑟 𐑯 𐑑𐑮𐑦𐑝𐑾',
             'harry-potter'  => [
-                'name'     => 'Harry Potter',
-                'house'    => ['label' => '𐑣𐑬𐑕', 'value' => 'Ravenclaw'],
+                'name'     => '·𐑣𐑨𐑮𐑦 𐑐𐑪𐑑𐑼',
+                'house'    => ['label' => '𐑣𐑬𐑕', 'value' => '·𐑮𐑱𐑝𐑩𐑯𐑒𐑤𐑷'],
                 'patronus' => ['label' => '𐑐𐑩𐑑𐑮𐑴𐑯𐑩𐑕', 'value' => '𐑪𐑑𐑼'],
                 'wand'     => ['label' => '𐑢𐑪𐑯𐑛', 'value' => '𐑨𐑖 𐑢𐑫𐑛, 11¾″, 𐑿𐑯𐑦𐑒𐑹𐑯 𐑣𐑺, 𐑣𐑸𐑛'],
             ],
             'percy-jackson' => [
-                'name'  => 'Percy Jackson',
+                'name'  => '·𐑐𐑻𐑕𐑦 𐑡𐑨𐑒𐑕𐑩𐑯',
                 'cabin' => ['label' => '𐑒𐑨𐑚𐑦𐑯', 'value' => '·𐑩𐑔𐑰𐑯𐑩'],
             ],
             'hunger-games'  => [
-                'name'     => 'The Hunger Games',
+                'name'     => '𐑞 𐑣𐑳𐑙𐑜𐑼 𐑜𐑱𐑥𐑟',
                 'district' => ['label' => '𐑛𐑦𐑕𐑑𐑮𐑦𐑒𐑑', 'value' => '3 (𐑑𐑧𐑒𐑯𐑪𐑤𐑩𐑡𐑦)'],
-            ],
-            'case-closed'   => [
-                'name'         => 'Case Closed (Detective Conan)',
-                'organization' => ['label' => '𐑹𐑜𐑩𐑯𐑲𐑟𐑱𐑖𐑩𐑯', 'value' => 'CIA'],
             ],
             'shows'         => [
                 'name' => '𐑳𐑞𐑼 𐑓𐑱𐑝𐑼𐑦𐑑 𐑖𐑴𐑟',
+                'items' => ['·9-1-1', '·𐑞 𐑮𐑫𐑒𐑦', '·𐑞 𐑛𐑦𐑐𐑤𐑩𐑥𐑨𐑑', '·𐑣𐑩𐑢𐑲𐑰 𐑓𐑲𐑝-0', '·3 𐑚𐑪𐑛𐑦 𐑐𐑮𐑪𐑚𐑤𐑩𐑥'],
             ],
             'anime'         => [
                 'name' => '𐑥𐑨𐑙𐑜𐑩/𐑨𐑯𐑦𐑥𐑱',
+                'items' => ['·𐑛𐑦𐑑𐑧𐑒𐑑𐑦𐑝 𐑒𐑴𐑯𐑩𐑯', 'Makoto Shinkai (·𐑘𐑹 𐑯𐑱𐑥, ·5 𐑕𐑧𐑯𐑑𐑦𐑥𐑰𐑑𐑼𐑟 𐑐𐑻 𐑕𐑧𐑒𐑩𐑯𐑛)', '·𐑛𐑧𐑔 𐑯𐑴𐑑'],
             ],
             'taiwanese'     => [
                 'name' => '·𐑑𐑲𐑢𐑩𐑯𐑰𐑟 𐑸𐑑𐑦𐑕𐑑𐑕 𐑲 𐑤𐑲𐑒',

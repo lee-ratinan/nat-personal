@@ -76,17 +76,13 @@ return [
                 'name'     => 'The Hunger Games',
                 'district' => ['label' => 'District', 'value' => '3 (Technology)'],
             ],
-            'case-closed'   => [
-                'name'         => 'Case Closed (Detective Conan)',
-                'organization' => ['label' => 'Organization', 'value' => 'CIA'],
-            ],
             'shows'         => [
                 'name'  => 'Other favorite shows',
                 'items' => ['9-1-1', 'The Rookie', 'The Diplomat', 'Hawaii Five-0', '3 Body Problem'],
             ],
             'anime'         => [
                 'name'  => 'Manga/Anime',
-                'items' => ['Makoto Shinkai (Your Name, 5 Centimeters per Second)', 'Death Note'],
+                'items' => ['Detective Conan', 'Makoto Shinkai (Your Name, 5 Centimeters per Second)', 'Death Note'],
             ],
             'taiwanese'     => [
                 'name'  => 'Taiwanese artists I like',
