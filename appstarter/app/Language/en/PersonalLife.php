@@ -82,7 +82,7 @@ return [
             ],
             'anime'         => [
                 'name'  => 'Manga/Anime',
-                'items' => ['Detective Conan', 'Makoto Shinkai (Your Name, 5 Centimeters per Second)', 'Death Note'],
+                'items' => ['Detective Conan', 'Makoto Shinkai (Your Name., 5 Centimeters per Second)', 'Death Note'],
             ],
             'taiwanese'     => [
                 'name'  => 'Taiwanese artists I like',

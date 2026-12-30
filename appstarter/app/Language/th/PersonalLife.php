@@ -81,13 +81,13 @@ return [
             ],
             'anime'         => [
                 'name' => 'มังงะ/อนิเมะ',
+                'items' => ['ยอดนักสืบจิ๋วโคนัน', 'Makoto Shinkai (Your Name, 5 Centimeters per Second)', 'Death Note'],
             ],
             'taiwanese'     => [
                 'name' => 'ศิลปินไต้หวันที่กูชอบ',
             ],
             'japanese'      => [
                 'name' => 'ศิลปินญี่ปุ่นที่กูชอบ',
-                'items' => ['Detective Conan', 'Makoto Shinkai (Your Name, 5 Centimeters per Second)', 'Death Note'],
             ],
             'western'       => [
                 'name' => 'ศิลปินตะวันตกที่กูชอบ',
