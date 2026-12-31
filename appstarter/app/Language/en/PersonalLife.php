@@ -60,6 +60,7 @@ return [
             'city'         => 'Cities I’ve visited',
             'wish-country' => 'Countries I want to visit',
             'wish-city'    => 'Cities I want to visit',
+            'flight'       => 'Flight routes',
         ],
         'trivia'      => [
             'heading'       => 'Little Things &amp; Trivia',

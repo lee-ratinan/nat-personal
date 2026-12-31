@@ -60,6 +60,7 @@ return [
             'city'         => '我去過的城市',
             'wish-country' => '我想去的國家',
             'wish-city'    => '我想去的城市',
+            'flight'       => '飛行航線',
         ],
         'trivia'      => [
             'heading'       => '小事與冷知識',

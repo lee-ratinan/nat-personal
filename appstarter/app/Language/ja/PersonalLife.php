@@ -60,6 +60,7 @@ return [
             'city'         => '行ったことのある都市',
             'wish-country' => '行ってみたい国',
             'wish-city'    => '行ってみたい都市',
+            'flight'       => 'フライトの路線',
         ],
         'trivia'      => [
             'heading'       => 'ちょっとしたこと＆トリビア',
