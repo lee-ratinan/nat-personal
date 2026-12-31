@@ -1572,6 +1572,14 @@ class Home extends BaseController
                 }
             }
         }
+        $otherVisitedCities = $places->otherVisitedCities;
+        foreach ($otherVisitedCities as $city) {
+            if (!array_key_exists($city, $places->coordinates)) {
+                log_message('warning', 'Not on the travel map, add it to Config\Places: ' . $city);
+            } elseif ($places->coordinates[$city]) {
+                $visitedCities[$city] ??= $toDot($city);
+            }
+        }
         // Data
         $data      = [
             'slug'                    => 'personal-life',
