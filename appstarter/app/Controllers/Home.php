@@ -1578,16 +1578,20 @@ class Home extends BaseController
             }
         }
         // Count countries
-        $journeys        = $model2->select('country_code, visited_states')->where('date_entry <=', date(DATE_FORMAT_DB))->where('journey_status', 'as_planned')->findAll();
+        $journeys        = $model2->select('country_code, visited_states, date_entry')->where('date_entry <=', date(DATE_FORMAT_DB))->where('journey_status', 'as_planned')->findAll();
         $country_cnt     = [];
         $visited_regions = []; // country code => ISO 3166-2 codes; empty for a country without subdivisions
+        $first_visited   = [];
         foreach ($journeys as $journey) {
             $code                   = $journey['country_code'];
             $country_cnt[$code]     = ($country_cnt[$code] ?? 0) + 1;
+            if (!isset($first_visited[$code])) {
+                $first_visited[$code] = substr($journey['date_entry'], 0, 4); // only keep the year
+            }
             $regions                = array_filter(array_map('trim', explode(',', $journey['visited_states'] ?? '')));
             $visited_regions[$code] = array_values(array_unique(array_merge($visited_regions[$code] ?? [], $regions)));
         }
-        uasort($visited_regions, fn($a, $b) => count($b) <=> count($a));
+//        uasort($visited_regions, fn($a, $b) => count($b) <=> count($a));
         // Galleries
         $galleries = $model3->getGalleries($locale);
         // Airports and Train Stations
@@ -1649,6 +1653,7 @@ class Home extends BaseController
                 $visitedCities[$city] ??= $toDot($city);
             }
         }
+        unset($first_visited['TH']);
         // Data
         $data      = [
             'slug'                    => 'personal-life',
@@ -1671,6 +1676,7 @@ class Home extends BaseController
             'airRoutes'               => array_values($routes),
             'mapListStations'         => $stationList,
             'hsrRoutes'               => $railPaths,
+            'first_visited'           => $first_visited,
         ] + $this->getBucketList($locale);
         return view('personal_life', $data);
     }

@@ -177,7 +177,7 @@ $title_lang = ['TW' => 'zh-TW', 'JP' => 'ja', 'TH' => 'th'];
                 <?php foreach ($visited_regions as $code => $regions) : ?>
                     <button type="button" data-country="<?= $code ?>" aria-pressed="false">
                         <img class="flag-icon" alt="<?= $code ?>" src="<?= base_url('assets/img/flag/' . strtolower($code) . '.svg') ?>" />&nbsp;
-                        <?= lang('PersonalLife.country.' . $code) ?><?= $regions ? ' <span>' . count($regions) . '</span>' : '' ?>
+                        <?= lang('PersonalLife.country.' . $code) ?><?= (isset($first_visited[$code]) ? ' (' . calculate_years([$first_visited[$code]], $locale) . ')' : '') ?>
                     </button>
                 <?php endforeach; ?>
             </div>
