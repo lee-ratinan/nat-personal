@@ -12,6 +12,8 @@ $map_countries = array_unique(array_merge(array_keys($visited_regions), $wish_co
         const wishCities = <?= json_encode($wish_cities, JSON_UNESCAPED_UNICODE) ?>; // [{title, latitude, longitude}, ...]
         const airports = <?= json_encode($mapListAirports, JSON_UNESCAPED_UNICODE) ?>; // [{id, title, latitude, longitude}, ...]
         const routes = <?= json_encode($airRoutes) ?>; // [[airport id, airport id], ...]
+        const stations = <?= json_encode($mapListStations, JSON_UNESCAPED_UNICODE) ?>; // high-speed rail, same shape as airports
+        const rails = <?= json_encode($hsrRoutes) ?>; // [[[longitude, latitude], ...], ...]: the points along the track, per trip
         const cityStates = ['SG', 'HK', 'MO', 'MC', 'VA']; // one visit covers the whole place, so they get the region color
         const section = document.getElementById('travel-map');
         const regionList = section.querySelector('.map-regions');
@@ -97,23 +99,37 @@ $map_countries = array_unique(array_merge(array_keys($visited_regions), $wish_co
 
             chart.on('zoomLevel', (level) => dots.bulletsContainer.set('forceHidden', level > 8)); // by then the real shape is visible
 
+            // Lines with a dot on each port
+            function addRoutes(ports, routeLines, colour) {
+                const portDots = am5map.MapPointSeries.new(root, {latitudeField: 'latitude', longitudeField: 'longitude'});
+                const lines = chart.series.push(am5map.MapLineSeries.new(root, {pointSeries: portDots}));
+                chart.series.push(portDots); // after the lines, to sit on top of them
+                lines.mapLines.template.setAll({stroke: css(colour), strokeWidth: 1.5, strokeOpacity: .8, templateField: 'settings'});
+                portDots.bullets.push(() => am5.Bullet.new(root, {
+                    sprite: am5.Circle.new(root, {radius: 3, fill: css(colour), stroke: white, tooltipText: '{title}'}),
+                }));
+                portDots.data.setAll(ports);
+                lines.data.setAll(routeLines);
+                return () => { // repaint for the other theme
+                    lines.mapLines.each((line) => line.set('stroke', css(colour)));
+                    portDots.bulletsContainer.children.each((dot) => dot.set('fill', css(colour)));
+                };
+            }
+
             // Flights: an arc per route, rising with its length so short hops stay low
-            const airportDots = am5map.MapPointSeries.new(root, {latitudeField: 'latitude', longitudeField: 'longitude'});
-            const arcs = chart.series.push(am5map.MapLineSeries.new(root, {pointSeries: airportDots}));
-            chart.series.push(airportDots); // after the arcs, to sit on top of them
-            arcs.mapLines.template.setAll({stroke: css('--route'), strokeWidth: 1.5, strokeOpacity: .8, templateField: 'settings'});
-            airportDots.bullets.push(() => am5.Bullet.new(root, {
-                sprite: am5.Circle.new(root, {radius: 3, fill: css('--route'), stroke: white, tooltipText: '{title}'}),
-            }));
-            airportDots.data.setAll(airports);
             const radians = Math.PI / 180;
             const airport = Object.fromEntries(airports.map((item) => [item.id, item]));
-            arcs.data.setAll(routes.map((pointIds) => {
+            const paintFlights = addRoutes(airports, routes.map((pointIds) => {
                 const [a, b] = pointIds.map((id) => airport[id]);
                 const angle = Math.acos(Math.min(1, Math.sin(a.latitude * radians) * Math.sin(b.latitude * radians)
                     + Math.cos(a.latitude * radians) * Math.cos(b.latitude * radians) * Math.cos((a.longitude - b.longitude) * radians)));
                 return {pointIds, settings: {altitude: Math.min(1e6, angle * 6371000 * .15)}}; // meters
-            }));
+            }), '--route');
+
+            // Trains: along the track, on the ground; solid, so that trips on the same track look like one line
+            const paintRails = addRoutes(stations, rails.map((coordinates) => (
+                {geometry: {type: 'LineString', coordinates}, settings: {strokeOpacity: 1, strokeWidth: 2}}
+            )), '--rail');
 
             // Cities, on top so that an airport doesn't hide them
             function addCities(cities, colour) {
@@ -148,8 +164,8 @@ $map_countries = array_unique(array_merge(array_keys($visited_regions), $wish_co
             window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
                 allSeries.forEach(paint);
                 adjustDetail();
-                arcs.mapLines.each((line) => line.set('stroke', css('--route')));
-                airportDots.bulletsContainer.children.each((dot) => dot.set('fill', css('--route')));
+                paintFlights();
+                paintRails();
                 visitedDots.bulletsContainer.children.each((dot) => dot.set('fill', css('--visited-city')));
                 wishDots.bulletsContainer.children.each((dot) => dot.set('fill', css('--wish-city')));
                 dots.bulletsContainer.children.each((dot) => dot.set('fill', visitedColour(dot.dataItem.dataContext.code)));

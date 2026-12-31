@@ -1492,6 +1492,46 @@ class Home extends BaseController
     }
 
     /**
+     * The way between two stations along the railways in Config\Places, or straight when they don't share one
+     * @param array $from Station with title, latitude, and longitude
+     * @param array $to
+     * @return array [[longitude, latitude], ...], the order that the map takes
+     */
+    private function getRailPath(array $from, array $to): array
+    {
+        // The closest point of a line to a station, or null when the station isn't on it; about 5 km, in degrees
+        $find = function (array $station, array $line): ?int {
+            $distances = array_map(fn($point) => hypot(
+                $point[0] - $station['latitude'],
+                ($point[1] - $station['longitude']) * cos(deg2rad($station['latitude']))
+            ), $line);
+            $closest   = min($distances);
+            return $closest < 0.045 ? array_search($closest, $distances, true) : null;
+        };
+        $between = [];
+        $found   = false;
+        foreach (config('Places')->railways as $line) {
+            $start = $find($from, $line);
+            $end   = $find($to, $line);
+            if (null === $start || null === $end) {
+                continue;
+            }
+            $between = array_slice($line, min($start, $end) + 1, max(0, abs($start - $end) - 1));
+            $between = $start > $end ? array_reverse($between) : $between;
+            $found   = true;
+            break;
+        }
+        if (!$found) {
+            log_message('warning', 'No railway on the travel map, add it to Config\Places: ' . $from['title'] . ' - ' . $to['title']);
+        }
+        return [
+            [$from['longitude'], $from['latitude']],
+            ...array_map(fn($point) => [$point[1], $point[0]], $between),
+            [$to['longitude'], $to['latitude']],
+        ];
+    }
+
+    /**
      * Personal Life page
      * @return string
      */
@@ -1509,9 +1549,12 @@ class Home extends BaseController
         $end_today  = date(DATE_FORMAT_DB) . ' 23:59:59';
         $raw_data   = $model->where('journey_status', 'as_planned')->where('departure_date_time <=', $end_today)->findAll();
         $flight_cnt = 0;
+        $hsr_cnt    = 0;
         $distance   = 0.0;
         $airports   = [];
+        $stations   = [];
         $routes     = [];
+        $rails      = [];
         foreach ($raw_data as $row) {
             $distance += $row['distance_traveled'];
             if ('airplane' == $row['mode_of_transport']) {
@@ -1523,6 +1566,15 @@ class Home extends BaseController
                 $route = [$row['departure_port_id'], $row['arrival_port_id']];
                 sort($route);
                 $routes[implode('-', $route)] = $route;
+            } else if ('high_speed_rail' == $row['mode_of_transport']) {
+                $hsr_cnt += 1;
+                // stations
+                $stations[$row['departure_port_id']] = 1;
+                $stations[$row['arrival_port_id']]   = 1;
+                // rails: once per a pair of stations, whichever way it was ridden
+                $rail = [$row['departure_port_id'], $row['arrival_port_id']];
+                sort($rail);
+                $rails[implode('-', $rail)] = $rail;
             }
         }
         // Count countries
@@ -1538,18 +1590,35 @@ class Home extends BaseController
         uasort($visited_regions, fn($a, $b) => count($b) <=> count($a));
         // Galleries
         $galleries = $model3->getGalleries($locale);
-        // Airports
+        // Airports and Train Stations
+        $airportKeys   = array_keys($airports);
+        $stationKeys   = array_keys($stations);
+        $mergedKeys    = array_merge($airportKeys, $stationKeys);
         $airportList   = $model6
             ->select('id, port_code_1, port_name, location_latitude, location_longitude')
-            ->whereIn('id', array_keys($airports))->findAll();
+            ->whereIn('id', $mergedKeys)->findAll();
         $updatedAirportList = [];
+        $stationList        = [];
         foreach ($airportList as $value) {
-            $updatedAirportList[] = [
+            $port = [
                 'id'        => $value['id'],
-                'title'     => $value['port_code_1'] . ': ' . $value['port_name'],
+                'title'     => ($value['port_code_1'] ? $value['port_code_1'] . ': ' : '') . $value['port_name'], // stations have no code
                 'latitude'  => (float) $value['location_latitude'],
                 'longitude' => (float) $value['location_longitude']
             ];
+            if (isset($stations[$value['id']])) {
+                $stationList[] = $port;
+            } else {
+                $updatedAirportList[] = $port;
+            }
+        }
+        // Rails: the points that each trip goes through
+        $stationById = array_column($stationList, null, 'id');
+        $railPaths   = [];
+        foreach ($rails as [$from, $to]) {
+            if (isset($stationById[$from], $stationById[$to])) {
+                $railPaths[] = $this->getRailPath($stationById[$from], $stationById[$to]);
+            }
         }
         // Cities on the travel map: the visited ones are from the trips so far, the wishlist is in Config\Places
         $places        = config('Places');
@@ -1599,7 +1668,9 @@ class Home extends BaseController
                 'mile' => round($distance / 1.609344)
             ],
             'mapListAirports'         => $updatedAirportList,
-            'airRoutes'               => array_values($routes)
+            'airRoutes'               => array_values($routes),
+            'mapListStations'         => $stationList,
+            'hsrRoutes'               => $railPaths,
         ] + $this->getBucketList($locale);
         return view('personal_life', $data);
     }

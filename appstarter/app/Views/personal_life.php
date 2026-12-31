@@ -188,6 +188,7 @@ $title_lang = ['TW' => 'zh-TW', 'JP' => 'ja', 'TH' => 'th'];
                 <li class="map-key-city"><?= lang('PersonalLife.sections.map.city') ?></li>
                 <li class="map-key-wish"><?= lang('PersonalLife.sections.map.wish-country') ?></li>
                 <li class="map-key-wish-city"><?= lang('PersonalLife.sections.map.wish-city') ?></li>
+                <li class="map-key-rail"><?= lang('PersonalLife.sections.bucket-list.train') ?></li>
             </ul>
             <p class="map-regions" lang="en" aria-live="polite"></p>
         </section>

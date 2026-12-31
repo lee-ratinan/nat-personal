@@ -602,8 +602,8 @@ html:has(.lightbox[open]) { overflow: hidden; }
 }
 
 /* Travel map: amCharts reads its colours from here */
-#travel-map { --visited: #8fd694; --visited-region: #1e7a34; --visited-city: #0b3d17; --wish: #ffa940; --wish-city: #c24a00; --route: #1b2430; }
-[data-bs-theme="dark"] #travel-map { --visited: #7cc983; --visited-region: #1e7a34; --visited-city: #0b3d17; --wish: #ffa940; --wish-city: #c24a00; --route: #6b2fd6; }
+#travel-map { --visited: #8fd694; --visited-region: #1e7a34; --visited-city: #0b3d17; --wish: #ffa940; --wish-city: #c24a00; --rail: #ff7300; --route: #1b2430; }
+[data-bs-theme="dark"] #travel-map { --visited: #7cc983; --visited-region: #1e7a34; --visited-city: #0b3d17; --wish: #ffa940; --wish-city: #c24a00; --rail: #ff7300; --route: #6b2fd6; }
 .travel-map { width: 100%; aspect-ratio: 2; border-radius: 4px; overflow: hidden; }
 .map-key { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 1rem 0 0; padding: 0; list-style: none; font-size: .875rem; color: var(--muted); }
 .map-key li::before { content: ""; display: inline-block; width: .75rem; height: .75rem; margin-right: .5rem; border-radius: 2px; background: var(--visited); }
@@ -611,6 +611,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .map-key .map-key-city::before { border-radius: 50%; background: var(--visited-city); box-shadow: 0 0 0 1px #fff; }
 .map-key .map-key-wish::before { background: var(--wish); }
 .map-key .map-key-wish-city::before { border-radius: 50%; background: var(--wish-city); }
+.map-key .map-key-rail::before { height: 3px; vertical-align: middle; background: var(--rail); }
 .map-regions { margin: .5rem 0 0; font-size: .875rem; }
 @media (max-width: 600px) {
     .travel-map { aspect-ratio: 1.1; } /* keeps the zoom buttons off Australia */

@@ -186,6 +186,60 @@ class Places extends BaseConfig
     ];
 
     /**
+     * High-speed railways, for drawing the trips on the travel map along the track instead of straight.
+     * Each is every [latitude, longitude] from one end of the line to the other: the stations, and a bend where the track needs one.
+     * A trip between two stations that are not on the same line here is drawn straight.
+     */
+    public array $railways = [
+        'taiwan-hsr'    => [
+            [25.05328, 121.60433], // Nangang
+            [25.04882, 121.50888], // Taipei
+            [25.01457, 121.46099], // Banqiao
+            [25.01356, 121.21396], // Taoyuan
+            [24.80816, 121.03767], // Hsinchu
+            [24.60577, 120.82280], // Miaoli
+            [24.11110, 120.61259], // Taichung
+            [23.87424, 120.57196], // Changhua
+            [23.73630, 120.41393], // Yunlin
+            [23.45925, 120.32025], // Chiayi
+            [22.92464, 120.28309], // Tainan
+            [22.68744, 120.30482], // Zuoying
+        ],
+        'tokaido-sanyo' => [
+            [35.68124, 139.76712], // Tokyo
+            [35.62861, 139.73917], // Shinagawa
+            [35.50750, 139.61750], // Shin-Yokohama
+            [35.25639, 139.15500], // Odawara
+            [35.10333, 139.07778], // Atami
+            [35.12722, 138.91056], // Mishima
+            [35.14237, 138.66320], // Shin-Fuji
+            [34.97167, 138.38889], // Shizuoka
+            [34.76972, 138.01500], // Kakegawa
+            [34.70361, 137.73444], // Hamamatsu
+            [34.76278, 137.38167], // Toyohashi
+            [34.96897, 137.06067], // Mikawa-Anjo
+            [35.17077, 136.88160], // Nagoya
+            [35.31583, 136.68556], // Gifu-Hashima
+            [35.31418, 136.29049], // Maibara
+            [35.14000, 136.13500], // bend: around Lake Biwa
+            [35.02500, 135.99500], // bend: around Lake Biwa
+            [34.98585, 135.75877], // Kyoto
+            [34.73361, 135.50000], // Shin-Osaka
+            [34.70629, 135.19289], // Shin-Kobe
+            [34.66685, 134.96054], // Nishi-Akashi
+            [34.82680, 134.68796], // Himeji
+        ],
+        'klia-ekspres'  => [
+            [3.13364, 101.68401], // KL Sentral
+            [3.07611, 101.71056], // Bandar Tasik Selatan
+            [2.93153, 101.67094], // Putrajaya Sentral
+            [2.82558, 101.71306], // Salak Tinggi
+            [2.75497, 101.70490], // KLIA T1
+            [2.74461, 101.68519], // KLIA T2
+        ],
+    ];
+
+    /**
      * What is on the bucket list globe: category => icon => activity codes in trip_bucket_list.
      * The categories here are only for the globe, and may differ from the item's own (the trains are in "others").
      * With '*' it is every item of that category in one, called what the category is called: a city has one dot, however many it has.
