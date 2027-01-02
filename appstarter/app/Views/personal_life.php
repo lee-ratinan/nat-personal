@@ -53,7 +53,7 @@ $title_lang = ['TW' => 'zh-TW', 'JP' => 'ja', 'TH' => 'th'];
 ?>
 <body class="<?= $locale ?>">
 <div class="life">
-<?php $season = get_season(); $hero = base_url('assets/img/profile/personal-life-hero-' . $season); ?>
+<?php $preview = $_GET['preview'] ?? null; $season = get_season($preview); $hero = base_url('assets/img/profile/personal-life-hero-' . $season); ?>
 <header class="photo-hero" style="--photo-wide: url('<?= $hero ?>.webp'); --photo-tall: url('<?= $hero ?>-mobile.webp')">
     <div class="page">
         <?php include "_top_menu.php"; ?>
